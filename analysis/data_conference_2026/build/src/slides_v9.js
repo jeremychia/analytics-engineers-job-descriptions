@@ -34,6 +34,6 @@
     { id: 'close', name: 'Close', kick: 'Where that leaves us', title: 'No one knows exactly. <em>The job description is still ours to write.</em>', build: st => buildClose(st, { noun: 'job description' }), foot: '' },
     { id: 'recap', name: 'Recap', kick: 'For questions', title: 'Snapshot one: <em>what job descriptions say.</em>', build: buildRecap, foot: '' },
     { ...SLIDE_BY_ID.benefits, name: 'Backup: benefits', kick: 'Backup · If asked what you can ask for', build: st => pick(SLIDE_BY_ID.benefits.build(st), [0]) },   // the grid only: the later builds say the EU directive wants pay in the ad, which the script avoids
-    { id: 'askme', name: 'Backup: tested', kick: 'Backup · If asked what held up', title: 'These findings held up <em>when tested.</em>', build: st => buildAskMe(st, { layer: true }),
+    { id: 'askme', name: 'Backup: tested', kick: 'Backup · If asked what held up', title: 'These findings held up <em>when tested.</em>', build: st => buildAskMe(st, { layer: true, p: true, n: true }),
       foot: 'Each finding is beyond chance (p < 0.001). The benefits finding is corrected for testing 28 types (q < 0.01).' });
 }

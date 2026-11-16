@@ -32,6 +32,6 @@
     { id: 'future', name: 'Juniors', kick: 'Four · Who will be senior next?', title: 'Few juniors today. <em>Few seniors tomorrow.</em>', build: buildFuture,
       foot: 'Level read by an AI model. Collected during one job search, so they lean senior. South Korea: people by five-year age band, 2025, UN World Population Prospects 2024; under-20s in coral.' },
     { id: 'close', name: 'Close', kick: 'Where that leaves us', title: 'No one knows exactly. <em>The job description is still ours to write.</em>', build: st => buildClose(st, { noun: 'job description' }), foot: '' },
-    { id: 'askme', name: 'Ask me', kick: 'For questions', title: 'These findings held up <em>when tested.</em>', build: st => buildAskMe(st, { layer: true, connect: true }),
-      foot: 'Each finding is beyond chance (p < 0.001). The benefits finding is corrected for testing 28 types (q < 0.01).' });
+    { id: 'askme', name: 'Ask me', kick: 'For questions', title: 'These findings held up <em>when tested.</em>', build: st => buildAskMe(st, { layer: true, connect: true, title: false, p: true, n: true, qrTop: true }),
+      foot: 'Each card shows its test: p is the chance of a gap this large if there were none. The semantic-layer test holds level and ad length fixed; the mentoring test is corrected for the 21 steps tested; the benefits q is corrected for testing 28 types.' });
 }

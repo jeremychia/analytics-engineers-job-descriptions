@@ -93,6 +93,14 @@ def short(c):
     return re.sub(r"\s*\(.*?\)", "", c).strip()
 
 
+def fisher_two_sided(a, b, c, d):
+    """Fisher's exact test on the 2x2 table [[a, b], [c, d]]: the chance of a table at least this uneven with the same margins."""
+    row, col, n = a + b, a + c, a + b + c + d
+    prob = lambda x: math.comb(col, x) * math.comb(n - col, row - x) / math.comb(n, row)
+    seen = prob(a)
+    return sum(prob(x) for x in range(max(0, row + col - n), min(row, col) + 1) if prob(x) <= seen * (1 + 1e-9))
+
+
 def main():
     recs = {}
     files = {}   # read from the pinned commit, so ads added, fixed or moved out of data/ since then leave the deck unchanged
@@ -202,6 +210,9 @@ def main():
     level = {"junior": "junior", "mid": "mid", "senior": "senior", "lead": "lead+", "staff": "lead+", "manager": "lead+"}
     level_text = lambda lv: [t for r, t in recs.values() if level.get(r.get("seniority")) == lv]
     out["junior"]["degree_by_level"] = {lv: [sum(bool(DEGREE.search(t)) for t in level_text(lv)), len(level_text(lv))] for lv in ("junior", "mid", "senior", "lead+")}
+    junior, *rest = out["junior"]["degree_by_level"].values()
+    others = [sum(k for k, _ in rest), sum(n for _, n in rest)]
+    out["junior"]["degree_p"] = fisher_two_sided(junior[0], junior[1] - junior[0], others[0], others[1] - others[0])
     for jid, q in OTHER_ROUTES:
         if q not in recs[jid][1]:
             print("WARNING other-route quote not found verbatim:", jid, q[:60])

@@ -140,6 +140,7 @@ function buildClose(stage, o = {}) {
 }
 
 /* for questions: the findings that held up when tested, one card each */
+/* o.title === false drops the heading, o.p adds each finding's test result under its card, o.n shows every card as percentages with the size of each group, o.qrTop puts the LinkedIn code above the cards */
 function buildAskMe(stage, o = {}) {
   const S = o.layer ? D.semantics.layer.senior : D.semantics.senior, L = D.stats.levels.mid, DL = D.junior.degree_by_level, FR = D.stats2.juniors.france_bac_checked, B = D.stats2.benefits_summary, P = D.benefits.pay;
   const pct = ([k, n]) => Math.round(100 * k / n), men = D.ladder.core['Mentoring / coaching / code review'];
@@ -151,15 +152,32 @@ function buildAskMe(stage, o = {}) {
     [`${pct(DL.junior)}% vs ${pct(others)}%`, 'Junior ads mention a degree more often than ads at any other level.'],
     [`${FR.fr[0]} of ${FR.fr[1]}`, `French junior ads ask for a master’s degree. Elsewhere, ${FR.rest[0]} of ${FR.rest[1]} junior ads do.`],
     [`${B.differ_q01} of ${B.tags}`, `Benefit types differ by region. ${Math.round(P.US.pct)}% of US ads give the pay.`]
-  ].map(([n, t]) => h('div', { style: { background: C.paper, border: `1px solid ${C.line}`, borderRadius: '14px', padding: '1.6vh 1.2vw' } },
+  ];
+  const mentor = D.stats2.ladder.tests.find(x => x.item === 'Mentoring / coaching / code review' && x.step === 'mid to senior');
+  const fmt = n => n.toLocaleString('en-US'), regionAds = Object.values(P).reduce((a, r) => a + r.n, 0);
+  if (o.n) {   // every card as percentages, from the same counts the tests use
+    cards[2][0] = `${pct(mentor.kb)}% vs ${pct(mentor.ka)}%`;
+    cards[4] = [`${pct(FR.fr)}% vs ${pct(FR.rest)}%`, `French junior ads ask for a master’s degree more often than junior ads elsewhere.`];
+    cards[5] = [`${Math.round(100 * B.differ_q01 / B.tags)}%`, `of benefit types differ by region. ${Math.round(P.US.pct)}% of US ads give the pay.`];
+  }
+  const sizes = [`n = ${fmt(S.ai[1])} vs ${fmt(S.other[1])}`, `n = ${fmt(L.dbt[1])} vs ${fmt(L.pbi[1])}`, `n = ${fmt(mentor.kb[1])} vs ${fmt(mentor.ka[1])}`,
+    `n = ${fmt(DL.junior[1])} vs ${fmt(others[1])}`, `n = ${fmt(FR.fr[1])} vs ${fmt(FR.rest[1])}`, `n = ${B.tags} types, ${fmt(regionAds)} ads`];
+  // the test behind each card, in card order: a Cochran-Mantel-Haenszel test within level and length, Fisher tests, and for benefits the largest corrected q of the types that differ
+  const sup = n => String(n).replace(/./g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]);
+  const sci = (label, v, sign = '=') => { const [m, e] = v.toExponential(0).split('e'); return `${label.replace(/ /g, '\u00a0')}\u00a0${sign}\u00a0${m}\u00a0×\u00a010${sup(+e)}`; };
+  const maxQ = Math.max(...D.stats2.benefits.filter(x => x.q < .01).map(x => x.q));
+  const tests = [sci('p', S.p), sci('p', L.fisher_p), sci('p', mentor.holm), sci('p', D.junior.degree_p), sci('p', FR.fisher_p), sci('each q', maxQ, '≤')];
+  const cardEls = cards.map(([n, text], i) => h('div', { style: { background: C.paper, border: `1px solid ${C.line}`, borderRadius: '14px', padding: '1.6vh 1.2vw' } },
     h('div', { style: { fontSize: 'clamp(22px,2.6vw,40px)', fontWeight: 700, color: C.coral, lineHeight: 1.1 } }, n),
-    h('div', { style: { fontSize: 'clamp(13px,1.3vw,20px)', color: C.ink2, marginTop: '.8vh' } }, t)));
+    h('div', { style: { fontSize: 'clamp(13px,1.3vw,20px)', color: C.ink2, marginTop: '.8vh' } }, text),
+    o.p || o.n ? h('div', { style: { fontSize: 'clamp(12px,1.1vw,17px)', color: C.mute, marginTop: '.8vh' } }, [o.n ? sizes[i] : '', o.p ? tests[i] : ''].filter(Boolean).join(' · ')) : []));
   // o.connect adds a QR code to the speaker's LinkedIn profile under the cards
   const Q = QR_LINKEDIN, connect = o.connect ? h('a', { href: Q.url, target: '_blank', style: { display: 'flex', alignItems: 'center', gap: '1.4vw', textDecoration: 'none', color: C.ink } },
     h('div', { style: { width: 'clamp(70px,9vw,130px)', flex: 'none' }, html: v7.qr(Q) }),
     h('div', {}, h('div', { style: { fontSize: 'clamp(16px,1.8vw,28px)', fontWeight: 700 } }, 'Connect with me on LinkedIn'),
       h('div', { style: { fontSize: 'clamp(13px,1.3vw,20px)', color: C.ink2, marginTop: '.4vh' } }, `Jeremy Chia · ${Q.url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}`))) : [];
-  stage.append(h('div', { class: 'col' }, h('div', { style: { fontSize: 'clamp(20px,2.4vw,36px)', fontWeight: 700 } }, 'These findings held up ', h('span', { style: { color: C.coral } }, 'when tested.')),
-    h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.4vw' } }, ...cards), connect));
+  const title = o.title === false ? [] : h('div', { style: { fontSize: 'clamp(20px,2.4vw,36px)', fontWeight: 700 } }, 'These findings held up ', h('span', { style: { color: C.coral } }, 'when tested.'));
+  const grid = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.4vw' } }, ...cardEls);
+  stage.append(h('div', { class: 'col' }, ...(o.qrTop ? [connect, title, grid] : [title, grid, connect])));
   return [async () => { await wait(Anim.fast ? 0 : 300); }];
 }
