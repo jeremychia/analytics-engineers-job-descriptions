@@ -1,20 +1,20 @@
 {
-  "keywords": ["\"analytics engineer\""],
+  "keywords": ["\"analytics engineer\"", "\"context engineer\"", "\"agent engineer\""],
   "time_window_days": 7,
   "max_pages_per_search": 5,
   "requests_per_sweep": 12,
   "regions": [
-    {"name": "eu", "geo_id": "91000000"},
-    {"name": "uk", "geo_id": "101165590"},
-    {"name": "norway", "geo_id": "103819153"},
-    {"name": "switzerland", "geo_id": "106693272"},
+    {"name": "emea", "geo_id": "91000007"},
     {"name": "apac", "geo_id": "91000003"},
     {"name": "nyc_metro", "geo_id": "90000070"},
     {"name": "seattle", "geo_id": "104116203", "distance_miles": 50},
     {"name": "boston", "geo_id": "102380872", "distance_miles": 50}
   ],
   "country_regions": [
-    {"name": "emea", "geo_id": "91000007"},
+    {"name": "eu", "geo_id": "91000000"},
+    {"name": "uk", "geo_id": "101165590"},
+    {"name": "norway", "geo_id": "103819153"},
+    {"name": "switzerland", "geo_id": "106693272"},
     {"name": "france", "geo_id": "105015875"},
     {"name": "netherlands", "geo_id": "102890719"},
     {"name": "germany", "geo_id": "101282230"},
@@ -44,5 +44,5 @@
     {"name": "slovenia", "geo_id": "106137034"},
     {"name": "singapore", "geo_id": "102454443"}
   ],
-  "title_include": "analytics? engineer|analytical engineer|analytics engineering|\\bbi engineer|business intelligence engineer|\\bbi developer|business intelligence developer"
+  "title_include": "analytics? engineer|analytical engineer|analytics engineering|\\bbi engineer|business intelligence engineer|\\bbi developer|business intelligence developer|context engineer|agents? engineer"
 }

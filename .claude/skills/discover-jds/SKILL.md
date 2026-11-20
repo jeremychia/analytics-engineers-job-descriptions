@@ -1,8 +1,8 @@
 ---
 name: discover-jds
-description: Sweep LinkedIn's public job search for new analytics-engineering postings in the configured regions, queue the ones not yet in the corpus, and classify them with /classify-jd. Use when asked to find, discover, scrape or refresh new job listings.
+description: Sweep LinkedIn's public job search for new analytics, context and agent engineering postings in the configured regions, queue the ones not yet in the corpus, and classify them with /classify-jd. Use when asked to find, discover, scrape or refresh new job listings.
 allowed-tools: Bash Read Write Skill
-argument-hint: '[--regions france,germany,uk,...] [--days 4] [--max 20] [--dry-run]'
+argument-hint: '[--regions emea,apac,nyc_metro,...] [--days 4] [--max 20] [--dry-run]'
 ---
 
 `$ARGUMENTS` may set `--regions`, `--days`, `--max` (postings to classify this run, default 20) and `--dry-run` (search and list only). Run every command from the repo root.
@@ -14,6 +14,7 @@ python3 scripts/discover_jobs.py search [--regions ...] [--days N]
 ```
 
 - Pass `--regions` and `--days` through only when the user gave them. Otherwise the defaults in `discovery/search_config.json` apply.
+- Sweep Europe as `emea`. Never pass a single European country or `eu`, `uk`, `norway` or `switzerland` unless the user names that country in this run.
 - Report each search line and the final counts to the user.
 - Run one sweep per session. The script spends at most `requests_per_sweep` requests, starts with the region swept least recently, and saves the page each region stopped on in `discovery/sweep_state.json`. The next sweep carries on from there, so do not pass the skipped regions by hand.
 - If any line says `blocked`, stop sweeping for this session. A dropped connection counts as a block. Do not retry, raise the page count or shorten the delay. Carry on with Step 2 using what is already queued.
@@ -67,8 +68,11 @@ Print: postings found, queued, classified, duplicates, failures, and how many re
 
 - Add or change a region in `discovery/search_config.json`. Take the `geoId` from the region's LinkedIn search URL, and add `distance_miles` for a city.
 - Check a new `geoId` before relying on it. Fetch one results page and confirm the cards' locations are in that country.
-- The default sweep covers eight regions: `eu` (all 27 members), uk, norway, switzerland, apac, nyc_metro, seattle and boston. LinkedIn throttles after roughly 10–15 search requests in a short window, so a broad region takes several sweeps to page through.
-- `country_regions` keeps one search per EU country, plus singapore and the `emea` catch-all. Use them only with `--regions`, for a catch-up sweep of one country.
+- The default sweep covers five regions: emea, apac, nyc_metro, seattle and boston. LinkedIn throttles after roughly 10–15 search requests in a short window, so a broad region takes several sweeps to page through.
+- The sweep searches three keywords: "analytics engineer", "context engineer" and "agent engineer". Agent engineer is the title Fivetran used in its launch document. `title_include` keeps the matching titles, so add a new role to both lists.
+- Each keyword is a separate search per region, so three keywords triple the requests a full pass needs.
+- `country_regions` keeps `eu`, uk, norway, switzerland, one search per EU country and singapore. Use them only when the user names that country in this run.
+- `emea` also returns Middle East and Africa postings. `scripts/geo_classify.py` has no bucket for them, so they compile into `other`.
 - A region's name only scopes the search. A record's `geo_region` comes from its `job_location`, through `scripts/geo_classify.py`.
 - The `seattle` and `boston` regions have no `geo_region` bucket in `scripts/geo_classify.py`, so their records compile into `other`.
 - The search uses LinkedIn's logged-out job search. Keep to the configured regions, keywords and page limits.
