@@ -28,12 +28,11 @@ NORDICS_CITIES = [
 ]
 
 UK_MARKERS = [
-    "united kingdom", "uk", "london", "manchester", "liverpool",
+    "united kingdom", "london", "manchester", "liverpool",
     "worthing", "luton", "holborn", "old street", "england", "scotland",
 ]
-# Checked separately with a word boundary — "bath" as a bare substring false-positives
-# on "Bathurst" (NSW, Australia), "Bathinda" (India), etc.
-UK_WORD_MARKERS = ["bath"]
+# Checked separately with a word boundary — as bare substrings, "bath" matches "Bathurst" (NSW) and "uk" matches "Ukraine".
+UK_WORD_MARKERS = ["bath", "uk"]
 
 BERLIN_MARKERS = ["berlin"]
 HAMBURG_MARKERS = ["hamburg"]
