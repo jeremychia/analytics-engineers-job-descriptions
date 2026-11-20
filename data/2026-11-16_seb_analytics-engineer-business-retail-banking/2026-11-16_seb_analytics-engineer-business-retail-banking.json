@@ -1,0 +1,155 @@
+{
+  "jd_id": "2026-11-16_seb_analytics-engineer-business-retail-banking",
+  "company": "SEB",
+  "role": "Analytics Engineer to Business & Retail Banking | SEB, Stockholm",
+  "job_location": "Solna, Stockholm County, Sweden",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 4,
+  "data_team_maturity": "mid",
+  "urgency": "urgent",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "soft",
+  "language_gate_languages": [
+    "Swedish"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 59.7,
+    "spread": 34.1,
+    "measures": {
+      "marker_vocab": {
+        "raw": 3.593,
+        "score": 13.3
+      },
+      "stock_phrases": {
+        "raw": 2.395,
+        "score": 47.9
+      },
+      "structure": {
+        "raw": 0.12,
+        "score": 24.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.172,
+        "score": 100.0
+      },
+      "burstiness": {
+        "raw": 0.376,
+        "score": 100.0
+      },
+      "specificity": {
+        "raw": 7.425,
+        "score": 73.1
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "lever",
+  "ats_job_id": "41bdbf23-8295-4f62-b58c-24df2af08946",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": true,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": true,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "BigQuery",
+    "Terraform"
+  ],
+  "responsibilities": [
+    "Create and maintain the data infrastructure, architecture and models that make digital behavioural data reliable and easy to use",
+    "Translate business requirements into sustainable technical and data solutions, owning them through to production",
+    "Design scalable and cost-efficient transformation pipelines",
+    "Develop event-based and cross-channel data models with consistent definitions at event, session and user level",
+    "Validate data, monitor quality and troubleshoot pipeline and data issues",
+    "Ensure datasets, metadata, documentation and business definitions are trustworthy for analysts, business users and AI models",
+    "Contribute hands-on with BigQuery, Dataform, SQL, JavaScript, Terraform and Git-based workflows",
+    "Support secure access management",
+    "Help build BRB's cloud-based data and analytics platform"
+  ],
+  "responsibilities_source": "inferred_from_prose",
+  "source_url": "https://jobs.eu.lever.co/seb/41bdbf23-8295-4f62-b58c-24df2af08946",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4488883018/",
+  "evidence": {
+    "velocity_vs_rigour": "validate data, monitor quality, troubleshoot pipeline and data issues",
+    "velocity_vs_rigour_explanation": "The role centres on trustworthy, validated data with no speed language.",
+    "domain_risk": "a leading financial institution",
+    "domain_risk_explanation": "Retail banking data at SEB is a default-high regulated sector.",
+    "collaboration_width": "analysts; engineers; architects; platform teams",
+    "data_team_maturity": "strengthening the Data, Analytics & CIO organization",
+    "data_team_maturity_explanation": "An existing data organisation is being strengthened while a new cloud platform is built, so the function is growing.",
+    "jd_authorship": "developing event-based and cross-channel data models, and creating consistent definitions at event, session and user level",
+    "jd_authorship_explanation": "The prose names event, session and user grains and the BigQuery and Dataform stack, written by someone who knows the work.",
+    "stakeholder_orientation": "suitable for downstream consumption by analysts, business users and AI models",
+    "stakeholder_orientation_explanation": "The output is data products for analysts and AI consumers inside the bank.",
+    "autonomy_level": "taking ownership from agreed requirements through implementation and production",
+    "autonomy_level_explanation": "The role owns delivery of agreed requirements and contributes hands-on to a platform others shape.",
+    "ai_role": "make it ready for both people and AI",
+    "ai_role_explanation": "The candidate prepares behavioural data and definitions for AI models to consume.",
+    "testing_framing": "validate data, monitor quality",
+    "testing_framing_explanation": "Data validation and quality monitoring are stated duties.",
+    "loss_aversion_framing": "trusted, scalable and business-ready solutions",
+    "loss_aversion_framing_explanation": "Trust in the data is the opening framing and recurs through the role summary.",
+    "greenfield_vs_fix": "You will be part of building BRB’s cloud-based data and analytics platform",
+    "greenfield_vs_fix_explanation": "A new platform is being built while existing pipelines are improved for maintainability and cost.",
+    "language_gate": "good written and spoken English. Swedish is an advantage.",
+    "urgency": "no later than 2026-11-24",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "ensuring that datasets, metadata, documentation and business definitions are trustworthy and suitable for downstream consumption",
+    "ats_keywords": [
+      "Analytics Engineer",
+      "BigQuery",
+      "Dataform",
+      "Google Cloud Platform",
+      "Terraform",
+      "digital behavioural data",
+      "event-based",
+      "data modelling",
+      "access management",
+      "DevSecOps"
+    ]
+  }
+}
