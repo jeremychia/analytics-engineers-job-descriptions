@@ -21684,5 +21684,280 @@
    "Stay current with advancements in Generative AI, LLMs, Retrieval-Augmented Generation (RAG), agents, and prompt engineering techniques."
   ],
   "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+  "bullets": [
+   "Design and build dimensional data models (fact & dimension tables) using Kimball modeling principles, optimized for analytics and reporting workloads.",
+   "Design and maintain Delta Lake tables in Databricks structured specifically for efficient, high-performance querying and reporting not for raw ingestion.",
+   "Build and maintain semantic layers that enable self-service analytics, giving business users and BI Analysts a single, trusted, well-documented source of truth.",
+   "Own data modeling standards, naming conventions, and structure across the analytics layer to ensure consistency and quality across projects.",
+   "Continuously evolve models to be future-proof: anticipate new business questions and data sources rather than re-architecting reactively.",
+   "Optimize table design, partitioning, and query patterns to balance performance with cost efficiency on Databricks (compute usage, storage, and job runtime).",
+   "Work directly with business stakeholders to translate ambiguous business needs into scalable, well-designed data models.",
+   "Partner closely with BI Analysts to ensure models support fast, flexible reporting and dashboarding.",
+   "Manage and govern data assets using Unity Catalog, ensuring proper access control, documentation, and discoverability.",
+   "Write clean, well-documented, efficient code and maintain clear data documentation so models are understandable and maintainable by others.",
+   "Participate in the full project lifecycle requirements, design, build, testing, and change management in an Agile/DevOps environment.",
+   "Contribute to ongoing process improvement in how the team builds and governs data models."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+  "bullets": [
+   "Architect and implement data ingestion, transformation, and storage processes, ensuring data is accurate, reliable, and accessible for reporting, dashboards, and AI-driven use cases.",
+   "Collaborate with consultants, solution architects, and client stakeholders to translate business requirements into scalable data models and warehouses aligned with SAP and cloud platform best practices.",
+   "Optimize ETL workflows, improve data quality and performance, and support analytics and BI tools.",
+   "Contribute to reusable data frameworks for migration, modernization, and automation initiatives.",
+   "Document data designs, monitor production data assets, and proactively identify opportunities to enhance data-driven decision-making for clients."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+  "bullets": [
+   "Develop and maintain dashboards, stories, and analytical applications using SAP Analytics Cloud (SAC).",
+   "Build and manage SAC data models using enterprise data sources.",
+   "Develop Tableau dashboards and reports using calculations, parameters, LOD expressions, and actions.",
+   "Work with SAP Datasphere and other data sources to ensure reliable data connectivity.",
+   "Perform data validation using SQL and optimize dashboard performance.",
+   "Implement role-based access controls and follow data governance standards.",
+   "Support SAC Planning, financial or supply-chain reporting, and migration of legacy reports where required."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+  "bullets": [
+   "Own the pipeline from transaction to recognised revenue in dbt, so every order can be traced through to the revenue it generates, with refunds, adjustments and multi-currency handled properly",
+   "Build finance and revenue models, including revenue logic, that Finance and commercial teams rely on for reporting and forecasting",
+   "Reconcile against third-party systems and the core finance platform",
+   "Partner with Finance and external implementation partners to validate that models and definitions carry over correctly as the business moves through a major finance systems transformation",
+   "Set standards for testing, documentation, monitoring and data governance",
+   "Define the semantic layer and drive self-service analytics on a modern BI tool",
+   "Work with analytics and data engineers to keep ELT workflows fresh and reliable"
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+  "bullets": [
+   "You\u2019ll define, design and deploy critical analytical pipelines, delivering curated datasets for advanced analytics, reporting and AI and machine-learning applications.",
+   "You\u2019ll develop sophisticated transformations and scalable data models, keeping pipelines documented, observable and built to strong data-quality and governance standards.",
+   "You\u2019ll collaborate with BI Analysts and Data Scientists to improve methodologies, reporting and production-ready feature engineering, while working with architects and data stewards to align solutions with business priorities.",
+   "You\u2019ll provide technical leadership and mentoring, communicate complex concepts clearly to stakeholders and help shape the future direction of easyJet\u2019s data engineering and analytics practices."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+  "bullets": [
+   "Define and evolve analytics modeling standards, architectural patterns, and semantic layers across domains to ensure consistent, trusted, and scalable analytics.",
+   "Drive data mesh enablement across analytics by defining domain boundaries, ownership models, data products, and shared guardrails that scale self-service without fragmentation.",
+   "Own data governance for analytics, including data privacy, RBAC, access patterns, and compliance requirements, ensuring secure and regulated use of data across tools and domains.",
+   "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+   "Own end-to-end lineage, metadata, and cataloging practices to ensure analytics assets are discoverable, well-documented, and easy to understand and trust.",
+   "Act as the technical escalation point and mentor for Analytics Engineers, leading deep reviews and raising standards in modeling, testing, and architecture.",
+   "Lead complex, cross-domain analytics initiatives independently from problem definition through delivery, coordinating with Data Engineering, Product, and business stakeholders."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+  "bullets": [
+   "Configure trusted datasets, semantic instructions, business rules, sample and verified queries, synonyms, clarification flows, citations, and response guardrails.",
+   "Build experiences using Snowflake Cortex Analyst/Search/Agents and AI Functions, Databricks Genie/AI-BI and Unity Catalog semantics, Microsoft Copilot Studio/Fabric/Azure AI, and SAP BDC/Joule or analytical AI capabilities.",
+   "Implement RAG, semantic search, embeddings, vector stores, tool/function calling, structured outputs, agent orchestration, identity-aware retrieval, prompt/version management, and human escalation.",
+   "Create golden question sets, labeled test data, automated regression evaluations, adversarial/security testing, telemetry, and quality dashboards.",
+   "Apply RBAC, DLP, privacy, retention, logging, auditability, model and data access controls, safety policies, and Responsible AI governance.",
+   "Monitor adoption, failures, hallucination/grounding risks, semantic drift, latency, capacity, token/compute consumption, and platform changes.",
+   "Partner with subject-matter experts, semantic engineers, BI developers, cybersecurity, governance, legal/privacy, and platform teams for production acceptance."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+  "bullets": [
+   "Building and maintaining data pipelines, data models and reporting datasets.",
+   "Developing insightful Power BI reports and dashboards that support business decision-making.",
+   "Writing and optimising SQL queries to transform and analyse data.",
+   "Working with data from ERP, CRM, finance, operational and manufacturing systems.",
+   "Collaborating with stakeholders across the business to understand reporting requirements and deliver practical solutions.",
+   "Supporting the ongoing development and governance of the Microsoft Fabric environment.",
+   "Helping drive best practice around reporting, data quality and analytics capability across the organisation."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+  "bullets": [
+   "Design, develop and maintain scalable data models using dbt and Snowflake",
+   "Build and optimise ELT pipelines using tools such as Matillion and Snowflake",
+   "Develop reusable, well-documented datasets that support reporting and analytics across the business",
+   "Implement testing, documentation and data quality frameworks to ensure data integrity",
+   "Manage and maintain API integrations, ensuring reliable data ingestion and scheduled refresh processes",
+   "Apply dimensional modelling principles and best practices to create consistent, business-focused data structures",
+   "Monitor pipeline performance, troubleshoot issues and proactively resolve data challenges",
+   "Collaborate with analysts and technical teams to deliver high-quality, analytics-ready solutions",
+   "Contribute to continuous improvement initiatives and help drive best practices across the data function"
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+  "bullets": [
+   "Develop dashboards and reports on business intelligence platforms, analyze existing solutions, and maintain them.",
+   "Ensure the continuous operation of business intelligence platforms and decision support systems, maintaining consistency in reporting.",
+   "Perform testing and maintenance activities across business intelligence processes.",
+   "Work closely with business stakeholders and data teams to translate business needs into analytical solutions.",
+   "Contribute to performance optimization and architecture management for BI reporting tools.",
+   "Develop new features, API integrations, and automation solutions for AI-powered applications and BI engineering tools, effectively using AI-assisted coding tools throughout the development process.",
+   "Apply data governance, access control, and data quality principles across BI solutions and AI-powered applications.",
+   "Follow team standards throughout the software development lifecycle.",
+   "Collaborate with relevant technical teams on application testing and production deployments."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+  "bullets": [
+   "Concevoir, industrialiser et maintenir des pipelines de donn\u00e9es sur Microsoft Fabric.",
+   "Mod\u00e9liser la donn\u00e9e et en garantir la qualit\u00e9 : tests, supervision, documentation.",
+   "Concevoir des rapports Power BI clairs et performants pour les \u00e9quipes m\u00e9tier.",
+   "Installer les bonnes pratiques d'ing\u00e9nierie data : versioning, CI/CD, revues de code, conventions.",
+   "Pr\u00e9parer la donn\u00e9e pour des cas d'usage IA et participer \u00e0 leur mise en production.",
+   "Accompagner et mentorer les data analysts de l'\u00e9quipe."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+  "bullets": [
+   "Collaborate with business teams to understand their data needs and deliver analytics solutions.",
+   "Design, develop and maintain scalable data pipelines and architectures.",
+   "Create and manage data models, databases and data warehouses.",
+   "Optimise data systems to improve performance and reliability.",
+   "Implement data governance and security measures to protect data integrity and ensure compliance.",
+   "Develop Power BI dashboards and analytical reports to support decision-making.",
+   "Mentor colleagues and provide technical guidance.",
+   "Keep up to date with developments in data engineering, analytics and business intelligence."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+  "bullets": [
+   "Maintain and develop a centralized metrics glossary, ensuring consistent definitions and standardized metrics across data sources, dashboards, and reporting environments.",
+   "Collaborate with business stakeholders to understand their analytical needs, identify business requirements, and translate them into effective visualization concepts and BI solutions.",
+   "Design, develop, and maintain interactive dashboards and reports using Tableau and other Business Intelligence platforms.",
+   "Improve existing reporting solutions to enhance usability, accuracy, consistency, and accessibility of business insights.",
+   "Support colleagues and business users in adopting BI tools, data visualization best practices, and standardized reporting methodologies.",
+   "Develop and promote self-service analytics capabilities, enabling business teams to independently access and interpret relevant data.",
+   "Prepare and structure reliable datasets and standardized metrics for integration with AI-powered analytical tools and workflows.",
+   "Establish and maintain consistent visual design standards, dashboard layouts, filtering systems, and reporting guidelines.",
+   "Ensure data visualization solutions are intuitive, accurate, and adapted to the needs of different stakeholder groups.",
+   "Document dashboards, business metrics, data definitions, and reporting methodologies to ensure transparency and long-term maintainability.",
+   "Identify opportunities to improve BI processes, automate repetitive reporting tasks, and increase the efficiency of analytical workflows.",
+   "Work autonomously while taking ownership of BI deliverables and contributing to the continuous improvement of the analytics function."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+  "bullets": [
+   "You will design and own the data models that matter: dimensional models, data marts and semantic layers built with dbt, from business requirement to production.",
+   "You will set the analytics engineering standards on your projects: modelling conventions, testing strategy, documentation, code review and CI with GitHub Actions.",
+   "You will sit with client business and data teams to turn ambiguous questions (\u201cwhy are our numbers different from Finance\u2019s?\u201d) into clear metric definitions and models that answer them.",
+   "You will gather what analytics engineering teams need from the platform and design the features that solve it, working alongside our data platform engineers (Terraform, Dagster, Elementary for observability).",
+   "As technical lead, you will mentor other analytics engineers, review their models and be the reference for modelling decisions. No direct reports: this is a hands-on lead role, and you will still write a lot of SQL."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_mobilezone_data-analytics-engineer",
+  "bullets": [
+   "Gesch\u00e4ftslogik verstehen: Gemeinsam mit Fachbereichen und Softwareteams analysierst du Prozesse, Quelldaten und Anwendungslogik. Du kl\u00e4rst Kennzahlen, Gesch\u00e4ftsregeln und Datendefinitionen und \u00fcbersetzt sie in umsetzbare Anforderungen.",
+   "Datenmodelle entwickeln: Du entwirfst dimensionale Modelle und implementierst wartbare, getestete Transformationen \u00fcber klar strukturierte dbt-Layer.",
+   "Datenprodukte bauen: Mit Python, SQL und PySpark entwickelst du Datenverarbeitung, Berechnungsjobs und analytische L\u00f6sungen \u2013 von Databricks-nativen Dashboards bis zu interaktiven Anwendungen, beispielsweise mit Streamlit.",
+   "Vielseitig mitwirken: Je nach Bedarf bringst du ML-Modelle innerhalb unserer bestehenden MLOps-Prozesse in den Betrieb, analysierst Plattform- und Verarbeitungskosten oder optimierst bestehende Workloads.",
+   "Qualit\u00e4t und Betrieb sichern: Du nutzt Git, Code Reviews, automatisierte Tests und CI/CD, dokumentierst Gesch\u00e4ftslogik und sorgst im Team f\u00fcr zuverl\u00e4ssige, performante und wirtschaftliche L\u00f6sungen."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+  "bullets": [
+   "We are looking for a motivated Analytics Engineer (m/f/d) to support us in the green revolution of the electricity market as a digital and smart electricity provider.",
+   "As a key member of our Trading team, you will take ownership of the data behind our trading, from pipelines and models to the analyses and dashboards that guide our decisions. Your work helps us shape how we trade energy and build a smarter, more flexible energy system.",
+   "Build and own our ETL pipelines for all data sources, including smart meter measurements, weather data, energy market data, home energy management system (HEMS) data, and trade data",
+   "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+   "Understand our business logic and provide clean, ready-to-use data for our trading algorithms and ML models",
+   "Analyze trading, portfolio, and energy market data to find patterns and explain what drives our results",
+   "Build and own our Python-based dashboards, so the team can track performance, positions, and data quality"
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_raona_data-analytics-engineer",
+  "bullets": [
+   "Desarrollar y mantener transformaciones y modelos de datos con Snowflake y dbt.",
+   "Implementar cargas incrementales, controles de calidad, tests y documentaci\u00f3n.",
+   "Investigar y resolver incidencias habituales en los procesos de datos.",
+   "Aplicar mejoras de rendimiento y consumo siguiendo las pautas del equipo.",
+   "Colaborar con el equipo de BI para preparar datos destinados a informes y an\u00e1lisis.",
+   "Participar en la revisi\u00f3n de c\u00f3digo y en los despliegues entre entornos."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+  "bullets": [
+   "Mod\u00e9lisation et d\u00e9veloppement des donn\u00e9es : concevoir, d\u00e9velopper et industrialiser des mod\u00e8les de donn\u00e9es complexes permettant d'analyser les ventes, les stocks, les donn\u00e9es concurrentielles et les activit\u00e9s clients.",
+   "Analyse des besoins m\u00e9tiers : comprendre les enjeux fonctionnels et les usages des \u00e9quipes Pricing, Sports et RGM afin de proposer des solutions data adapt\u00e9es.",
+   "Construction de la Semantic Layer : contribuer au d\u00e9veloppement et \u00e0 l'enrichissement des couches Insights & All-Metrics pour faciliter l'exploitation des donn\u00e9es.",
+   "Accompagnement des utilisateurs : apporter son expertise aux \u00e9quipes analytiques et garantir une utilisation pertinente et efficace des mod\u00e8les de donn\u00e9es.",
+   "Qualit\u00e9 et performance : mettre en place des dispositifs de monitoring, fiabiliser les donn\u00e9es, optimiser les traitements et ma\u00eetriser les co\u00fbts d'infrastructure.",
+   "Industrialisation : participer aux bonnes pratiques de d\u00e9veloppement, aux revues de code, au CI/CD et aux m\u00e9thodes de travail collaboratives."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+  "bullets": [
+   "Accompagner l\u2019unification des donn\u00e9es Sustainability du groupe pour alimenter les analyses et les tableaux de bord de suivi des consommations d\u2019eau, d\u2019\u00e9nergie et du gaspillage alimentaire.",
+   "\u00c9tablir et s\u00e9curiser les connexions aux sources, notamment Resource Advisor et les r\u00e9f\u00e9rentiels internes, via API, exports ou connecteurs.",
+   "Concevoir et automatiser les pipelines d\u2019ingestion, en garantissant l\u2019int\u00e9grit\u00e9 et la fra\u00eecheur des donn\u00e9es.",
+   "Structurer et mod\u00e9liser les donn\u00e9es dans Snowflake, avec des transformations dbt et une orchestration Airflow.",
+   "Mettre en place les contr\u00f4les qualit\u00e9, la gestion des m\u00e9tadonn\u00e9es, la tra\u00e7abilit\u00e9 et le suivi des erreurs.",
+   "D\u00e9velopper les vues et agr\u00e9gats n\u00e9cessaires aux restitutions Tableau pour les \u00e9quipes Sustainability et leurs interlocuteurs r\u00e9gionaux.",
+   "Documenter les pipelines, les mod\u00e8les, les r\u00e8gles de transformation et les points de reprise."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_upstars_bi-engineer",
+  "bullets": [
+   "\u0440\u043e\u0431\u043e\u0442\u0430 \u0437 \u0433\u043b\u043e\u0441\u0430\u0440\u0456\u0454\u043c \u043c\u0435\u0442\u0440\u0438\u043a, \u0443\u043d\u0456\u0444\u0456\u043a\u0430\u0446\u0456\u044f \u043c\u0435\u0442\u0440\u0438\u043a \u0443 \u0440\u0435\u043f\u043e\u0440\u0442\u0438\u043d\u0433\u0443, \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 \u0454\u0434\u0438\u043d\u0438\u0445 \u0432\u0438\u0437\u043d\u0430\u0447\u0435\u043d\u044c \u0443 \u0434\u0436\u0435\u0440\u0435\u043b\u0430\u0445 \u0434\u0430\u043d\u0438\u0445 \u0456 \u0437\u0432\u0456\u0442\u0430\u0445;",
+   "\u043a\u043e\u043c\u0443\u043d\u0456\u043a\u0430\u0446\u0456\u044f \u0437\u0456 \u0441\u0442\u0435\u0439\u043a\u0445\u043e\u043b\u0434\u0435\u0440\u0430\u043c\u0438, \u0430\u043d\u0430\u043b\u0456\u0437 \u0431\u0456\u0437\u043d\u0435\u0441-\u043f\u043e\u0442\u0440\u0435\u0431 \u0456 \u043f\u0435\u0440\u0435\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u044f \u0457\u0445 \u043d\u0430 \u043a\u043e\u043d\u0446\u0435\u043f\u0446\u0456\u0457 \u0432\u0456\u0437\u0443\u0430\u043b\u0456\u0437\u0430\u0446\u0456\u0439 \u0442\u0430 \u0440\u0456\u0448\u0435\u043d\u043d\u044f;",
+   "\u043f\u0440\u043e\u0454\u043a\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0442\u0430 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u044f \u0434\u0430\u0448\u0431\u043e\u0440\u0434\u0456\u0432 \u0456 \u0437\u0432\u0456\u0442\u0456\u0432 \u0443 Tableau \u0442\u0430 \u0456\u043d\u0448\u0438\u0445 BI-\u0441\u0438\u0441\u0442\u0435\u043c\u0430\u0445; \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 \u0442\u0430 \u043f\u043e\u043a\u0440\u0430\u0449\u0435\u043d\u043d\u044f \u043d\u0430\u044f\u0432\u043d\u043e\u0457 \u0437\u0432\u0456\u0442\u043d\u043e\u0441\u0442\u0456; \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 \u043a\u043e\u043b\u0435\u0433 \u0443 \u0440\u043e\u0431\u043e\u0442\u0456 \u0437 BI-\u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438 \u0442\u0430 \u043f\u0456\u0434\u0445\u043e\u0434\u0430\u043c\u0438 \u0434\u043e \u0432\u0456\u0437\u0443\u0430\u043b\u0456\u0437\u0430\u0446\u0456\u0457;",
+   "\u0440\u043e\u0437\u0432\u0438\u0442\u043e\u043a \u0456 \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 self-service \u0430\u043d\u0430\u043b\u0456\u0442\u0438\u043a\u0438, \u043f\u0456\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430 \u0434\u0430\u043d\u0438\u0445 \u0456 \u043c\u0435\u0442\u0440\u0438\u043a \u0434\u043b\u044f \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f \u0437 AI-\u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438;",
+   "\u0434\u043e\u0442\u0440\u0438\u043c\u0430\u043d\u043d\u044f \u0454\u0434\u0438\u043d\u043e\u0433\u043e \u0432\u0456\u0437\u0443\u0430\u043b\u044c\u043d\u043e\u0433\u043e \u0441\u0442\u0438\u043b\u044e, \u0441\u0438\u0441\u0442\u0435\u043c\u0438 \u0444\u0456\u043b\u044c\u0442\u0440\u0456\u0432 \u0456 \u043f\u0440\u0430\u0432\u0438\u043b \u043f\u043e\u0431\u0443\u0434\u043e\u0432\u0438 \u0437\u0432\u0456\u0442\u043d\u043e\u0441\u0442\u0456;",
+   "\u0432\u0435\u0434\u0435\u043d\u043d\u044f \u0434\u043e\u043a\u0443\u043c\u0435\u043d\u0442\u0430\u0446\u0456\u0457 \u0434\u043e \u0437\u0432\u0456\u0442\u0456\u0432, \u043c\u0435\u0442\u0440\u0438\u043a \u0456 \u043f\u0440\u0430\u0432\u0438\u043b."
+  ],
+  "source": "captured"
+ },
+ {
+  "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+  "bullets": [
+   "Build and maintain interactive dashboards, reports, and business intelligence services using Power BI.",
+   "Collect, import, analyse, and transform data from various sources for business intelligence purposes.",
+   "Interpret and translate complex business requirements into technical specifications and reports.",
+   "Develop tabular and multidimensional models to meet business requirements and adhere to warehouse standards.",
+   "Create, publish, and maintain Power BI reports, ensuring timely delivery based on business needs.",
+   "Conduct unit tests and develop database queries to troubleshoot and resolve issues.",
+   "Enhance and optimize existing reports and collaborate with teams to integrate new reporting features."
+  ],
+  "source": "captured"
  }
 ]

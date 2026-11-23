@@ -1,108 +1,108 @@
 {
- "corpus_size": 1531,
- "n_jds_with_parsed_responsibilities": 1513,
- "total_bullets_extracted": 12518,
- "n_bullets_considered": 12515,
- "n_bullets_with_theme": 10204,
- "total_theme_tags_assigned": 20228,
- "uncategorized_bullet_count": 2311,
+ "corpus_size": 1552,
+ "n_jds_with_parsed_responsibilities": 1534,
+ "total_bullets_extracted": 12667,
+ "n_bullets_considered": 12664,
+ "n_bullets_with_theme": 10332,
+ "total_theme_tags_assigned": 20499,
+ "uncategorized_bullet_count": 2332,
  "max_dedup_delta_pct_points": 0.4,
  "theme_stats": [
   {
    "theme": "BI & Reporting/Dashboards",
-   "n_jds": 1125,
-   "pct_of_jds": 74.4,
-   "n_bullets": 2654
+   "n_jds": 1144,
+   "pct_of_jds": 74.6,
+   "n_bullets": 2703
   },
   {
    "theme": "Stakeholder Collaboration & Requirements",
-   "n_jds": 1111,
-   "pct_of_jds": 73.4,
-   "n_bullets": 2204
+   "n_jds": 1124,
+   "pct_of_jds": 73.3,
+   "n_bullets": 2225
   },
   {
    "theme": "Data Modeling & Transformation",
-   "n_jds": 1109,
-   "pct_of_jds": 73.3,
-   "n_bullets": 2590
+   "n_jds": 1123,
+   "pct_of_jds": 73.2,
+   "n_bullets": 2618
   },
   {
    "theme": "Data Quality & Testing",
-   "n_jds": 1102,
-   "pct_of_jds": 72.8,
-   "n_bullets": 2026
+   "n_jds": 1121,
+   "pct_of_jds": 73.1,
+   "n_bullets": 2056
   },
   {
    "theme": "Governance & Documentation",
-   "n_jds": 963,
-   "pct_of_jds": 63.6,
-   "n_bullets": 1729
+   "n_jds": 978,
+   "pct_of_jds": 63.8,
+   "n_bullets": 1753
   },
   {
    "theme": "Pipeline Engineering & Orchestration",
-   "n_jds": 892,
-   "pct_of_jds": 59.0,
-   "n_bullets": 1355
+   "n_jds": 904,
+   "pct_of_jds": 58.9,
+   "n_bullets": 1376
   },
   {
    "theme": "Business Analysis & Insight Generation",
-   "n_jds": 833,
-   "pct_of_jds": 55.1,
-   "n_bullets": 1466
+   "n_jds": 844,
+   "pct_of_jds": 55.0,
+   "n_bullets": 1481
   },
   {
    "theme": "Data Infrastructure & Warehouse Ops",
-   "n_jds": 805,
-   "pct_of_jds": 53.2,
-   "n_bullets": 1276
+   "n_jds": 820,
+   "pct_of_jds": 53.5,
+   "n_bullets": 1296
   },
   {
    "theme": "Performance & Cost Optimization",
-   "n_jds": 742,
-   "pct_of_jds": 49.0,
-   "n_bullets": 1200
+   "n_jds": 753,
+   "pct_of_jds": 49.1,
+   "n_bullets": 1215
   },
   {
    "theme": "Architecture & Platform Strategy",
-   "n_jds": 624,
-   "pct_of_jds": 41.2,
-   "n_bullets": 938
+   "n_jds": 633,
+   "pct_of_jds": 41.3,
+   "n_bullets": 947
   },
   {
    "theme": "Data Ownership (end-to-end)",
-   "n_jds": 510,
-   "pct_of_jds": 33.7,
-   "n_bullets": 707
+   "n_jds": 516,
+   "pct_of_jds": 33.6,
+   "n_bullets": 719
   },
   {
    "theme": "Self-Service Enablement & Data Literacy",
-   "n_jds": 509,
-   "pct_of_jds": 33.6,
-   "n_bullets": 662
+   "n_jds": 514,
+   "pct_of_jds": 33.5,
+   "n_bullets": 667
   },
   {
    "theme": "AI & Agentic Workflows",
-   "n_jds": 486,
-   "pct_of_jds": 32.1,
-   "n_bullets": 847
+   "n_jds": 494,
+   "pct_of_jds": 32.2,
+   "n_bullets": 858
   },
   {
    "theme": "Security, Privacy & Risk",
-   "n_jds": 226,
+   "n_jds": 229,
    "pct_of_jds": 14.9,
-   "n_bullets": 290
+   "n_bullets": 295
   },
   {
    "theme": "Mentorship & Leadership",
-   "n_jds": 215,
-   "pct_of_jds": 14.2,
-   "n_bullets": 230
+   "n_jds": 220,
+   "pct_of_jds": 14.3,
+   "n_bullets": 235
   },
   {
    "theme": "Vendor & Tooling Evaluation",
-   "n_jds": 49,
-   "pct_of_jds": 3.2,
-   "n_bullets": 54
+   "n_jds": 50,
+   "pct_of_jds": 3.3,
+   "n_bullets": 55
   }
  ],
  "jd_theme_sets": {
@@ -14415,6 +14415,214 @@
    "Governance & Documentation",
    "Performance & Cost Optimization",
    "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks": [
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Ownership (end-to-end)",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization",
+   "Pipeline Engineering & Orchestration",
+   "Self-Service Enablement & Data Literacy",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_aventiq_data-engineer-data-analytics-engineer": [
+   "AI & Agentic Workflows",
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization",
+   "Pipeline Engineering & Orchestration",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics": [
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization"
+  ],
+  "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance": [
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Modeling & Transformation",
+   "Data Ownership (end-to-end)",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Pipeline Engineering & Orchestration",
+   "Self-Service Enablement & Data Literacy",
+   "Stakeholder Collaboration & Requirements",
+   "Vendor & Tooling Evaluation"
+  ],
+  "2026-11-23_easyjet_senior-data-analytics-engineer": [
+   "AI & Agentic Workflows",
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Data Modeling & Transformation",
+   "Governance & Documentation",
+   "Mentorship & Leadership",
+   "Pipeline Engineering & Orchestration",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_enfuce_senior-analytics-engineer": [
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Ownership (end-to-end)",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Mentorship & Leadership",
+   "Performance & Cost Optimization",
+   "Security, Privacy & Risk",
+   "Self-Service Enablement & Data Literacy",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_everestdx_business-intelligence-engineer": [
+   "AI & Agentic Workflows",
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Pipeline Engineering & Orchestration",
+   "Security, Privacy & Risk",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_hays_data-analytics-engineer-microsoft-fabric": [
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Pipeline Engineering & Orchestration",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_helping-hands-home-care_analytics-engineer": [
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization",
+   "Pipeline Engineering & Orchestration",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_hepsiburada_business-intelligence-engineer": [
+   "AI & Agentic Workflows",
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_highco-group_lead-data-engineer-analytics-engineer": [
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Mentorship & Leadership",
+   "Pipeline Engineering & Orchestration"
+  ],
+  "2026-11-23_hn-services-portugal_senior-data-analytics-engineer": [
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Mentorship & Leadership",
+   "Performance & Cost Optimization",
+   "Pipeline Engineering & Orchestration",
+   "Security, Privacy & Risk",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_jobgether_bi-engineer-spain": [
+   "AI & Agentic Workflows",
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Ownership (end-to-end)",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization",
+   "Self-Service Enablement & Data Literacy",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_lenstra_senior-analytics-engineer": [
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Ownership (end-to-end)",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Mentorship & Leadership",
+   "Pipeline Engineering & Orchestration"
+  ],
+  "2026-11-23_mobilezone_data-analytics-engineer": [
+   "AI & Agentic Workflows",
+   "BI & Reporting/Dashboards",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Quality & Testing"
+  ],
+  "2026-11-23_ostrom_analytics-engineer-power-trading": [
+   "AI & Agentic Workflows",
+   "Architecture & Platform Strategy",
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Ownership (end-to-end)",
+   "Data Quality & Testing",
+   "Performance & Cost Optimization",
+   "Pipeline Engineering & Orchestration"
+  ],
+  "2026-11-23_raona_data-analytics-engineer": [
+   "Data Infrastructure & Warehouse Ops",
+   "Data Quality & Testing"
+  ],
+  "2026-11-23_segula-technologies_analytics-engineer-pricing": [
+   "Architecture & Platform Strategy",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Performance & Cost Optimization",
+   "Stakeholder Collaboration & Requirements"
+  ],
+  "2026-11-23_size-up-consulting_data-analytics-engineer-confirme": [
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Pipeline Engineering & Orchestration"
+  ],
+  "2026-11-23_upstars_bi-engineer": [
+   "AI & Agentic Workflows",
+   "BI & Reporting/Dashboards",
+   "Self-Service Enablement & Data Literacy"
+  ],
+  "2026-11-23_valuemomentum_power-bi-developer": [
+   "BI & Reporting/Dashboards",
+   "Business Analysis & Insight Generation",
+   "Data Infrastructure & Warehouse Ops",
+   "Data Modeling & Transformation",
+   "Data Quality & Testing",
+   "Governance & Documentation",
+   "Performance & Cost Optimization",
+   "Stakeholder Collaboration & Requirements"
   ]
  },
  "examples_by_theme": {
@@ -27594,6 +27802,146 @@
     "jd_id": "2026-11-16_trendyol-group_analytics-engineer",
     "bullet": "Own the end-to-end design, development, and maintenance of SQL-based data models, ensuring consistency, performance, and reliability within the data warehouse.",
     "matched_text": "data models"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and build dimensional data models (fact & dimension tables) using Kimball modeling principles, optimized for analytics and reporting workloads.",
+    "matched_text": "build dimensional data models"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Build and maintain semantic layers that enable self-service analytics, giving business users and BI Analysts a single, trusted, well-documented source of truth.",
+    "matched_text": "semantic layer"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Own data modeling standards, naming conventions, and structure across the analytics layer to ensure consistency and quality across projects.",
+    "matched_text": "data modeling"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Work directly with business stakeholders to translate ambiguous business needs into scalable, well-designed data models.",
+    "matched_text": "data models"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Contribute to ongoing process improvement in how the team builds and governs data models.",
+    "matched_text": "builds and governs data models"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Architect and implement data ingestion, transformation, and storage processes, ensuring data is accurate, reliable, and accessible for reporting, dashboards, and AI-driven use cases.",
+    "matched_text": "transformation"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Collaborate with consultants, solution architects, and client stakeholders to translate business requirements into scalable data models and warehouses aligned with SAP and cloud platform best practices.",
+    "matched_text": "data models"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Build and manage SAC data models using enterprise data sources.",
+    "matched_text": "Build and manage SAC data models"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Build finance and revenue models, including revenue logic, that Finance and commercial teams rely on for reporting and forecasting",
+    "matched_text": "Build finance and revenue models"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Partner with Finance and external implementation partners to validate that models and definitions carry over correctly as the business moves through a major finance systems transformation",
+    "matched_text": "transformation"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Define the semantic layer and drive self-service analytics on a modern BI tool",
+    "matched_text": "semantic layer"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll develop sophisticated transformations and scalable data models, keeping pipelines documented, observable and built to strong data-quality and governance standards.",
+    "matched_text": "transformations"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Define and evolve analytics modeling standards, architectural patterns, and semantic layers across domains to ensure consistent, trusted, and scalable analytics.",
+    "matched_text": "semantic layer"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Drive data mesh enablement across analytics by defining domain boundaries, ownership models, data products, and shared guardrails that scale self-service without fragmentation.",
+    "matched_text": "data product"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+    "matched_text": "transformation"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Building and maintaining data pipelines, data models and reporting datasets.",
+    "matched_text": "Building and maintaining data pipelines, data models"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Writing and optimising SQL queries to transform and analyse data.",
+    "matched_text": "transform"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Design, develop and maintain scalable data models using dbt and Snowflake",
+    "matched_text": "data models"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Apply dimensional modelling principles and best practices to create consistent, business-focused data structures",
+    "matched_text": "dimensional model"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Create and manage data models, databases and data warehouses.",
+    "matched_text": "data models"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will design and own the data models that matter: dimensional models, data marts and semantic layers built with dbt, from business requirement to production.",
+    "matched_text": "data models"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will sit with client business and data teams to turn ambiguous questions (\u201cwhy are our numbers different from Finance\u2019s?\u201d) into clear metric definitions and models that answer them.",
+    "matched_text": "metric definition"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "matched_text": "data modeling"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Understand our business logic and provide clean, ready-to-use data for our trading algorithms and ML models",
+    "matched_text": "business logic"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Construction de la Semantic Layer : contribuer au d\u00e9veloppement et \u00e0 l'enrichissement des couches Insights & All-Metrics pour faciliter l'exploitation des donn\u00e9es.",
+    "matched_text": "Semantic Layer"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Structurer et mod\u00e9liser les donn\u00e9es dans Snowflake, avec des transformations dbt et une orchestration Airflow.",
+    "matched_text": "transformations"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Documenter les pipelines, les mod\u00e8les, les r\u00e8gles de transformation et les points de reprise.",
+    "matched_text": "transformation"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Collect, import, analyse, and transform data from various sources for business intelligence purposes.",
+    "matched_text": "transform"
    }
   ],
   "Data Quality & Testing": [
@@ -37726,6 +38074,156 @@
     "jd_id": "2026-11-18_circana_ai-context-engineer",
     "bullet": "Document prompt designs, testing methodologies, and best practices.",
     "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Participate in the full project lifecycle requirements, design, build, testing, and change management in an Agile/DevOps environment.",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Architect and implement data ingestion, transformation, and storage processes, ensuring data is accurate, reliable, and accessible for reporting, dashboards, and AI-driven use cases.",
+    "matched_text": "accurate"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Optimize ETL workflows, improve data quality and performance, and support analytics and BI tools.",
+    "matched_text": "data quality"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Document data designs, monitor production data assets, and proactively identify opportunities to enhance data-driven decision-making for clients.",
+    "matched_text": "monitor"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Perform data validation using SQL and optimize dashboard performance.",
+    "matched_text": "validat"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Partner with Finance and external implementation partners to validate that models and definitions carry over correctly as the business moves through a major finance systems transformation",
+    "matched_text": "validat"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Set standards for testing, documentation, monitoring and data governance",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+    "matched_text": "reliability"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Act as the technical escalation point and mentor for Analytics Engineers, leading deep reviews and raising standards in modeling, testing, and architecture.",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Create golden question sets, labeled test data, automated regression evaluations, adversarial/security testing, telemetry, and quality dashboards.",
+    "matched_text": "test"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Monitor adoption, failures, hallucination/grounding risks, semantic drift, latency, capacity, token/compute consumption, and platform changes.",
+    "matched_text": "Monitor"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Helping drive best practice around reporting, data quality and analytics capability across the organisation.",
+    "matched_text": "data quality"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Implement testing, documentation and data quality frameworks to ensure data integrity",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Monitor pipeline performance, troubleshoot issues and proactively resolve data challenges",
+    "matched_text": "Monitor"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Perform testing and maintenance activities across business intelligence processes.",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Apply data governance, access control, and data quality principles across BI solutions and AI-powered applications.",
+    "matched_text": "data quality"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Collaborate with relevant technical teams on application testing and production deployments.",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+    "bullet": "Mod\u00e9liser la donn\u00e9e et en garantir la qualit\u00e9 : tests, supervision, documentation.",
+    "matched_text": "tests"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Optimise data systems to improve performance and reliability.",
+    "matched_text": "reliability"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Improve existing reporting solutions to enhance usability, accuracy, consistency, and accessibility of business insights.",
+    "matched_text": "accuracy"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Ensure data visualization solutions are intuitive, accurate, and adapted to the needs of different stakeholder groups.",
+    "matched_text": "accurate"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will set the analytics engineering standards on your projects: modelling conventions, testing strategy, documentation, code review and CI with GitHub Actions.",
+    "matched_text": "testing"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will gather what analytics engineering teams need from the platform and design the features that solve it, working alongside our data platform engineers (Terraform, Dagster, Elementary for observability).",
+    "matched_text": "observability"
+   },
+   {
+    "jd_id": "2026-11-23_mobilezone_data-analytics-engineer",
+    "bullet": "Qualit\u00e4t und Betrieb sichern: Du nutzt Git, Code Reviews, automatisierte Tests und CI/CD, dokumentierst Gesch\u00e4ftslogik und sorgst im Team f\u00fcr zuverl\u00e4ssige, performante und wirtschaftliche L\u00f6sungen.",
+    "matched_text": "Tests"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "matched_text": "data quality"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Build and own our Python-based dashboards, so the team can track performance, positions, and data quality",
+    "matched_text": "data quality"
+   },
+   {
+    "jd_id": "2026-11-23_raona_data-analytics-engineer",
+    "bullet": "Implementar cargas incrementales, controles de calidad, tests y documentaci\u00f3n.",
+    "matched_text": "tests"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Qualit\u00e9 et performance : mettre en place des dispositifs de monitoring, fiabiliser les donn\u00e9es, optimiser les traitements et ma\u00eetriser les co\u00fbts d'infrastructure.",
+    "matched_text": "monitoring"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Mettre en place les contr\u00f4les qualit\u00e9, la gestion des m\u00e9tadonn\u00e9es, la tra\u00e7abilit\u00e9 et le suivi des erreurs.",
+    "matched_text": "contr\u00f4les qualit\u00e9"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Conduct unit tests and develop database queries to troubleshoot and resolve issues.",
+    "matched_text": "tests"
    }
   ],
   "Pipeline Engineering & Orchestration": [
@@ -44503,6 +45001,111 @@
     "jd_id": "2026-11-18_bdo-usa_senior-context-engineer-digital-transformation-innovation",
     "bullet": "Implements and maintains retrieval pipelines including document parsing, chunking, embeddings, indexing, hybrid search, and metadata filtering using Azure AI Search and vector stores",
     "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and maintain Delta Lake tables in Databricks structured specifically for efficient, high-performance querying and reporting not for raw ingestion.",
+    "matched_text": "ingestion"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Architect and implement data ingestion, transformation, and storage processes, ensuring data is accurate, reliable, and accessible for reporting, dashboards, and AI-driven use cases.",
+    "matched_text": "ingestion"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Optimize ETL workflows, improve data quality and performance, and support analytics and BI tools.",
+    "matched_text": "ETL"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Own the pipeline from transaction to recognised revenue in dbt, so every order can be traced through to the revenue it generates, with refunds, adjustments and multi-currency handled properly",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Work with analytics and data engineers to keep ELT workflows fresh and reliable",
+    "matched_text": "ELT"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll define, design and deploy critical analytical pipelines, delivering curated datasets for advanced analytics, reporting and AI and machine-learning applications.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll develop sophisticated transformations and scalable data models, keeping pipelines documented, observable and built to strong data-quality and governance standards.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Implement RAG, semantic search, embeddings, vector stores, tool/function calling, structured outputs, agent orchestration, identity-aware retrieval, prompt/version management, and human escalation.",
+    "matched_text": "orchestrat"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Building and maintaining data pipelines, data models and reporting datasets.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Build and optimise ELT pipelines using tools such as Matillion and Snowflake",
+    "matched_text": "ELT"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Manage and maintain API integrations, ensuring reliable data ingestion and scheduled refresh processes",
+    "matched_text": "ingestion"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Monitor pipeline performance, troubleshoot issues and proactively resolve data challenges",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+    "bullet": "Concevoir, industrialiser et maintenir des pipelines de donn\u00e9es sur Microsoft Fabric.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Design, develop and maintain scalable data pipelines and architectures.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will gather what analytics engineering teams need from the platform and design the features that solve it, working alongside our data platform engineers (Terraform, Dagster, Elementary for observability).",
+    "matched_text": "Dagster"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "As a key member of our Trading team, you will take ownership of the data behind our trading, from pipelines and models to the analyses and dashboards that guide our decisions. Your work helps us shape how we trade energy and build a smarter, more flexible energy system.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Build and own our ETL pipelines for all data sources, including smart meter measurements, weather data, energy market data, home energy management system (HEMS) data, and trade data",
+    "matched_text": "ETL"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "matched_text": "orchestrat"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Concevoir et automatiser les pipelines d\u2019ingestion, en garantissant l\u2019int\u00e9grit\u00e9 et la fra\u00eecheur des donn\u00e9es.",
+    "matched_text": "pipeline"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Structurer et mod\u00e9liser les donn\u00e9es dans Snowflake, avec des transformations dbt et une orchestration Airflow.",
+    "matched_text": "orchestrat"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Documenter les pipelines, les mod\u00e8les, les r\u00e8gles de transformation et les points de reprise.",
+    "matched_text": "pipeline"
    }
   ],
   "Data Infrastructure & Warehouse Ops": [
@@ -50885,6 +51488,106 @@
     "jd_id": "2026-11-18_bdo-usa_senior-context-engineer-digital-transformation-innovation",
     "bullet": "Works in Git-based workflows with pull requests, automated tests, and CI/CD pipelines (Azure DevOps or GitHub), using agentic development tooling (Claude Code or equivalent) as part of daily delivery",
     "matched_text": "CI/CD"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and maintain Delta Lake tables in Databricks structured specifically for efficient, high-performance querying and reporting not for raw ingestion.",
+    "matched_text": "Databricks"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Optimize table design, partitioning, and query patterns to balance performance with cost efficiency on Databricks (compute usage, storage, and job runtime).",
+    "matched_text": "Databricks"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Participate in the full project lifecycle requirements, design, build, testing, and change management in an Agile/DevOps environment.",
+    "matched_text": "DevOps"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Collaborate with consultants, solution architects, and client stakeholders to translate business requirements into scalable data models and warehouses aligned with SAP and cloud platform best practices.",
+    "matched_text": "warehouse"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Develop and maintain dashboards, stories, and analytical applications using SAP Analytics Cloud (SAC).",
+    "matched_text": "Cloud"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+    "matched_text": "CI/CD"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Build experiences using Snowflake Cortex Analyst/Search/Agents and AI Functions, Databricks Genie/AI-BI and Unity Catalog semantics, Microsoft Copilot Studio/Fabric/Azure AI, and SAP BDC/Joule or analytical AI capabilities.",
+    "matched_text": "Snowflake"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Design, develop and maintain scalable data models using dbt and Snowflake",
+    "matched_text": "Snowflake"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Build and optimise ELT pipelines using tools such as Matillion and Snowflake",
+    "matched_text": "Snowflake"
+   },
+   {
+    "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+    "bullet": "Installer les bonnes pratiques d'ing\u00e9nierie data : versioning, CI/CD, revues de code, conventions.",
+    "matched_text": "CI/CD"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Create and manage data models, databases and data warehouses.",
+    "matched_text": "warehouse"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will gather what analytics engineering teams need from the platform and design the features that solve it, working alongside our data platform engineers (Terraform, Dagster, Elementary for observability).",
+    "matched_text": "Terraform"
+   },
+   {
+    "jd_id": "2026-11-23_mobilezone_data-analytics-engineer",
+    "bullet": "Datenprodukte bauen: Mit Python, SQL und PySpark entwickelst du Datenverarbeitung, Berechnungsjobs und analytische L\u00f6sungen \u2013 von Databricks-nativen Dashboards bis zu interaktiven Anwendungen, beispielsweise mit Streamlit.",
+    "matched_text": "Databricks"
+   },
+   {
+    "jd_id": "2026-11-23_mobilezone_data-analytics-engineer",
+    "bullet": "Qualit\u00e4t und Betrieb sichern: Du nutzt Git, Code Reviews, automatisierte Tests und CI/CD, dokumentierst Gesch\u00e4ftslogik und sorgst im Team f\u00fcr zuverl\u00e4ssige, performante und wirtschaftliche L\u00f6sungen.",
+    "matched_text": "CI/CD"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "matched_text": "infrastructure"
+   },
+   {
+    "jd_id": "2026-11-23_raona_data-analytics-engineer",
+    "bullet": "Desarrollar y mantener transformaciones y modelos de datos con Snowflake y dbt.",
+    "matched_text": "Snowflake"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Qualit\u00e9 et performance : mettre en place des dispositifs de monitoring, fiabiliser les donn\u00e9es, optimiser les traitements et ma\u00eetriser les co\u00fbts d'infrastructure.",
+    "matched_text": "infrastructure"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Industrialisation : participer aux bonnes pratiques de d\u00e9veloppement, aux revues de code, au CI/CD et aux m\u00e9thodes de travail collaboratives.",
+    "matched_text": "CI/CD"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Structurer et mod\u00e9liser les donn\u00e9es dans Snowflake, avec des transformations dbt et une orchestration Airflow.",
+    "matched_text": "Snowflake"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Develop tabular and multidimensional models to meet business requirements and adhere to warehouse standards.",
+    "matched_text": "warehouse"
    }
   ],
   "Governance & Documentation": [
@@ -59532,6 +60235,126 @@
     "jd_id": "2026-11-18_circana_ai-context-engineer",
     "bullet": "Document prompt designs, testing methodologies, and best practices.",
     "matched_text": "Document"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Own data modeling standards, naming conventions, and structure across the analytics layer to ensure consistency and quality across projects.",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Manage and govern data assets using Unity Catalog, ensuring proper access control, documentation, and discoverability.",
+    "matched_text": "Catalog"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Write clean, well-documented, efficient code and maintain clear data documentation so models are understandable and maintainable by others.",
+    "matched_text": "documentation"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Document data designs, monitor production data assets, and proactively identify opportunities to enhance data-driven decision-making for clients.",
+    "matched_text": "Document"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Implement role-based access controls and follow data governance standards.",
+    "matched_text": "access control"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Set standards for testing, documentation, monitoring and data governance",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll develop sophisticated transformations and scalable data models, keeping pipelines documented, observable and built to strong data-quality and governance standards.",
+    "matched_text": "governance"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Define and evolve analytics modeling standards, architectural patterns, and semantic layers across domains to ensure consistent, trusted, and scalable analytics.",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Own data governance for analytics, including data privacy, RBAC, access patterns, and compliance requirements, ensuring secure and regulated use of data across tools and domains.",
+    "matched_text": "governance"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Own end-to-end lineage, metadata, and cataloging practices to ensure analytics assets are discoverable, well-documented, and easy to understand and trust.",
+    "matched_text": "lineage"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Act as the technical escalation point and mentor for Analytics Engineers, leading deep reviews and raising standards in modeling, testing, and architecture.",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Build experiences using Snowflake Cortex Analyst/Search/Agents and AI Functions, Databricks Genie/AI-BI and Unity Catalog semantics, Microsoft Copilot Studio/Fabric/Azure AI, and SAP BDC/Joule or analytical AI capabilities.",
+    "matched_text": "Catalog"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Apply RBAC, DLP, privacy, retention, logging, auditability, model and data access controls, safety policies, and Responsible AI governance.",
+    "matched_text": "access control"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Partner with subject-matter experts, semantic engineers, BI developers, cybersecurity, governance, legal/privacy, and platform teams for production acceptance.",
+    "matched_text": "governance"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Supporting the ongoing development and governance of the Microsoft Fabric environment.",
+    "matched_text": "governance"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Implement testing, documentation and data quality frameworks to ensure data integrity",
+    "matched_text": "documentation"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Apply data governance, access control, and data quality principles across BI solutions and AI-powered applications.",
+    "matched_text": "governance"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Follow team standards throughout the software development lifecycle.",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+    "bullet": "Mod\u00e9liser la donn\u00e9e et en garantir la qualit\u00e9 : tests, supervision, documentation.",
+    "matched_text": "documentation"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Implement data governance and security measures to protect data integrity and ensure compliance.",
+    "matched_text": "governance"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Establish and maintain consistent visual design standards, dashboard layouts, filtering systems, and reporting guidelines.",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Document dashboards, business metrics, data definitions, and reporting methodologies to ensure transparency and long-term maintainability.",
+    "matched_text": "Document"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will set the analytics engineering standards on your projects: modelling conventions, testing strategy, documentation, code review and CI with GitHub Actions.",
+    "matched_text": "standards"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Develop tabular and multidimensional models to meet business requirements and adhere to warehouse standards.",
+    "matched_text": "standards"
    }
   ],
   "Performance & Cost Optimization": [
@@ -65534,6 +66357,81 @@
     "jd_id": "2026-11-18_circana_ai-context-engineer",
     "bullet": "Monitor model performance and identify opportunities for optimization.",
     "matched_text": "performance"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and build dimensional data models (fact & dimension tables) using Kimball modeling principles, optimized for analytics and reporting workloads.",
+    "matched_text": "optimize"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and maintain Delta Lake tables in Databricks structured specifically for efficient, high-performance querying and reporting not for raw ingestion.",
+    "matched_text": "efficient"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Optimize table design, partitioning, and query patterns to balance performance with cost efficiency on Databricks (compute usage, storage, and job runtime).",
+    "matched_text": "Optimize"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Write clean, well-documented, efficient code and maintain clear data documentation so models are understandable and maintainable by others.",
+    "matched_text": "efficient"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Optimize ETL workflows, improve data quality and performance, and support analytics and BI tools.",
+    "matched_text": "Optimize"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Perform data validation using SQL and optimize dashboard performance.",
+    "matched_text": "optimize"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+    "matched_text": "Optimize"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Build and optimise ELT pipelines using tools such as Matillion and Snowflake",
+    "matched_text": "optimise"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Monitor pipeline performance, troubleshoot issues and proactively resolve data challenges",
+    "matched_text": "performance"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Contribute to performance optimization and architecture management for BI reporting tools.",
+    "matched_text": "performance"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Optimise data systems to improve performance and reliability.",
+    "matched_text": "Optimise"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Identify opportunities to improve BI processes, automate repetitive reporting tasks, and increase the efficiency of analytical workflows.",
+    "matched_text": "efficiency"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Build and own our Python-based dashboards, so the team can track performance, positions, and data quality",
+    "matched_text": "performance"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Qualit\u00e9 et performance : mettre en place des dispositifs de monitoring, fiabiliser les donn\u00e9es, optimiser les traitements et ma\u00eetriser les co\u00fbts d'infrastructure.",
+    "matched_text": "performance"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Enhance and optimize existing reports and collaborate with teams to integrate new reporting features.",
+    "matched_text": "optimize"
    }
   ],
   "Architecture & Platform Strategy": [
@@ -70226,6 +71124,51 @@
     "jd_id": "2026-11-16_trendyol-group_analytics-engineer",
     "bullet": "Collaborate closely with business teams to understand their data exploration and analysis needs, influencing data roadmaps and prioritization based on their requirements.",
     "matched_text": "roadmap"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Collaborate with consultants, solution architects, and client stakeholders to translate business requirements into scalable data models and warehouses aligned with SAP and cloud platform best practices.",
+    "matched_text": "scalable data"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll develop sophisticated transformations and scalable data models, keeping pipelines documented, observable and built to strong data-quality and governance standards.",
+    "matched_text": "scalable data"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Act as the technical escalation point and mentor for Analytics Engineers, leading deep reviews and raising standards in modeling, testing, and architecture.",
+    "matched_text": "architecture"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Design, develop and maintain scalable data models using dbt and Snowflake",
+    "matched_text": "scalable data"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Contribute to performance optimization and architecture management for BI reporting tools.",
+    "matched_text": "architecture"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Design, develop and maintain scalable data pipelines and architectures.",
+    "matched_text": "scalable data"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will gather what analytics engineering teams need from the platform and design the features that solve it, working alongside our data platform engineers (Terraform, Dagster, Elementary for observability).",
+    "matched_text": "data platform"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "matched_text": "infrastructure"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Qualit\u00e9 et performance : mettre en place des dispositifs de monitoring, fiabiliser les donn\u00e9es, optimiser les traitements et ma\u00eetriser les co\u00fbts d'infrastructure.",
+    "matched_text": "infrastructure"
    }
   ],
   "Security, Privacy & Risk": [
@@ -71677,6 +72620,31 @@
    {
     "jd_id": "2026-11-18_bdo-usa_senior-context-engineer-digital-transformation-innovation",
     "bullet": "Follows firm security, privacy, and compliance standards (SOC 2, PCAOB AS 2201, QC 1000, ISO 27001) when building application code and context assets",
+    "matched_text": "security"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Own data governance for analytics, including data privacy, RBAC, access patterns, and compliance requirements, ensuring secure and regulated use of data across tools and domains.",
+    "matched_text": "privacy"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Create golden question sets, labeled test data, automated regression evaluations, adversarial/security testing, telemetry, and quality dashboards.",
+    "matched_text": "security"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Apply RBAC, DLP, privacy, retention, logging, auditability, model and data access controls, safety policies, and Responsible AI governance.",
+    "matched_text": "privacy"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Partner with subject-matter experts, semantic engineers, BI developers, cybersecurity, governance, legal/privacy, and platform teams for production acceptance.",
+    "matched_text": "privacy"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Implement data governance and security measures to protect data integrity and ensure compliance.",
     "matched_text": "security"
    }
   ],
@@ -75915,6 +76883,61 @@
     "jd_id": "2026-11-18_circana_ai-context-engineer",
     "bullet": "Stay current with advancements in Generative AI, LLMs, Retrieval-Augmented Generation (RAG), agents, and prompt engineering techniques.",
     "matched_text": "Generative AI"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Architect and implement data ingestion, transformation, and storage processes, ensuring data is accurate, reliable, and accessible for reporting, dashboards, and AI-driven use cases.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll define, design and deploy critical analytical pipelines, delivering curated datasets for advanced analytics, reporting and AI and machine-learning applications.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Build experiences using Snowflake Cortex Analyst/Search/Agents and AI Functions, Databricks Genie/AI-BI and Unity Catalog semantics, Microsoft Copilot Studio/Fabric/Azure AI, and SAP BDC/Joule or analytical AI capabilities.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Implement RAG, semantic search, embeddings, vector stores, tool/function calling, structured outputs, agent orchestration, identity-aware retrieval, prompt/version management, and human escalation.",
+    "matched_text": "prompt"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Apply RBAC, DLP, privacy, retention, logging, auditability, model and data access controls, safety policies, and Responsible AI governance.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Develop new features, API integrations, and automation solutions for AI-powered applications and BI engineering tools, effectively using AI-assisted coding tools throughout the development process.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Apply data governance, access control, and data quality principles across BI solutions and AI-powered applications.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Prepare and structure reliable datasets and standardized metrics for integration with AI-powered analytical tools and workflows.",
+    "matched_text": "AI"
+   },
+   {
+    "jd_id": "2026-11-23_mobilezone_data-analytics-engineer",
+    "bullet": "Vielseitig mitwirken: Je nach Bedarf bringst du ML-Modelle innerhalb unserer bestehenden MLOps-Prozesse in den Betrieb, analysierst Plattform- und Verarbeitungskosten oder optimierst bestehende Workloads.",
+    "matched_text": "ML"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Understand our business logic and provide clean, ready-to-use data for our trading algorithms and ML models",
+    "matched_text": "ML"
+   },
+   {
+    "jd_id": "2026-11-23_upstars_bi-engineer",
+    "bullet": "\u0440\u043e\u0437\u0432\u0438\u0442\u043e\u043a \u0456 \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 self-service \u0430\u043d\u0430\u043b\u0456\u0442\u0438\u043a\u0438, \u043f\u0456\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430 \u0434\u0430\u043d\u0438\u0445 \u0456 \u043c\u0435\u0442\u0440\u0438\u043a \u0434\u043b\u044f \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f \u0437 AI-\u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438;",
+    "matched_text": "AI"
    }
   ],
   "Stakeholder Collaboration & Requirements": [
@@ -86937,6 +87960,111 @@
     "jd_id": "2026-11-18_circana_ai-context-engineer",
     "bullet": "Collaborate with business stakeholders, product owners, developers, and data scientists to understand use cases and translate requirements into AI solutions.",
     "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Build and maintain semantic layers that enable self-service analytics, giving business users and BI Analysts a single, trusted, well-documented source of truth.",
+    "matched_text": "business users"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Work directly with business stakeholders to translate ambiguous business needs into scalable, well-designed data models.",
+    "matched_text": "stakeholder"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Collaborate with consultants, solution architects, and client stakeholders to translate business requirements into scalable data models and warehouses aligned with SAP and cloud platform best practices.",
+    "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Partner with Finance and external implementation partners to validate that models and definitions carry over correctly as the business moves through a major finance systems transformation",
+    "matched_text": "Partner with"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll collaborate with BI Analysts and Data Scientists to improve methodologies, reporting and production-ready feature engineering, while working with architects and data stewards to align solutions with business priorities.",
+    "matched_text": "collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll provide technical leadership and mentoring, communicate complex concepts clearly to stakeholders and help shape the future direction of easyJet\u2019s data engineering and analytics practices.",
+    "matched_text": "stakeholder"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Lead complex, cross-domain analytics initiatives independently from problem definition through delivery, coordinating with Data Engineering, Product, and business stakeholders.",
+    "matched_text": "stakeholder"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Partner with subject-matter experts, semantic engineers, BI developers, cybersecurity, governance, legal/privacy, and platform teams for production acceptance.",
+    "matched_text": "Partner with"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Collaborating with stakeholders across the business to understand reporting requirements and deliver practical solutions.",
+    "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Collaborate with analysts and technical teams to deliver high-quality, analytics-ready solutions",
+    "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Work closely with business stakeholders and data teams to translate business needs into analytical solutions.",
+    "matched_text": "Work closely with"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Collaborate with relevant technical teams on application testing and production deployments.",
+    "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Collaborate with business teams to understand their data needs and deliver analytics solutions.",
+    "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Collaborate with business stakeholders to understand their analytical needs, identify business requirements, and translate them into effective visualization concepts and BI solutions.",
+    "matched_text": "Collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Support colleagues and business users in adopting BI tools, data visualization best practices, and standardized reporting methodologies.",
+    "matched_text": "business users"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Ensure data visualization solutions are intuitive, accurate, and adapted to the needs of different stakeholder groups.",
+    "matched_text": "stakeholder"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Industrialisation : participer aux bonnes pratiques de d\u00e9veloppement, aux revues de code, au CI/CD et aux m\u00e9thodes de travail collaboratives.",
+    "matched_text": "collaborat"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Interpret and translate complex business requirements into technical specifications and reports.",
+    "matched_text": "translate"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Develop tabular and multidimensional models to meet business requirements and adhere to warehouse standards.",
+    "matched_text": "business requirements"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Create, publish, and maintain Power BI reports, ensuring timely delivery based on business needs.",
+    "matched_text": "business needs"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Enhance and optimize existing reports and collaborate with teams to integrate new reporting features.",
+    "matched_text": "collaborat"
    }
   ],
   "Self-Service Enablement & Data Literacy": [
@@ -90249,6 +91377,31 @@
     "jd_id": "2026-11-18_bdo-usa_senior-context-engineer-digital-transformation-innovation",
     "bullet": "Contributes to team documentation and supports citizen-engineer enablement",
     "matched_text": "enablement"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Build and maintain semantic layers that enable self-service analytics, giving business users and BI Analysts a single, trusted, well-documented source of truth.",
+    "matched_text": "enable"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Define the semantic layer and drive self-service analytics on a modern BI tool",
+    "matched_text": "self-service"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Drive data mesh enablement across analytics by defining domain boundaries, ownership models, data products, and shared guardrails that scale self-service without fragmentation.",
+    "matched_text": "enablement"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Develop and promote self-service analytics capabilities, enabling business teams to independently access and interpret relevant data.",
+    "matched_text": "self-service"
+   },
+   {
+    "jd_id": "2026-11-23_upstars_bi-engineer",
+    "bullet": "\u0440\u043e\u0437\u0432\u0438\u0442\u043e\u043a \u0456 \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 self-service \u0430\u043d\u0430\u043b\u0456\u0442\u0438\u043a\u0438, \u043f\u0456\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430 \u0434\u0430\u043d\u0438\u0445 \u0456 \u043c\u0435\u0442\u0440\u0438\u043a \u0434\u043b\u044f \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f \u0437 AI-\u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438;",
+    "matched_text": "self-service"
    }
   ],
   "Data Ownership (end-to-end)": [
@@ -93786,6 +94939,66 @@
     "jd_id": "2026-11-16_trendyol-group_analytics-engineer",
     "bullet": "Participate in the end-to-end development lifecycle, including requirement analysis, development, testing, deployment, troubleshooting, and continuous improvement.",
     "matched_text": "end-to-end"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Own data modeling standards, naming conventions, and structure across the analytics layer to ensure consistency and quality across projects.",
+    "matched_text": "Own"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Own the pipeline from transaction to recognised revenue in dbt, so every order can be traced through to the revenue it generates, with refunds, adjustments and multi-currency handled properly",
+    "matched_text": "Own"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Drive data mesh enablement across analytics by defining domain boundaries, ownership models, data products, and shared guardrails that scale self-service without fragmentation.",
+    "matched_text": "ownership"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Own data governance for analytics, including data privacy, RBAC, access patterns, and compliance requirements, ensuring secure and regulated use of data across tools and domains.",
+    "matched_text": "Own"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+    "matched_text": "Own"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Own end-to-end lineage, metadata, and cataloging practices to ensure analytics assets are discoverable, well-documented, and easy to understand and trust.",
+    "matched_text": "Own"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Work autonomously while taking ownership of BI deliverables and contributing to the continuous improvement of the analytics function.",
+    "matched_text": "ownership"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will design and own the data models that matter: dimensional models, data marts and semantic layers built with dbt, from business requirement to production.",
+    "matched_text": "own"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "As a key member of our Trading team, you will take ownership of the data behind our trading, from pipelines and models to the analyses and dashboards that guide our decisions. Your work helps us shape how we trade energy and build a smarter, more flexible energy system.",
+    "matched_text": "ownership"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Build and own our ETL pipelines for all data sources, including smart meter measurements, weather data, energy market data, home energy management system (HEMS) data, and trade data",
+    "matched_text": "own"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "matched_text": "Own"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Build and own our Python-based dashboards, so the team can track performance, positions, and data quality",
+    "matched_text": "own"
    }
   ],
   "BI & Reporting/Dashboards": [
@@ -107058,6 +108271,251 @@
     "jd_id": "2026-11-16_trendyol-group_analytics-engineer",
     "bullet": "Develop Python-based applications, APIs, and automation solutions to simplify repetitive tasks and support self-service analytics capabilities.",
     "matched_text": "self-service analytics"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and build dimensional data models (fact & dimension tables) using Kimball modeling principles, optimized for analytics and reporting workloads.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Design and maintain Delta Lake tables in Databricks structured specifically for efficient, high-performance querying and reporting not for raw ingestion.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Build and maintain semantic layers that enable self-service analytics, giving business users and BI Analysts a single, trusted, well-documented source of truth.",
+    "matched_text": "self-service analytics"
+   },
+   {
+    "jd_id": "2026-11-23_akzonobel_analytics-engineer-data-modeling-semantic-layer-azure-databricks",
+    "bullet": "Partner closely with BI Analysts to ensure models support fast, flexible reporting and dashboarding.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Architect and implement data ingestion, transformation, and storage processes, ensuring data is accurate, reliable, and accessible for reporting, dashboards, and AI-driven use cases.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Optimize ETL workflows, improve data quality and performance, and support analytics and BI tools.",
+    "matched_text": "BI tool"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Develop and maintain dashboards, stories, and analytical applications using SAP Analytics Cloud (SAC).",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Develop Tableau dashboards and reports using calculations, parameters, LOD expressions, and actions.",
+    "matched_text": "Tableau"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Perform data validation using SQL and optimize dashboard performance.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_cybage-software_analytics-engineer-enterprise-analytics",
+    "bullet": "Support SAC Planning, financial or supply-chain reporting, and migration of legacy reports where required.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Build finance and revenue models, including revenue logic, that Finance and commercial teams rely on for reporting and forecasting",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Define the semantic layer and drive self-service analytics on a modern BI tool",
+    "matched_text": "self-service analytics"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll define, design and deploy critical analytical pipelines, delivering curated datasets for advanced analytics, reporting and AI and machine-learning applications.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll collaborate with BI Analysts and Data Scientists to improve methodologies, reporting and production-ready feature engineering, while working with architects and data stewards to align solutions with business priorities.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Drive data mesh enablement across analytics by defining domain boundaries, ownership models, data products, and shared guardrails that scale self-service without fragmentation.",
+    "matched_text": "self-service "
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Design and maintain data contracts, SLAs, and SLOs for analytics datasets and critical metrics, setting clear expectations for quality, freshness, and reliability. Own and continuously improve CI/CD, developer experience, and observability for analytics, making development, deployment, and debugging reliable and low-friction. Optimize analytics performance and cost across transformation and BI layers by improving query design, warehouse usage, materialization strategies, and asset lifecycle management.",
+    "matched_text": "BI layer"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Create golden question sets, labeled test data, automated regression evaluations, adversarial/security testing, telemetry, and quality dashboards.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_everestdx_business-intelligence-engineer",
+    "bullet": "Partner with subject-matter experts, semantic engineers, BI developers, cybersecurity, governance, legal/privacy, and platform teams for production acceptance.",
+    "matched_text": "BI developer"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Building and maintaining data pipelines, data models and reporting datasets.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Developing insightful Power BI reports and dashboards that support business decision-making.",
+    "matched_text": "Power BI"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Collaborating with stakeholders across the business to understand reporting requirements and deliver practical solutions.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Helping drive best practice around reporting, data quality and analytics capability across the organisation.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_helping-hands-home-care_analytics-engineer",
+    "bullet": "Develop reusable, well-documented datasets that support reporting and analytics across the business",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Develop dashboards and reports on business intelligence platforms, analyze existing solutions, and maintain them.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Ensure the continuous operation of business intelligence platforms and decision support systems, maintaining consistency in reporting.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Contribute to performance optimization and architecture management for BI reporting tools.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+    "bullet": "Concevoir des rapports Power BI clairs et performants pour les \u00e9quipes m\u00e9tier.",
+    "matched_text": "Power BI"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Develop Power BI dashboards and analytical reports to support decision-making.",
+    "matched_text": "Power BI"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Maintain and develop a centralized metrics glossary, ensuring consistent definitions and standardized metrics across data sources, dashboards, and reporting environments.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Collaborate with business stakeholders to understand their analytical needs, identify business requirements, and translate them into effective visualization concepts and BI solutions.",
+    "matched_text": "visualization"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Design, develop, and maintain interactive dashboards and reports using Tableau and other Business Intelligence platforms.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Improve existing reporting solutions to enhance usability, accuracy, consistency, and accessibility of business insights.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Support colleagues and business users in adopting BI tools, data visualization best practices, and standardized reporting methodologies.",
+    "matched_text": "BI tool"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Develop and promote self-service analytics capabilities, enabling business teams to independently access and interpret relevant data.",
+    "matched_text": "self-service analytics"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Establish and maintain consistent visual design standards, dashboard layouts, filtering systems, and reporting guidelines.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Ensure data visualization solutions are intuitive, accurate, and adapted to the needs of different stakeholder groups.",
+    "matched_text": "visualization"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Document dashboards, business metrics, data definitions, and reporting methodologies to ensure transparency and long-term maintainability.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Identify opportunities to improve BI processes, automate repetitive reporting tasks, and increase the efficiency of analytical workflows.",
+    "matched_text": "reporting"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "As technical lead, you will mentor other analytics engineers, review their models and be the reference for modelling decisions. No direct reports: this is a hands-on lead role, and you will still write a lot of SQL.",
+    "matched_text": "reports"
+   },
+   {
+    "jd_id": "2026-11-23_mobilezone_data-analytics-engineer",
+    "bullet": "Datenprodukte bauen: Mit Python, SQL und PySpark entwickelst du Datenverarbeitung, Berechnungsjobs und analytische L\u00f6sungen \u2013 von Databricks-nativen Dashboards bis zu interaktiven Anwendungen, beispielsweise mit Streamlit.",
+    "matched_text": "Dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "As a key member of our Trading team, you will take ownership of the data behind our trading, from pipelines and models to the analyses and dashboards that guide our decisions. Your work helps us shape how we trade energy and build a smarter, more flexible energy system.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Build and own our Python-based dashboards, so the team can track performance, positions, and data quality",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "D\u00e9velopper les vues et agr\u00e9gats n\u00e9cessaires aux restitutions Tableau pour les \u00e9quipes Sustainability et leurs interlocuteurs r\u00e9gionaux.",
+    "matched_text": "Tableau"
+   },
+   {
+    "jd_id": "2026-11-23_upstars_bi-engineer",
+    "bullet": "\u043f\u0440\u043e\u0454\u043a\u0442\u0443\u0432\u0430\u043d\u043d\u044f \u0442\u0430 \u0441\u0442\u0432\u043e\u0440\u0435\u043d\u043d\u044f \u0434\u0430\u0448\u0431\u043e\u0440\u0434\u0456\u0432 \u0456 \u0437\u0432\u0456\u0442\u0456\u0432 \u0443 Tableau \u0442\u0430 \u0456\u043d\u0448\u0438\u0445 BI-\u0441\u0438\u0441\u0442\u0435\u043c\u0430\u0445; \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 \u0442\u0430 \u043f\u043e\u043a\u0440\u0430\u0449\u0435\u043d\u043d\u044f \u043d\u0430\u044f\u0432\u043d\u043e\u0457 \u0437\u0432\u0456\u0442\u043d\u043e\u0441\u0442\u0456; \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 \u043a\u043e\u043b\u0435\u0433 \u0443 \u0440\u043e\u0431\u043e\u0442\u0456 \u0437 BI-\u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438 \u0442\u0430 \u043f\u0456\u0434\u0445\u043e\u0434\u0430\u043c\u0438 \u0434\u043e \u0432\u0456\u0437\u0443\u0430\u043b\u0456\u0437\u0430\u0446\u0456\u0457;",
+    "matched_text": "Tableau"
+   },
+   {
+    "jd_id": "2026-11-23_upstars_bi-engineer",
+    "bullet": "\u0440\u043e\u0437\u0432\u0438\u0442\u043e\u043a \u0456 \u043f\u0456\u0434\u0442\u0440\u0438\u043c\u043a\u0430 self-service \u0430\u043d\u0430\u043b\u0456\u0442\u0438\u043a\u0438, \u043f\u0456\u0434\u0433\u043e\u0442\u043e\u0432\u043a\u0430 \u0434\u0430\u043d\u0438\u0445 \u0456 \u043c\u0435\u0442\u0440\u0438\u043a \u0434\u043b\u044f \u0432\u0438\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u043d\u043d\u044f \u0437 AI-\u0456\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430\u043c\u0438;",
+    "matched_text": "self-service "
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Build and maintain interactive dashboards, reports, and business intelligence services using Power BI.",
+    "matched_text": "dashboard"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Interpret and translate complex business requirements into technical specifications and reports.",
+    "matched_text": "reports"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Create, publish, and maintain Power BI reports, ensuring timely delivery based on business needs.",
+    "matched_text": "Power BI"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Enhance and optimize existing reports and collaborate with teams to integrate new reporting features.",
+    "matched_text": "reports"
    }
   ],
   "Business Analysis & Insight Generation": [
@@ -114390,6 +115848,81 @@
     "jd_id": "2026-11-18_circana_ai-context-engineer",
     "bullet": "Perform prompt testing, tuning, and A/B experimentation.",
     "matched_text": "experimentation"
+   },
+   {
+    "jd_id": "2026-11-23_aventiq_data-engineer-data-analytics-engineer",
+    "bullet": "Document data designs, monitor production data assets, and proactively identify opportunities to enhance data-driven decision-making for clients.",
+    "matched_text": "decision-making"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Build finance and revenue models, including revenue logic, that Finance and commercial teams rely on for reporting and forecasting",
+    "matched_text": "forecast"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Developing insightful Power BI reports and dashboards that support business decision-making.",
+    "matched_text": "insight"
+   },
+   {
+    "jd_id": "2026-11-23_hays_data-analytics-engineer-microsoft-fabric",
+    "bullet": "Writing and optimising SQL queries to transform and analyse data.",
+    "matched_text": "analyse"
+   },
+   {
+    "jd_id": "2026-11-23_hepsiburada_business-intelligence-engineer",
+    "bullet": "Develop dashboards and reports on business intelligence platforms, analyze existing solutions, and maintain them.",
+    "matched_text": "analyze"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Develop Power BI dashboards and analytical reports to support decision-making.",
+    "matched_text": "decision-making"
+   },
+   {
+    "jd_id": "2026-11-23_jobgether_bi-engineer-spain",
+    "bullet": "Improve existing reporting solutions to enhance usability, accuracy, consistency, and accessibility of business insights.",
+    "matched_text": "insight"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "You will sit with client business and data teams to turn ambiguous questions (\u201cwhy are our numbers different from Finance\u2019s?\u201d) into clear metric definitions and models that answer them.",
+    "matched_text": "metric definition"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "As a key member of our Trading team, you will take ownership of the data behind our trading, from pipelines and models to the analyses and dashboards that guide our decisions. Your work helps us shape how we trade energy and build a smarter, more flexible energy system.",
+    "matched_text": "analyse"
+   },
+   {
+    "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+    "bullet": "Analyze trading, portfolio, and energy market data to find patterns and explain what drives our results",
+    "matched_text": "Analyze"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Mod\u00e9lisation et d\u00e9veloppement des donn\u00e9es : concevoir, d\u00e9velopper et industrialiser des mod\u00e8les de donn\u00e9es complexes permettant d'analyser les ventes, les stocks, les donn\u00e9es concurrentielles et les activit\u00e9s clients.",
+    "matched_text": "analyse"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Analyse des besoins m\u00e9tiers : comprendre les enjeux fonctionnels et les usages des \u00e9quipes Pricing, Sports et RGM afin de proposer des solutions data adapt\u00e9es.",
+    "matched_text": "Analyse"
+   },
+   {
+    "jd_id": "2026-11-23_segula-technologies_analytics-engineer-pricing",
+    "bullet": "Construction de la Semantic Layer : contribuer au d\u00e9veloppement et \u00e0 l'enrichissement des couches Insights & All-Metrics pour faciliter l'exploitation des donn\u00e9es.",
+    "matched_text": "Insight"
+   },
+   {
+    "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+    "bullet": "Accompagner l\u2019unification des donn\u00e9es Sustainability du groupe pour alimenter les analyses et les tableaux de bord de suivi des consommations d\u2019eau, d\u2019\u00e9nergie et du gaspillage alimentaire.",
+    "matched_text": "analyse"
+   },
+   {
+    "jd_id": "2026-11-23_valuemomentum_power-bi-developer",
+    "bullet": "Collect, import, analyse, and transform data from various sources for business intelligence purposes.",
+    "matched_text": "analyse"
    }
   ],
   "Mentorship & Leadership": [
@@ -115542,6 +117075,31 @@
     "jd_id": "2026-11-08_tiko_analytics-engineering-lead",
     "bullet": "Mentor and grow the analytics engineering team, fostering a high-performance culture.",
     "matched_text": "Mentor"
+   },
+   {
+    "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+    "bullet": "You\u2019ll provide technical leadership and mentoring, communicate complex concepts clearly to stakeholders and help shape the future direction of easyJet\u2019s data engineering and analytics practices.",
+    "matched_text": "provide technical leadership"
+   },
+   {
+    "jd_id": "2026-11-23_enfuce_senior-analytics-engineer",
+    "bullet": "Act as the technical escalation point and mentor for Analytics Engineers, leading deep reviews and raising standards in modeling, testing, and architecture.",
+    "matched_text": "mentor"
+   },
+   {
+    "jd_id": "2026-11-23_highco-group_lead-data-engineer-analytics-engineer",
+    "bullet": "Accompagner et mentorer les data analysts de l'\u00e9quipe.",
+    "matched_text": "mentor"
+   },
+   {
+    "jd_id": "2026-11-23_hn-services-portugal_senior-data-analytics-engineer",
+    "bullet": "Mentor colleagues and provide technical guidance.",
+    "matched_text": "Mentor"
+   },
+   {
+    "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+    "bullet": "As technical lead, you will mentor other analytics engineers, review their models and be the reference for modelling decisions. No direct reports: this is a hands-on lead role, and you will still write a lot of SQL.",
+    "matched_text": "mentor"
    }
   ],
   "Vendor & Tooling Evaluation": [
@@ -115814,33 +117372,38 @@
     "jd_id": "2026-11-07_babel-profiles_analytics-engineer-customer-behavioral-product-analytics",
     "bullet": "Architect scalable tracking frameworks from design to documentation, guaranteeing high data integrity, reliability, and seamless usability across BI reporting, A/B testing, and third-party tools.",
     "matched_text": "third-party"
+   },
+   {
+    "jd_id": "2026-11-23_dartmouth-partners_senior-analytics-engineer-finance",
+    "bullet": "Reconcile against third-party systems and the core finance platform",
+    "matched_text": "third-party"
    }
   ]
  },
  "role_counts": {
-  "analytics_engineering_bi": 1348,
+  "analytics_engineering_bi": 1368,
   "team_lead": 37,
   "other": 32,
-  "data_engineering": 96
+  "data_engineering": 97
  },
  "by_role": {
   "analytics_engineering_bi": {
-   "AI & Agentic Workflows": 437,
-   "Architecture & Platform Strategy": 539,
-   "Data Infrastructure & Warehouse Ops": 711,
-   "Data Modeling & Transformation": 1021,
-   "Data Quality & Testing": 987,
-   "Governance & Documentation": 860,
-   "Performance & Cost Optimization": 658,
-   "Pipeline Engineering & Orchestration": 785,
-   "Security, Privacy & Risk": 180,
-   "Self-Service Enablement & Data Literacy": 463,
-   "Stakeholder Collaboration & Requirements": 993,
-   "BI & Reporting/Dashboards": 1035,
-   "Business Analysis & Insight Generation": 764,
-   "Data Ownership (end-to-end)": 458,
-   "Mentorship & Leadership": 179,
-   "Vendor & Tooling Evaluation": 40
+   "AI & Agentic Workflows": 444,
+   "Architecture & Platform Strategy": 547,
+   "Data Infrastructure & Warehouse Ops": 725,
+   "Data Modeling & Transformation": 1034,
+   "Data Quality & Testing": 1005,
+   "Governance & Documentation": 874,
+   "Performance & Cost Optimization": 668,
+   "Pipeline Engineering & Orchestration": 796,
+   "Security, Privacy & Risk": 183,
+   "Self-Service Enablement & Data Literacy": 468,
+   "Stakeholder Collaboration & Requirements": 1005,
+   "BI & Reporting/Dashboards": 1053,
+   "Business Analysis & Insight Generation": 774,
+   "Data Ownership (end-to-end)": 464,
+   "Mentorship & Leadership": 184,
+   "Vendor & Tooling Evaluation": 41
   },
   "team_lead": {
    "AI & Agentic Workflows": 17,
@@ -115879,82 +117442,82 @@
    "Vendor & Tooling Evaluation": 2
   },
   "data_engineering": {
-   "BI & Reporting/Dashboards": 45,
-   "Data Infrastructure & Warehouse Ops": 68,
+   "BI & Reporting/Dashboards": 46,
+   "Data Infrastructure & Warehouse Ops": 69,
    "Data Ownership (end-to-end)": 23,
-   "Data Quality & Testing": 69,
-   "Performance & Cost Optimization": 46,
-   "Pipeline Engineering & Orchestration": 77,
-   "Data Modeling & Transformation": 53,
+   "Data Quality & Testing": 70,
+   "Performance & Cost Optimization": 47,
+   "Pipeline Engineering & Orchestration": 78,
+   "Data Modeling & Transformation": 54,
    "Self-Service Enablement & Data Literacy": 26,
-   "Stakeholder Collaboration & Requirements": 61,
-   "Governance & Documentation": 61,
+   "Stakeholder Collaboration & Requirements": 62,
+   "Governance & Documentation": 62,
    "Vendor & Tooling Evaluation": 3,
-   "Architecture & Platform Strategy": 52,
+   "Architecture & Platform Strategy": 53,
    "Security, Privacy & Risk": 30,
    "Mentorship & Leadership": 7,
-   "AI & Agentic Workflows": 22,
-   "Business Analysis & Insight Generation": 27
+   "AI & Agentic Workflows": 23,
+   "Business Analysis & Insight Generation": 28
   }
  },
  "seniority_counts": {
-  "senior": 591,
-  "mid": 708,
-  "lead": 63,
+  "senior": 598,
+  "mid": 721,
+  "lead": 64,
   "staff": 39,
   "manager": 24,
   "junior": 88
  },
  "by_seniority": {
   "senior": {
-   "AI & Agentic Workflows": 211,
-   "Architecture & Platform Strategy": 270,
-   "Data Infrastructure & Warehouse Ops": 334,
-   "Data Modeling & Transformation": 461,
-   "Data Quality & Testing": 437,
-   "Governance & Documentation": 413,
-   "Performance & Cost Optimization": 294,
-   "Pipeline Engineering & Orchestration": 374,
-   "Security, Privacy & Risk": 101,
-   "Self-Service Enablement & Data Literacy": 216,
-   "Stakeholder Collaboration & Requirements": 445,
-   "BI & Reporting/Dashboards": 433,
-   "Business Analysis & Insight Generation": 331,
-   "Data Ownership (end-to-end)": 234,
-   "Mentorship & Leadership": 124,
-   "Vendor & Tooling Evaluation": 20
+   "AI & Agentic Workflows": 213,
+   "Architecture & Platform Strategy": 274,
+   "Data Infrastructure & Warehouse Ops": 339,
+   "Data Modeling & Transformation": 467,
+   "Data Quality & Testing": 443,
+   "Governance & Documentation": 420,
+   "Performance & Cost Optimization": 297,
+   "Pipeline Engineering & Orchestration": 379,
+   "Security, Privacy & Risk": 104,
+   "Self-Service Enablement & Data Literacy": 218,
+   "Stakeholder Collaboration & Requirements": 451,
+   "BI & Reporting/Dashboards": 440,
+   "Business Analysis & Insight Generation": 335,
+   "Data Ownership (end-to-end)": 237,
+   "Mentorship & Leadership": 128,
+   "Vendor & Tooling Evaluation": 21
   },
   "mid": {
-   "Architecture & Platform Strategy": 249,
-   "BI & Reporting/Dashboards": 539,
-   "Business Analysis & Insight Generation": 382,
-   "Data Infrastructure & Warehouse Ops": 364,
-   "Data Modeling & Transformation": 496,
-   "Data Ownership (end-to-end)": 194,
-   "Data Quality & Testing": 502,
-   "Governance & Documentation": 410,
+   "Architecture & Platform Strategy": 254,
+   "BI & Reporting/Dashboards": 550,
+   "Business Analysis & Insight Generation": 389,
+   "Data Infrastructure & Warehouse Ops": 373,
+   "Data Modeling & Transformation": 504,
+   "Data Ownership (end-to-end)": 197,
+   "Data Quality & Testing": 514,
+   "Governance & Documentation": 417,
    "Mentorship & Leadership": 30,
-   "Performance & Cost Optimization": 335,
-   "Pipeline Engineering & Orchestration": 413,
-   "Stakeholder Collaboration & Requirements": 508,
-   "AI & Agentic Workflows": 204,
+   "Performance & Cost Optimization": 343,
+   "Pipeline Engineering & Orchestration": 419,
+   "Stakeholder Collaboration & Requirements": 515,
+   "AI & Agentic Workflows": 210,
    "Security, Privacy & Risk": 87,
-   "Self-Service Enablement & Data Literacy": 216,
+   "Self-Service Enablement & Data Literacy": 219,
    "Vendor & Tooling Evaluation": 20
   },
   "lead": {
    "AI & Agentic Workflows": 22,
    "Architecture & Platform Strategy": 41,
-   "BI & Reporting/Dashboards": 40,
+   "BI & Reporting/Dashboards": 41,
    "Business Analysis & Insight Generation": 34,
-   "Data Infrastructure & Warehouse Ops": 34,
+   "Data Infrastructure & Warehouse Ops": 35,
    "Data Modeling & Transformation": 44,
    "Data Ownership (end-to-end)": 34,
-   "Data Quality & Testing": 46,
-   "Governance & Documentation": 49,
-   "Mentorship & Leadership": 32,
+   "Data Quality & Testing": 47,
+   "Governance & Documentation": 50,
+   "Mentorship & Leadership": 33,
    "Performance & Cost Optimization": 32,
-   "Pipeline Engineering & Orchestration": 28,
+   "Pipeline Engineering & Orchestration": 29,
    "Security, Privacy & Risk": 18,
    "Self-Service Enablement & Data Literacy": 21,
    "Stakeholder Collaboration & Requirements": 49,
@@ -116022,101 +117585,101 @@
     "theme": "AI & Agentic Workflows",
     "dimension": "ai_role",
     "overlap": true,
-    "n": 1385,
-    "chi2": 674.13,
-    "p": 4.116389494560597e-147,
-    "V": 0.698,
-    "min_exp": 67.53
+    "n": 1405,
+    "chi2": 688.03,
+    "p": 3.9377699886965477e-150,
+    "V": 0.7,
+    "min_exp": 68.25
    },
    {
     "theme": "Data Quality & Testing",
     "dimension": "testing_framing",
     "overlap": true,
-    "n": 1385,
-    "chi2": 364.99,
-    "p": 5.542122213413696e-80,
-    "V": 0.513,
-    "min_exp": 33.39
+    "n": 1405,
+    "chi2": 370.6,
+    "p": 3.3524498697722283e-81,
+    "V": 0.514,
+    "min_exp": 33.1
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "autonomy_level",
     "overlap": true,
-    "n": 1385,
-    "chi2": 185.65,
-    "p": 4.85539241744234e-41,
-    "V": 0.366,
-    "min_exp": 146.64
+    "n": 1405,
+    "chi2": 193.99,
+    "p": 7.520710493179765e-43,
+    "V": 0.372,
+    "min_exp": 147.4
    },
    {
     "theme": "BI & Reporting/Dashboards",
     "dimension": "has_power_bi",
     "overlap": true,
-    "n": 1385,
-    "chi2": 104.84,
-    "p": 1.3243864265051384e-24,
-    "V": 0.275,
-    "min_exp": 138.4
+    "n": 1405,
+    "chi2": 104.39,
+    "p": 1.658217703590324e-24,
+    "V": 0.273,
+    "min_exp": 139.6
    },
    {
     "theme": "Security, Privacy & Risk",
     "dimension": "loss_aversion_framing",
     "overlap": true,
-    "n": 1385,
-    "chi2": 81.71,
-    "p": 1.810059665730442e-18,
-    "V": 0.243,
-    "min_exp": 31.58
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "has_dbt",
-    "overlap": true,
-    "n": 1385,
-    "chi2": 36.51,
-    "p": 1.5193501377538487e-09,
-    "V": 0.162,
-    "min_exp": 139.98
+    "n": 1405,
+    "chi2": 84.61,
+    "p": 4.234136039254597e-19,
+    "V": 0.245,
+    "min_exp": 32.17
    },
    {
     "theme": "Pipeline Engineering & Orchestration",
     "dimension": "has_airflow",
     "overlap": true,
-    "n": 1385,
-    "chi2": 34.75,
-    "p": 3.7536294647199654e-09,
-    "V": 0.158,
-    "min_exp": 132.98
+    "n": 1405,
+    "chi2": 36.67,
+    "p": 1.398995808520763e-09,
+    "V": 0.162,
+    "min_exp": 135.64
+   },
+   {
+    "theme": "Data Modeling & Transformation",
+    "dimension": "has_dbt",
+    "overlap": true,
+    "n": 1405,
+    "chi2": 36.09,
+    "p": 1.8826440984315374e-09,
+    "V": 0.16,
+    "min_exp": 142.81
    },
    {
     "theme": "Security, Privacy & Risk",
     "dimension": "domain_risk",
     "overlap": true,
-    "n": 1385,
-    "chi2": 31.17,
-    "p": 1.7067709271132594e-07,
-    "V": 0.15,
-    "min_exp": 5.24
+    "n": 1405,
+    "chi2": 33.67,
+    "p": 4.879494012699054e-08,
+    "V": 0.155,
+    "min_exp": 5.25
    },
    {
     "theme": "BI & Reporting/Dashboards",
     "dimension": "has_tableau",
     "overlap": true,
-    "n": 1385,
-    "chi2": 15.19,
-    "p": 9.721856126228912e-05,
-    "V": 0.105,
-    "min_exp": 87.8
+    "n": 1405,
+    "chi2": 16.04,
+    "p": 6.191257601586162e-05,
+    "V": 0.107,
+    "min_exp": 88.71
    },
    {
     "theme": "BI & Reporting/Dashboards",
     "dimension": "has_looker",
     "overlap": true,
-    "n": 1385,
-    "chi2": 2.87,
-    "p": 0.09042620092218316,
-    "V": 0.045,
-    "min_exp": 75.79
+    "n": 1405,
+    "chi2": 2.78,
+    "p": 0.09538248436234986,
+    "V": 0.044,
+    "min_exp": 75.64
    }
   ],
   "clean_findings": [
@@ -116124,1049 +117687,1079 @@
     "theme": "Data Quality & Testing",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 206.62,
-    "p": 1.3553808190750111e-45,
-    "V": 0.386,
-    "min_exp": 61.67
+    "n": 1405,
+    "chi2": 206.23,
+    "p": 1.6484556241208323e-45,
+    "V": 0.383,
+    "min_exp": 62.19
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 171.63,
-    "p": 5.386780491153787e-38,
-    "V": 0.352,
-    "min_exp": 82.34
+    "n": 1405,
+    "chi2": 170.53,
+    "p": 9.343730471777896e-38,
+    "V": 0.348,
+    "min_exp": 83.58
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "testing_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 155.81,
-    "p": 1.4688836242313562e-34,
-    "V": 0.335,
-    "min_exp": 44.59
+    "n": 1405,
+    "chi2": 156.33,
+    "p": 1.132915232436553e-34,
+    "V": 0.334,
+    "min_exp": 44.48
    },
    {
     "theme": "Mentorship & Leadership",
     "dimension": "autonomy_level",
     "overlap": false,
-    "n": 1385,
-    "chi2": 103.2,
-    "p": 3.891931323787441e-23,
+    "n": 1405,
+    "chi2": 104.97,
+    "p": 1.605430913943052e-23,
     "V": 0.273,
-    "min_exp": 63.06
+    "min_exp": 64.13
    },
    {
     "theme": "Mentorship & Leadership",
     "dimension": "role_type",
     "overlap": false,
-    "n": 1385,
-    "chi2": 96.69,
-    "p": 8.108401305511244e-23,
-    "V": 0.264,
-    "min_exp": 5.5
+    "n": 1405,
+    "chi2": 95.4,
+    "p": 1.555355853285967e-22,
+    "V": 0.261,
+    "min_exp": 5.56
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "autonomy_level",
     "overlap": false,
-    "n": 1385,
-    "chi2": 93.25,
-    "p": 5.627466991871169e-21,
-    "V": 0.259,
-    "min_exp": 138.99
+    "n": 1405,
+    "chi2": 90.88,
+    "p": 1.8422694903110537e-20,
+    "V": 0.254,
+    "min_exp": 140.1
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "seniority",
     "overlap": false,
-    "n": 1385,
-    "chi2": 73.33,
-    "p": 2.071109284373294e-14,
-    "V": 0.23,
-    "min_exp": 7.61
+    "n": 1405,
+    "chi2": 73.22,
+    "p": 2.1870042921682518e-14,
+    "V": 0.228,
+    "min_exp": 7.59
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "jd_authorship",
     "overlap": false,
-    "n": 1385,
-    "chi2": 70.97,
-    "p": 3.880824553451016e-16,
-    "V": 0.226,
-    "min_exp": 39.55
+    "n": 1405,
+    "chi2": 67.31,
+    "p": 2.4175034855897628e-15,
+    "V": 0.219,
+    "min_exp": 39.82
    },
    {
     "theme": "Business Analysis & Insight Generation",
     "dimension": "stakeholder_orientation",
     "overlap": false,
-    "n": 1385,
-    "chi2": 61.9,
-    "p": 1.1555278967653922e-12,
+    "n": 1405,
+    "chi2": 62.56,
+    "p": 8.384987360012159e-13,
     "V": 0.211,
-    "min_exp": 44.19
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "jd_authorship",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 58.5,
-    "p": 1.9781609087068948e-13,
-    "V": 0.206,
-    "min_exp": 26.69
+    "min_exp": 44.28
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
     "dimension": "jd_authorship",
     "overlap": false,
-    "n": 1385,
-    "chi2": 56.86,
-    "p": 4.5021122620767724e-13,
-    "V": 0.203,
-    "min_exp": 52.02
+    "n": 1405,
+    "chi2": 58.32,
+    "p": 2.169958542939391e-13,
+    "V": 0.204,
+    "min_exp": 52.22
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "jd_authorship",
     "overlap": false,
-    "n": 1385,
-    "chi2": 56.35,
-    "p": 5.790208408099867e-13,
+    "n": 1405,
+    "chi2": 57.14,
+    "p": 3.9018800840594346e-13,
     "V": 0.202,
-    "min_exp": 38.04
+    "min_exp": 38.32
+   },
+   {
+    "theme": "Data Modeling & Transformation",
+    "dimension": "jd_authorship",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 56.65,
+    "p": 4.995413061564786e-13,
+    "V": 0.201,
+    "min_exp": 27.1
    },
    {
     "theme": "Data Modeling & Transformation",
     "dimension": "testing_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 54.21,
-    "p": 1.6951009137314312e-12,
-    "V": 0.198,
-    "min_exp": 30.08
+    "n": 1405,
+    "chi2": 56.12,
+    "p": 6.498957606364801e-13,
+    "V": 0.2,
+    "min_exp": 30.27
    },
    {
     "theme": "Data Quality & Testing",
     "dimension": "jd_authorship",
     "overlap": false,
-    "n": 1385,
-    "chi2": 53.49,
-    "p": 2.427205152376922e-12,
-    "V": 0.197,
-    "min_exp": 29.62
+    "n": 1405,
+    "chi2": 53.73,
+    "p": 2.1461800373732625e-12,
+    "V": 0.196,
+    "min_exp": 29.63
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "velocity_vs_rigour",
     "overlap": false,
-    "n": 1385,
-    "chi2": 53.16,
-    "p": 2.8601992953239604e-12,
-    "V": 0.196,
-    "min_exp": 10.79
+    "n": 1405,
+    "chi2": 53.49,
+    "p": 2.4212066332431375e-12,
+    "V": 0.195,
+    "min_exp": 10.76
    },
    {
     "theme": "Self-Service Enablement & Data Literacy",
     "dimension": "ai_role",
     "overlap": false,
-    "n": 1385,
-    "chi2": 51.43,
-    "p": 6.7953398234540825e-12,
-    "V": 0.193,
-    "min_exp": 70.8
+    "n": 1405,
+    "chi2": 50.47,
+    "p": 1.0957476340457716e-11,
+    "V": 0.19,
+    "min_exp": 71.21
    },
    {
     "theme": "Architecture & Platform Strategy",
     "dimension": "seniority",
     "overlap": false,
-    "n": 1385,
-    "chi2": 46.85,
-    "p": 6.0895756381975346e-09,
-    "V": 0.184,
+    "n": 1405,
+    "chi2": 46.43,
+    "p": 7.409451993646404e-09,
+    "V": 0.182,
     "min_exp": 8.94
    },
    {
     "theme": "Architecture & Platform Strategy",
     "dimension": "autonomy_level",
     "overlap": false,
-    "n": 1385,
-    "chi2": 46.32,
-    "p": 8.735299956695637e-11,
-    "V": 0.183,
-    "min_exp": 172.36
+    "n": 1405,
+    "chi2": 46.76,
+    "p": 7.014877088830122e-11,
+    "V": 0.182,
+    "min_exp": 173.54
+   },
+   {
+    "theme": "Data Modeling & Transformation",
+    "dimension": "loss_aversion_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 44.76,
+    "p": 1.9122319820608213e-10,
+    "V": 0.178,
+    "min_exp": 56.88
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 45.26,
-    "p": 1.728543438797846e-11,
-    "V": 0.181,
-    "min_exp": 272.88
+    "n": 1405,
+    "chi2": 44.15,
+    "p": 3.044269987591181e-11,
+    "V": 0.177,
+    "min_exp": 275.22
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "greenfield_vs_fix",
     "overlap": false,
-    "n": 1385,
-    "chi2": 44.22,
-    "p": 2.493900686151961e-10,
-    "V": 0.179,
-    "min_exp": 65.56
+    "n": 1405,
+    "chi2": 43.11,
+    "p": 4.3531073862422737e-10,
+    "V": 0.175,
+    "min_exp": 66.61
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "ai_role",
     "overlap": false,
-    "n": 1385,
-    "chi2": 44.27,
-    "p": 2.439006270747989e-10,
-    "V": 0.179,
-    "min_exp": 74.07
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "loss_aversion_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 43.91,
-    "p": 2.9155446235915877e-10,
-    "V": 0.178,
-    "min_exp": 55.56
-   },
-   {
-    "theme": "BI & Reporting/Dashboards",
-    "dimension": "stakeholder_orientation",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 41.19,
-    "p": 2.4550072245210223e-08,
-    "V": 0.172,
-    "min_exp": 24.01
-   },
-   {
-    "theme": "Governance & Documentation",
-    "dimension": "autonomy_level",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 40.8,
-    "p": 1.383916278273833e-09,
-    "V": 0.172,
-    "min_exp": 152.46
-   },
-   {
-    "theme": "Data Ownership (end-to-end)",
-    "dimension": "ai_role",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 40.55,
-    "p": 1.5667443108424176e-09,
-    "V": 0.171,
-    "min_exp": 71.24
-   },
-   {
-    "theme": "Data Ownership (end-to-end)",
-    "dimension": "loss_aversion_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 40.46,
-    "p": 1.639002054113923e-09,
-    "V": 0.171,
-    "min_exp": 79.2
+    "n": 1405,
+    "chi2": 43.12,
+    "p": 4.3211492658806305e-10,
+    "V": 0.175,
+    "min_exp": 74.61
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "seniority",
     "overlap": false,
-    "n": 1385,
-    "chi2": 40.06,
-    "p": 1.4554511504485113e-07,
-    "V": 0.17,
-    "min_exp": 7.91
+    "n": 1405,
+    "chi2": 42.23,
+    "p": 5.284162714540744e-08,
+    "V": 0.173,
+    "min_exp": 7.89
+   },
+   {
+    "theme": "Governance & Documentation",
+    "dimension": "autonomy_level",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 41.02,
+    "p": 1.2369471811318122e-09,
+    "V": 0.171,
+    "min_exp": 153.17
+   },
+   {
+    "theme": "BI & Reporting/Dashboards",
+    "dimension": "stakeholder_orientation",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 39.92,
+    "p": 4.501414627815555e-08,
+    "V": 0.169,
+    "min_exp": 23.81
+   },
+   {
+    "theme": "Data Ownership (end-to-end)",
+    "dimension": "loss_aversion_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 40.02,
+    "p": 2.042125532258725e-09,
+    "V": 0.169,
+    "min_exp": 80.43
    },
    {
     "theme": "Mentorship & Leadership",
     "dimension": "data_team_maturity",
     "overlap": false,
-    "n": 1385,
-    "chi2": 39.9,
-    "p": 2.1687569209678098e-09,
-    "V": 0.17,
-    "min_exp": 25.14
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "ai_role",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 35.54,
-    "p": 1.9138141659413503e-08,
-    "V": 0.16,
-    "min_exp": 49.98
+    "n": 1405,
+    "chi2": 40.14,
+    "p": 1.9216562956268188e-09,
+    "V": 0.169,
+    "min_exp": 25.53
    },
    {
     "theme": "Data Ownership (end-to-end)",
-    "dimension": "testing_framing",
+    "dimension": "ai_role",
     "overlap": false,
-    "n": 1385,
-    "chi2": 35.34,
-    "p": 2.123157260493598e-08,
-    "V": 0.16,
-    "min_exp": 42.89
+    "n": 1405,
+    "chi2": 39.19,
+    "p": 3.0894472230691705e-09,
+    "V": 0.167,
+    "min_exp": 71.8
    },
    {
     "theme": "Self-Service Enablement & Data Literacy",
     "dimension": "autonomy_level",
     "overlap": false,
-    "n": 1385,
-    "chi2": 34.57,
-    "p": 3.108967854509693e-08,
-    "V": 0.158,
-    "min_exp": 145.72
-   },
-   {
-    "theme": "Data Ownership (end-to-end)",
-    "dimension": "stakeholder_orientation",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 34.34,
-    "p": 6.358838453410726e-07,
-    "V": 0.157,
-    "min_exp": 35.28
-   },
-   {
-    "theme": "Pipeline Engineering & Orchestration",
-    "dimension": "has_python",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 33.62,
-    "p": 6.716742827083205e-09,
-    "V": 0.156,
-    "min_exp": 216.04
+    "n": 1405,
+    "chi2": 37.27,
+    "p": 8.07587305650083e-09,
+    "V": 0.163,
+    "min_exp": 146.18
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
     "dimension": "testing_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 32.29,
-    "p": 9.746204417368731e-08,
-    "V": 0.153,
-    "min_exp": 58.64
+    "n": 1405,
+    "chi2": 34.83,
+    "p": 2.7363850342164258e-08,
+    "V": 0.157,
+    "min_exp": 58.34
+   },
+   {
+    "theme": "Pipeline Engineering & Orchestration",
+    "dimension": "has_python",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 34.8,
+    "p": 3.645796085358532e-09,
+    "V": 0.157,
+    "min_exp": 218.78
+   },
+   {
+    "theme": "Data Ownership (end-to-end)",
+    "dimension": "stakeholder_orientation",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 33.98,
+    "p": 7.525273865096222e-07,
+    "V": 0.156,
+    "min_exp": 35.21
+   },
+   {
+    "theme": "Data Ownership (end-to-end)",
+    "dimension": "testing_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 34.15,
+    "p": 3.845445394420497e-08,
+    "V": 0.156,
+    "min_exp": 42.8
    },
    {
     "theme": "Data Quality & Testing",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 32.09,
-    "p": 1.4711600357206218e-08,
-    "V": 0.152,
-    "min_exp": 155.39
+    "n": 1405,
+    "chi2": 30.8,
+    "p": 2.8594059492467632e-08,
+    "V": 0.148,
+    "min_exp": 156.14
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 29.07,
-    "p": 6.967481301933475e-08,
-    "V": 0.145,
-    "min_exp": 199.55
+    "n": 1405,
+    "chi2": 30.4,
+    "p": 3.5082556878502975e-08,
+    "V": 0.147,
+    "min_exp": 201.94
+   },
+   {
+    "theme": "Data Modeling & Transformation",
+    "dimension": "ai_role",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 29.97,
+    "p": 3.1009614927622534e-07,
+    "V": 0.146,
+    "min_exp": 50.78
    },
    {
     "theme": "BI & Reporting/Dashboards",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 28.17,
-    "p": 1.1092633529737017e-07,
-    "V": 0.143,
-    "min_exp": 135.81
+    "n": 1405,
+    "chi2": 28.97,
+    "p": 7.362510065306666e-08,
+    "V": 0.144,
+    "min_exp": 136.57
    },
    {
-    "theme": "Data Quality & Testing",
-    "dimension": "ai_role",
+    "theme": "Data Modeling & Transformation",
+    "dimension": "seniority",
     "overlap": false,
-    "n": 1385,
-    "chi2": 28.43,
-    "p": 6.698597340212987e-07,
-    "V": 0.143,
-    "min_exp": 55.48
+    "n": 1405,
+    "chi2": 28.49,
+    "p": 2.9210685070364542e-05,
+    "V": 0.142,
+    "min_exp": 5.37
    },
    {
     "theme": "Performance & Cost Optimization",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 28.14,
-    "p": 7.735131203518964e-07,
-    "V": 0.143,
-    "min_exp": 112.27
+    "n": 1405,
+    "chi2": 28.11,
+    "p": 7.883087661110508e-07,
+    "V": 0.141,
+    "min_exp": 114.26
+   },
+   {
+    "theme": "Data Modeling & Transformation",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 27.55,
+    "p": 1.5330018766081029e-07,
+    "V": 0.14,
+    "min_exp": 79.1
+   },
+   {
+    "theme": "Governance & Documentation",
+    "dimension": "domain_risk",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 27.15,
+    "p": 1.2727204821965314e-06,
+    "V": 0.139,
+    "min_exp": 13.63
+   },
+   {
+    "theme": "Performance & Cost Optimization",
+    "dimension": "greenfield_vs_fix",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 27.14,
+    "p": 1.279283565938804e-06,
+    "V": 0.139,
+    "min_exp": 99.55
+   },
+   {
+    "theme": "Data Quality & Testing",
+    "dimension": "ai_role",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 26.71,
+    "p": 1.5863535982694083e-06,
+    "V": 0.138,
+    "min_exp": 55.52
    },
    {
     "theme": "Business Analysis & Insight Generation",
     "dimension": "has_tableau",
     "overlap": false,
-    "n": 1385,
-    "chi2": 27.74,
-    "p": 1.385150255441589e-07,
-    "V": 0.142,
-    "min_exp": 161.59
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "seniority",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 27.33,
-    "p": 4.918775420233032e-05,
-    "V": 0.14,
-    "min_exp": 5.34
+    "n": 1405,
+    "chi2": 26.5,
+    "p": 2.6359803264678707e-07,
+    "V": 0.137,
+    "min_exp": 164.98
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 26.53,
-    "p": 1.7380942851983775e-06,
-    "V": 0.138,
-    "min_exp": 75.07
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "has_looker",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 26.39,
-    "p": 2.7912095162896197e-07,
-    "V": 0.138,
-    "min_exp": 78.12
-   },
-   {
-    "theme": "Governance & Documentation",
-    "dimension": "domain_risk",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 26.39,
-    "p": 1.8574356918610742e-06,
-    "V": 0.138,
-    "min_exp": 13.66
+    "n": 1405,
+    "chi2": 26.16,
+    "p": 2.084095206576699e-06,
+    "V": 0.136,
+    "min_exp": 76.45
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "seniority",
     "overlap": false,
-    "n": 1385,
-    "chi2": 26.0,
-    "p": 8.911516630581519e-05,
-    "V": 0.137,
-    "min_exp": 7.21
+    "n": 1405,
+    "chi2": 25.4,
+    "p": 0.00011670317076511575,
+    "V": 0.134,
+    "min_exp": 7.22
+   },
+   {
+    "theme": "Self-Service Enablement & Data Literacy",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 25.16,
+    "p": 5.273188926665564e-07,
+    "V": 0.134,
+    "min_exp": 110.92
+   },
+   {
+    "theme": "Self-Service Enablement & Data Literacy",
+    "dimension": "jd_authorship",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 24.03,
+    "p": 6.044803953064889e-06,
+    "V": 0.131,
+    "min_exp": 38.0
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 26.16,
-    "p": 3.145140714775757e-07,
-    "V": 0.137,
-    "min_exp": 207.47
+    "n": 1405,
+    "chi2": 23.16,
+    "p": 1.4909669685291197e-06,
+    "V": 0.128,
+    "min_exp": 209.85
    },
    {
-    "theme": "Performance & Cost Optimization",
-    "dimension": "greenfield_vs_fix",
+    "theme": "Data Modeling & Transformation",
+    "dimension": "has_airflow",
     "overlap": false,
-    "n": 1385,
-    "chi2": 26.12,
-    "p": 2.127001474190161e-06,
-    "V": 0.137,
-    "min_exp": 98.05
-   },
-   {
-    "theme": "Self-Service Enablement & Data Literacy",
-    "dimension": "has_looker",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 24.34,
-    "p": 8.08070449023509e-07,
-    "V": 0.133,
-    "min_exp": 110.67
-   },
-   {
-    "theme": "Self-Service Enablement & Data Literacy",
-    "dimension": "jd_authorship",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 23.7,
-    "p": 7.127074494840201e-06,
-    "V": 0.131,
-    "min_exp": 37.81
-   },
-   {
-    "theme": "Performance & Cost Optimization",
-    "dimension": "data_team_maturity",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 22.46,
-    "p": 1.3244917729188208e-05,
+    "n": 1405,
+    "chi2": 22.8,
+    "p": 1.7934853141738208e-06,
     "V": 0.127,
-    "min_exp": 82.85
+    "min_exp": 78.85
    },
    {
     "theme": "Data Quality & Testing",
     "dimension": "velocity_vs_rigour",
     "overlap": false,
-    "n": 1385,
-    "chi2": 21.41,
-    "p": 2.2454525156492232e-05,
-    "V": 0.124,
-    "min_exp": 8.08
+    "n": 1405,
+    "chi2": 22.35,
+    "p": 1.3993977373402963e-05,
+    "V": 0.126,
+    "min_exp": 8.01
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
     "dimension": "stakeholder_orientation",
     "overlap": false,
-    "n": 1385,
-    "chi2": 21.1,
-    "p": 0.0003018947201709159,
-    "V": 0.123,
-    "min_exp": 48.24
-   },
-   {
-    "theme": "Data Quality & Testing",
-    "dimension": "has_airflow",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 21.12,
-    "p": 4.317357840050151e-06,
-    "V": 0.123,
-    "min_exp": 85.37
-   },
-   {
-    "theme": "Self-Service Enablement & Data Literacy",
-    "dimension": "seniority",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 20.92,
-    "p": 0.0008403843679494349,
-    "V": 0.123,
-    "min_exp": 7.56
+    "n": 1405,
+    "chi2": 21.73,
+    "p": 0.00022659417488782565,
+    "V": 0.124,
+    "min_exp": 47.99
    },
    {
     "theme": "Data Modeling & Transformation",
     "dimension": "autonomy_level",
     "overlap": false,
-    "n": 1385,
-    "chi2": 20.67,
-    "p": 3.253422748781385e-05,
-    "V": 0.122,
-    "min_exp": 102.86
+    "n": 1405,
+    "chi2": 21.77,
+    "p": 1.869591271189229e-05,
+    "V": 0.124,
+    "min_exp": 104.24
    },
    {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "has_airflow",
+    "theme": "Performance & Cost Optimization",
+    "dimension": "data_team_maturity",
     "overlap": false,
-    "n": 1385,
-    "chi2": 20.58,
-    "p": 5.716317303920374e-06,
-    "V": 0.122,
-    "min_exp": 76.9
+    "n": 1405,
+    "chi2": 21.56,
+    "p": 2.085422423370489e-05,
+    "V": 0.124,
+    "min_exp": 83.37
    },
    {
-    "theme": "AI & Agentic Workflows",
-    "dimension": "testing_framing",
+    "theme": "Self-Service Enablement & Data Literacy",
+    "dimension": "seniority",
     "overlap": false,
-    "n": 1385,
-    "chi2": 19.9,
-    "p": 4.76441407782344e-05,
-    "V": 0.12,
-    "min_exp": 40.65
+    "n": 1405,
+    "chi2": 21.09,
+    "p": 0.0007780802725486769,
+    "V": 0.123,
+    "min_exp": 7.53
    },
    {
     "theme": "Pipeline Engineering & Orchestration",
     "dimension": "testing_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 19.78,
-    "p": 5.0567655459280655e-05,
-    "V": 0.12,
-    "min_exp": 52.02
+    "n": 1405,
+    "chi2": 20.83,
+    "p": 2.9961935621832675e-05,
+    "V": 0.122,
+    "min_exp": 52.07
    },
    {
-    "theme": "Data Ownership (end-to-end)",
-    "dimension": "has_power_bi",
+    "theme": "Data Quality & Testing",
+    "dimension": "has_airflow",
     "overlap": false,
-    "n": 1385,
-    "chi2": 19.73,
-    "p": 8.939681767406973e-06,
-    "V": 0.119,
-    "min_exp": 203.36
-   },
-   {
-    "theme": "AI & Agentic Workflows",
-    "dimension": "jd_authorship",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 19.27,
-    "p": 6.528908122641156e-05,
-    "V": 0.118,
-    "min_exp": 36.06
-   },
-   {
-    "theme": "Data Infrastructure & Warehouse Ops",
-    "dimension": "loss_aversion_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 19.12,
-    "p": 7.03476726687123e-05,
-    "V": 0.118,
-    "min_exp": 108.3
-   },
-   {
-    "theme": "Governance & Documentation",
-    "dimension": "data_team_maturity",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 19.44,
-    "p": 5.9946148611902595e-05,
-    "V": 0.118,
-    "min_exp": 60.77
+    "n": 1405,
+    "chi2": 20.66,
+    "p": 5.48610162931505e-06,
+    "V": 0.121,
+    "min_exp": 86.21
    },
    {
     "theme": "Governance & Documentation",
     "dimension": "stakeholder_orientation",
     "overlap": false,
-    "n": 1385,
-    "chi2": 18.8,
-    "p": 0.0008610671023485306,
-    "V": 0.117,
-    "min_exp": 36.68
+    "n": 1405,
+    "chi2": 20.65,
+    "p": 0.00037207784994888917,
+    "V": 0.121,
+    "min_exp": 36.59
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "has_python",
     "overlap": false,
-    "n": 1385,
-    "chi2": 18.5,
-    "p": 1.6975691081508526e-05,
-    "V": 0.116,
-    "min_exp": 168.82
+    "n": 1405,
+    "chi2": 19.4,
+    "p": 1.057443439006679e-05,
+    "V": 0.118,
+    "min_exp": 170.95
    },
    {
-    "theme": "Data Quality & Testing",
-    "dimension": "domain_risk",
+    "theme": "Data Infrastructure & Warehouse Ops",
+    "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 17.97,
-    "p": 0.00012507117177665844,
-    "V": 0.114,
-    "min_exp": 10.23
+    "n": 1405,
+    "chi2": 19.53,
+    "p": 5.737642786211613e-05,
+    "V": 0.118,
+    "min_exp": 109.62
+   },
+   {
+    "theme": "Data Ownership (end-to-end)",
+    "dimension": "has_power_bi",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 19.52,
+    "p": 9.967429306866836e-06,
+    "V": 0.118,
+    "min_exp": 206.43
    },
    {
     "theme": "Stakeholder Collaboration & Requirements",
     "dimension": "domain_risk",
     "overlap": false,
-    "n": 1385,
-    "chi2": 17.92,
-    "p": 0.00012856485168187345,
-    "V": 0.114,
-    "min_exp": 9.88
+    "n": 1405,
+    "chi2": 19.4,
+    "p": 6.134585177654001e-05,
+    "V": 0.118,
+    "min_exp": 9.95
+   },
+   {
+    "theme": "Governance & Documentation",
+    "dimension": "data_team_maturity",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 19.12,
+    "p": 7.050580853956712e-05,
+    "V": 0.117,
+    "min_exp": 60.98
+   },
+   {
+    "theme": "AI & Agentic Workflows",
+    "dimension": "jd_authorship",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 18.84,
+    "p": 8.09719634076372e-05,
+    "V": 0.116,
+    "min_exp": 36.42
    },
    {
     "theme": "Stakeholder Collaboration & Requirements",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 17.77,
-    "p": 0.00013824760510050131,
-    "V": 0.113,
-    "min_exp": 59.52
+    "n": 1405,
+    "chi2": 18.77,
+    "p": 8.415272912634051e-05,
+    "V": 0.116,
+    "min_exp": 61.03
+   },
+   {
+    "theme": "AI & Agentic Workflows",
+    "dimension": "testing_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 18.27,
+    "p": 0.00010760750014501282,
+    "V": 0.114,
+    "min_exp": 40.69
+   },
+   {
+    "theme": "Data Quality & Testing",
+    "dimension": "domain_risk",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 18.11,
+    "p": 0.00011668041323445761,
+    "V": 0.114,
+    "min_exp": 10.14
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
     "dimension": "has_airflow",
     "overlap": false,
-    "n": 1385,
-    "chi2": 17.25,
-    "p": 3.283124493445319e-05,
-    "V": 0.112,
-    "min_exp": 149.92
-   },
-   {
-    "theme": "Data Infrastructure & Warehouse Ops",
-    "dimension": "ai_role",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 15.75,
-    "p": 0.00038100441150850755,
-    "V": 0.107,
-    "min_exp": 97.42
-   },
-   {
-    "theme": "Self-Service Enablement & Data Literacy",
-    "dimension": "testing_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 15.79,
-    "p": 0.00037221940567426883,
-    "V": 0.107,
-    "min_exp": 42.62
-   },
-   {
-    "theme": "Pipeline Engineering & Orchestration",
-    "dimension": "seniority",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 15.58,
-    "p": 0.008157874596650143,
-    "V": 0.106,
-    "min_exp": 9.23
+    "n": 1405,
+    "chi2": 17.0,
+    "p": 3.733540136860618e-05,
+    "V": 0.11,
+    "min_exp": 151.96
    },
    {
     "theme": "Data Modeling & Transformation",
     "dimension": "domain_risk",
     "overlap": false,
-    "n": 1385,
-    "chi2": 15.2,
-    "p": 0.0005015829091484914,
+    "n": 1405,
+    "chi2": 16.03,
+    "p": 0.00033007655619947727,
+    "V": 0.107,
+    "min_exp": 9.28
+   },
+   {
+    "theme": "Pipeline Engineering & Orchestration",
+    "dimension": "seniority",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 15.5,
+    "p": 0.008418452422691158,
     "V": 0.105,
-    "min_exp": 9.22
+    "min_exp": 9.24
+   },
+   {
+    "theme": "Pipeline Engineering & Orchestration",
+    "dimension": "loss_aversion_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 15.21,
+    "p": 0.0004982042894883363,
+    "V": 0.104,
+    "min_exp": 97.84
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "has_power_bi",
     "overlap": false,
-    "n": 1385,
-    "chi2": 14.82,
-    "p": 0.00011802667604261411,
+    "n": 1405,
+    "chi2": 15.01,
+    "p": 0.00010699735070994956,
     "V": 0.103,
-    "min_exp": 192.75
+    "min_exp": 196.21
+   },
+   {
+    "theme": "Security, Privacy & Risk",
+    "dimension": "testing_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 14.94,
+    "p": 0.0005685445151381086,
+    "V": 0.103,
+    "min_exp": 17.12
    },
    {
     "theme": "BI & Reporting/Dashboards",
     "dimension": "autonomy_level",
     "overlap": false,
-    "n": 1385,
-    "chi2": 14.74,
-    "p": 0.0006311069013720019,
-    "V": 0.103,
-    "min_exp": 99.8
-   },
-   {
-    "theme": "Security, Privacy & Risk",
-    "dimension": "testing_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 14.6,
-    "p": 0.0006765174634711167,
-    "V": 0.103,
-    "min_exp": 17.1
-   },
-   {
-    "theme": "Architecture & Platform Strategy",
-    "dimension": "ai_role",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 14.26,
-    "p": 0.0008001402520591844,
+    "n": 1405,
+    "chi2": 14.45,
+    "p": 0.0007268956786896793,
     "V": 0.101,
-    "min_exp": 83.74
+    "min_exp": 99.68
    },
    {
-    "theme": "Pipeline Engineering & Orchestration",
-    "dimension": "loss_aversion_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 13.94,
-    "p": 0.0009393377951781065,
-    "V": 0.1,
-    "min_exp": 96.06
-   },
-   {
-    "theme": "Self-Service Enablement & Data Literacy",
-    "dimension": "data_team_maturity",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 13.86,
-    "p": 0.0009772103303599133,
-    "V": 0.1,
-    "min_exp": 58.08
-   },
-   {
-    "theme": "Self-Service Enablement & Data Literacy",
-    "dimension": "loss_aversion_framing",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 13.85,
-    "p": 0.0009835228849708834,
-    "V": 0.1,
-    "min_exp": 78.7
-   },
-   {
-    "theme": "Mentorship & Leadership",
+    "theme": "Data Infrastructure & Warehouse Ops",
     "dimension": "ai_role",
     "overlap": false,
-    "n": 1385,
-    "chi2": 13.3,
-    "p": 0.001295012025306259,
-    "V": 0.098,
-    "min_exp": 30.64
+    "n": 1405,
+    "chi2": 14.0,
+    "p": 0.000910499919922458,
+    "V": 0.1,
+    "min_exp": 97.86
    },
    {
     "theme": "Mentorship & Leadership",
     "dimension": "has_airflow",
     "overlap": false,
-    "n": 1385,
-    "chi2": 13.38,
-    "p": 0.00025418136929129624,
+    "n": 1405,
+    "chi2": 13.88,
+    "p": 0.00019468760150455526,
+    "V": 0.099,
+    "min_exp": 48.51
+   },
+   {
+    "theme": "Self-Service Enablement & Data Literacy",
+    "dimension": "testing_framing",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 13.74,
+    "p": 0.0010398496244740025,
+    "V": 0.099,
+    "min_exp": 42.45
+   },
+   {
+    "theme": "Self-Service Enablement & Data Literacy",
+    "dimension": "data_team_maturity",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 13.63,
+    "p": 0.0010998646387052869,
     "V": 0.098,
-    "min_exp": 47.15
+    "min_exp": 58.2
+   },
+   {
+    "theme": "Architecture & Platform Strategy",
+    "dimension": "ai_role",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 13.31,
+    "p": 0.0012871219786892395,
+    "V": 0.097,
+    "min_exp": 84.53
    },
    {
     "theme": "Architecture & Platform Strategy",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 12.87,
-    "p": 0.0016007998627444835,
-    "V": 0.096,
-    "min_exp": 93.09
+    "n": 1405,
+    "chi2": 13.19,
+    "p": 0.0013675221108097213,
+    "V": 0.097,
+    "min_exp": 94.69
    },
    {
-    "theme": "Architecture & Platform Strategy",
-    "dimension": "domain_risk",
+    "theme": "Self-Service Enablement & Data Literacy",
+    "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 11.94,
-    "p": 0.0025556129475824575,
-    "V": 0.093,
-    "min_exp": 15.45
+    "n": 1405,
+    "chi2": 13.1,
+    "p": 0.0014327646567343798,
+    "V": 0.097,
+    "min_exp": 79.77
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "work_arrangement",
     "overlap": false,
-    "n": 1385,
-    "chi2": 11.89,
-    "p": 0.007778903762023822,
-    "V": 0.093,
-    "min_exp": 24.9
+    "n": 1405,
+    "chi2": 13.06,
+    "p": 0.004517068288544241,
+    "V": 0.096,
+    "min_exp": 24.85
+   },
+   {
+    "theme": "Mentorship & Leadership",
+    "dimension": "ai_role",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 13.0,
+    "p": 0.0015055949038226826,
+    "V": 0.096,
+    "min_exp": 31.24
+   },
+   {
+    "theme": "Architecture & Platform Strategy",
+    "dimension": "domain_risk",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 12.42,
+    "p": 0.0020078691461317077,
+    "V": 0.094,
+    "min_exp": 15.44
+   },
+   {
+    "theme": "Architecture & Platform Strategy",
+    "dimension": "data_team_maturity",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 12.35,
+    "p": 0.002083490230161328,
+    "V": 0.094,
+    "min_exp": 69.09
+   },
+   {
+    "theme": "Data Ownership (end-to-end)",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 11.68,
+    "p": 0.0006309930848700288,
+    "V": 0.091,
+    "min_exp": 111.84
    },
    {
     "theme": "Performance & Cost Optimization",
     "dimension": "testing_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 11.81,
-    "p": 0.002729829255545432,
-    "V": 0.092,
-    "min_exp": 60.79
-   },
-   {
-    "theme": "Performance & Cost Optimization",
-    "dimension": "has_power_bi",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 11.54,
-    "p": 0.0006829346753962992,
+    "n": 1405,
+    "chi2": 11.7,
+    "p": 0.0028737291461037413,
     "V": 0.091,
-    "min_exp": 288.27
+    "min_exp": 60.81
    },
    {
     "theme": "Security, Privacy & Risk",
     "dimension": "data_team_maturity",
     "overlap": false,
-    "n": 1385,
-    "chi2": 11.39,
-    "p": 0.0033593337893436234,
-    "V": 0.091,
-    "min_exp": 23.31
-   },
-   {
-    "theme": "Architecture & Platform Strategy",
-    "dimension": "data_team_maturity",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 11.11,
-    "p": 0.0038675338959846327,
-    "V": 0.09,
-    "min_exp": 68.7
-   },
-   {
-    "theme": "Vendor & Tooling Evaluation",
-    "dimension": "ai_role",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.83,
-    "p": 0.004453033193906546,
-    "V": 0.088,
-    "min_exp": 6.54
-   },
-   {
-    "theme": "Business Analysis & Insight Generation",
-    "dimension": "ai_role",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.4,
-    "p": 0.0055121412563431185,
-    "V": 0.087,
-    "min_exp": 89.24
-   },
-   {
-    "theme": "Data Ownership (end-to-end)",
-    "dimension": "has_looker",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.42,
-    "p": 0.0012467575999638683,
-    "V": 0.087,
-    "min_exp": 111.36
-   },
-   {
-    "theme": "Stakeholder Collaboration & Requirements",
-    "dimension": "has_looker",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.36,
-    "p": 0.001285210189935665,
-    "V": 0.087,
-    "min_exp": 83.7
-   },
-   {
-    "theme": "Data Quality & Testing",
-    "dimension": "has_looker",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.15,
-    "p": 0.0014419327240033138,
-    "V": 0.086,
-    "min_exp": 86.72
-   },
-   {
-    "theme": "Mentorship & Leadership",
-    "dimension": "jd_authorship",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.29,
-    "p": 0.00581481340127291,
-    "V": 0.086,
-    "min_exp": 16.36
+    "n": 1405,
+    "chi2": 11.18,
+    "p": 0.003730360906665244,
+    "V": 0.089,
+    "min_exp": 23.47
    },
    {
     "theme": "Mentorship & Leadership",
     "dimension": "loss_aversion_framing",
     "overlap": false,
-    "n": 1385,
-    "chi2": 10.26,
-    "p": 0.00591524056047103,
-    "V": 0.086,
-    "min_exp": 34.06
+    "n": 1405,
+    "chi2": 10.53,
+    "p": 0.005172552684573181,
+    "V": 0.087,
+    "min_exp": 34.99
    },
    {
-    "theme": "Data Infrastructure & Warehouse Ops",
-    "dimension": "autonomy_level",
+    "theme": "Performance & Cost Optimization",
+    "dimension": "has_power_bi",
     "overlap": false,
-    "n": 1385,
-    "chi2": 10.05,
-    "p": 0.006558904955346621,
-    "V": 0.085,
-    "min_exp": 200.52
-   },
-   {
-    "theme": "Data Modeling & Transformation",
-    "dimension": "velocity_vs_rigour",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 10.09,
-    "p": 0.006426337887104794,
-    "V": 0.085,
-    "min_exp": 7.28
+    "n": 1405,
+    "chi2": 10.66,
+    "p": 0.001096256025661599,
+    "V": 0.087,
+    "min_exp": 293.25
    },
    {
     "theme": "Business Analysis & Insight Generation",
-    "dimension": "has_python",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 9.45,
-    "p": 0.002113434040172771,
-    "V": 0.083,
-    "min_exp": 223.1
-   },
-   {
-    "theme": "Security, Privacy & Risk",
     "dimension": "ai_role",
     "overlap": false,
-    "n": 1385,
-    "chi2": 9.51,
-    "p": 0.008591196105136065,
-    "V": 0.083,
-    "min_exp": 28.41
+    "n": 1405,
+    "chi2": 10.28,
+    "p": 0.005847814595783348,
+    "V": 0.086,
+    "min_exp": 90.31
+   },
+   {
+    "theme": "Stakeholder Collaboration & Requirements",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 10.38,
+    "p": 0.0012758532921662053,
+    "V": 0.086,
+    "min_exp": 84.86
    },
    {
     "theme": "Self-Service Enablement & Data Literacy",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 9.46,
-    "p": 0.002096973762676862,
+    "n": 1405,
+    "chi2": 10.04,
+    "p": 0.0015358900044236726,
+    "V": 0.085,
+    "min_exp": 200.27
+   },
+   {
+    "theme": "Vendor & Tooling Evaluation",
+    "dimension": "ai_role",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 10.15,
+    "p": 0.006253758475636404,
+    "V": 0.085,
+    "min_exp": 6.66
+   },
+   {
+    "theme": "Data Quality & Testing",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.9,
+    "p": 0.0016510238344791578,
+    "V": 0.084,
+    "min_exp": 86.48
+   },
+   {
+    "theme": "Stakeholder Collaboration & Requirements",
+    "dimension": "data_team_maturity",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.91,
+    "p": 0.007052697566824941,
+    "V": 0.084,
+    "min_exp": 44.53
+   },
+   {
+    "theme": "Data Modeling & Transformation",
+    "dimension": "velocity_vs_rigour",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.64,
+    "p": 0.008067083593982227,
     "V": 0.083,
-    "min_exp": 198.3
+    "min_exp": 7.32
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
-    "dimension": "has_python",
+    "dimension": "velocity_vs_rigour",
     "overlap": false,
-    "n": 1385,
-    "chi2": 9.0,
-    "p": 0.0026954607137134215,
-    "V": 0.081,
-    "min_exp": 243.56
+    "n": 1405,
+    "chi2": 9.36,
+    "p": 0.009274978832858027,
+    "V": 0.082,
+    "min_exp": 14.11
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "has_airflow",
     "overlap": false,
-    "n": 1385,
-    "chi2": 8.65,
-    "p": 0.0032784776556278243,
-    "V": 0.079,
-    "min_exp": 109.63
+    "n": 1405,
+    "chi2": 9.41,
+    "p": 0.002157979164371523,
+    "V": 0.082,
+    "min_exp": 111.5
+   },
+   {
+    "theme": "Security, Privacy & Risk",
+    "dimension": "ai_role",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.46,
+    "p": 0.008845833909315788,
+    "V": 0.082,
+    "min_exp": 28.72
+   },
+   {
+    "theme": "Vendor & Tooling Evaluation",
+    "dimension": "autonomy_level",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.38,
+    "p": 0.009182388602965807,
+    "V": 0.082,
+    "min_exp": 13.68
    },
    {
     "theme": "Data Infrastructure & Warehouse Ops",
-    "dimension": "has_looker",
+    "dimension": "has_python",
     "overlap": false,
-    "n": 1385,
-    "chi2": 8.42,
-    "p": 0.003701198708634515,
-    "V": 0.078,
-    "min_exp": 152.28
+    "n": 1405,
+    "chi2": 9.19,
+    "p": 0.0024390289287746217,
+    "V": 0.081,
+    "min_exp": 245.11
+   },
+   {
+    "theme": "Data Ownership (end-to-end)",
+    "dimension": "domain_risk",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.31,
+    "p": 0.009536214993777443,
+    "V": 0.081,
+    "min_exp": 13.12
+   },
+   {
+    "theme": "Mentorship & Leadership",
+    "dimension": "jd_authorship",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 9.27,
+    "p": 0.009689320850257435,
+    "V": 0.081,
+    "min_exp": 16.67
    },
    {
     "theme": "Security, Privacy & Risk",
     "dimension": "has_power_bi",
     "overlap": false,
-    "n": 1385,
-    "chi2": 8.43,
-    "p": 0.0036982090971827593,
+    "n": 1405,
+    "chi2": 8.77,
+    "p": 0.0030699767975786592,
+    "V": 0.079,
+    "min_exp": 82.57
+   },
+   {
+    "theme": "Business Analysis & Insight Generation",
+    "dimension": "has_python",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 8.59,
+    "p": 0.0033807326719889823,
     "V": 0.078,
-    "min_exp": 81.09
+    "min_exp": 226.2
+   },
+   {
+    "theme": "Data Infrastructure & Warehouse Ops",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 8.47,
+    "p": 0.003618087500713907,
+    "V": 0.078,
+    "min_exp": 152.43
    },
    {
     "theme": "Architecture & Platform Strategy",
     "dimension": "role_type",
     "overlap": false,
-    "n": 1385,
+    "n": 1405,
     "chi2": 8.24,
-    "p": 0.004104291435675061,
+    "p": 0.0040951709160476635,
     "V": 0.077,
     "min_exp": 15.04
    },
@@ -117174,61 +118767,51 @@
     "theme": "BI & Reporting/Dashboards",
     "dimension": "has_airflow",
     "overlap": false,
-    "n": 1385,
-    "chi2": 8.11,
-    "p": 0.004410755016748665,
-    "V": 0.077,
-    "min_exp": 74.62
-   },
-   {
-    "theme": "AI & Agentic Workflows",
-    "dimension": "has_looker",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 8.06,
-    "p": 0.004527625256507481,
+    "n": 1405,
+    "chi2": 8.19,
+    "p": 0.004209308738038223,
     "V": 0.076,
-    "min_exp": 105.55
+    "min_exp": 75.4
    },
    {
     "theme": "AI & Agentic Workflows",
     "dimension": "has_dbt",
     "overlap": false,
-    "n": 1385,
-    "chi2": 7.53,
-    "p": 0.006054412960730807,
-    "V": 0.074,
-    "min_exp": 189.14
+    "n": 1405,
+    "chi2": 7.94,
+    "p": 0.004835215016246212,
+    "V": 0.075,
+    "min_exp": 191.95
+   },
+   {
+    "theme": "AI & Agentic Workflows",
+    "dimension": "has_looker",
+    "overlap": false,
+    "n": 1405,
+    "chi2": 7.42,
+    "p": 0.006456314226889747,
+    "V": 0.073,
+    "min_exp": 106.31
    },
    {
     "theme": "Data Ownership (end-to-end)",
     "dimension": "role_type",
     "overlap": false,
-    "n": 1385,
-    "chi2": 7.28,
-    "p": 0.0069563235099542415,
-    "V": 0.073,
-    "min_exp": 12.8
+    "n": 1405,
+    "chi2": 7.33,
+    "p": 0.006767648370321154,
+    "V": 0.072,
+    "min_exp": 12.77
    },
    {
     "theme": "Security, Privacy & Risk",
     "dimension": "role_type",
     "overlap": false,
-    "n": 1385,
-    "chi2": 6.8,
-    "p": 0.009092463370697575,
-    "V": 0.07,
-    "min_exp": 5.1
-   },
-   {
-    "theme": "Stakeholder Collaboration & Requirements",
-    "dimension": "has_airflow",
-    "overlap": false,
-    "n": 1385,
-    "chi2": 6.81,
-    "p": 0.009056025209468842,
-    "V": 0.07,
-    "min_exp": 82.4
+    "n": 1405,
+    "chi2": 6.78,
+    "p": 0.009224870269432849,
+    "V": 0.069,
+    "min_exp": 5.11
    }
   ],
   "featured": [
@@ -117242,35 +118825,35 @@
     ],
     "survives": true,
     "overall": {
-     "n": 1385,
-     "chi2": 103.2,
-     "p": 3.891931323787441e-23,
+     "n": 1405,
+     "chi2": 104.97,
+     "p": 1.605430913943052e-23,
      "V": 0.273,
-     "min_exp": 63.06
+     "min_exp": 64.13
     },
     "crosstab": {
      "execution": [
       4,
-      425
+      436
      ],
      "mixed": [
       13,
-      536
+      542
      ],
      "strategic": [
-      28,
-      424
+      29,
+      427
      ]
     },
     "strata": {
      "mid": {
       "execution": [
        2,
-       253
+       261
       ],
       "mixed": [
        6,
-       288
+       292
       ],
       "strategic": [
        5,
@@ -117280,15 +118863,15 @@
      "senior": {
       "execution": [
        9,
-       105
+       108
       ],
       "mixed": [
-       21,
-       215
+       22,
+       216
       ],
       "strategic": [
        29,
-       224
+       227
       ]
      }
     }
@@ -117299,24 +118882,24 @@
     "stratify_by": null,
     "survives": null,
     "overall": {
-     "n": 1385,
-     "chi2": 56.86,
-     "p": 4.5021122620767724e-13,
-     "V": 0.203,
-     "min_exp": 52.02
+     "n": 1405,
+     "chi2": 58.32,
+     "p": 2.169958542939391e-13,
+     "V": 0.204,
+     "min_exp": 52.22
     },
     "crosstab": {
      "hiring_manager": [
       59,
-      952
+      966
      ],
      "mixed": [
-      46,
-      323
+      45,
+      328
      ],
      "recruiter": [
       24,
-      110
+      111
      ]
     }
    }
@@ -117325,20 +118908,20 @@
    "theme": "Architecture & Platform Strategy",
    "dimension": "work_arrangement",
    "overall": {
-    "n": 1385,
-    "chi2": 5.67,
-    "p": 0.1287214754550083,
-    "V": 0.064,
-    "min_exp": 29.27
+    "n": 1405,
+    "chi2": 5.34,
+    "p": 0.14834046899201742,
+    "V": 0.062,
+    "min_exp": 29.26
    },
    "crosstab": {
     "hybrid": [
      42,
-     634
+     641
     ],
     "remote": [
-     43,
-     135
+     42,
+     137
     ],
     "onsite": [
      49,
@@ -117346,14 +118929,14 @@
     ],
     "not_stated": [
      37,
-     544
+     555
     ]
    },
    "strata": {
     "early": {
      "hybrid": [
-      41,
-      73
+      42,
+      74
      ],
      "remote": [
       22,
@@ -117370,12 +118953,12 @@
     },
     "mid": {
      "hybrid": [
-      39,
-      410
+      38,
+      416
      ],
      "remote": [
-      44,
-      95
+      43,
+      97
      ],
      "onsite": [
       41,
@@ -117383,7 +118966,7 @@
      ],
      "not_stated": [
       34,
-      357
+      366
      ]
     },
     "mature": {
@@ -117400,8 +118983,8 @@
       10
      ],
      "not_stated": [
-      41,
-      130
+      42,
+      132
      ]
     }
    }

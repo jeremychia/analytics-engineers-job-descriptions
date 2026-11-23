@@ -1,8 +1,8 @@
 # Responsibility taxonomy
 
-Bullets come from 1513 of 1531 JDs with an archived JD text file. They are captured when each JD is classified — a model reads the posting and copies its responsibilities section out verbatim — and stored per-JD in `data/<jd_id>/<jd_id>.json` under `responsibilities`. 1482 JDs are verbatim copies, enforced by `scripts/write_jd.py`, which refuses to write a record unless every bullet is a literal substring of the archived text; the other 31 describe the role only in flowing prose with no list to copy, and are marked `responsibilities_source: inferred_from_prose`. 18 JDs have no responsibilities content at all — the source scrape is a listing stub or a mis-scraped careers page (verified by direct read, not assumed) — and carry an explicit empty list rather than a silent absence. Regenerate with `./.venv/bin/python analysis/responsibility_taxonomy.py`.
+Bullets come from 1534 of 1552 JDs with an archived JD text file. They are captured when each JD is classified — a model reads the posting and copies its responsibilities section out verbatim — and stored per-JD in `data/<jd_id>/<jd_id>.json` under `responsibilities`. 1502 JDs are verbatim copies, enforced by `scripts/write_jd.py`, which refuses to write a record unless every bullet is a literal substring of the archived text; the other 32 describe the role only in flowing prose with no list to copy, and are marked `responsibilities_source: inferred_from_prose`. 18 JDs have no responsibilities content at all — the source scrape is a listing stub or a mis-scraped careers page (verified by direct read, not assumed) — and carry an explicit empty list rather than a silent absence. Regenerate with `./.venv/bin/python analysis/responsibility_taxonomy.py`.
 
-Classification is rule-based keyword matching (see `responsibility_taxonomy.py::TAXONOMY`), not per-line LLM judgment — treat this as a directional map, not a precise census. Of 12515 extracted bullets, 10204 (81.5%) matched at least one theme; 2311 (18.5%) matched none (miscellaneous duties too specific/rare to warrant their own theme — not a sign of missing bullets). A bullet can match more than one theme, so theme percentages sum to well over 100%. Note the split of responsibility: the *bullets* are read out of the posting by a model, the *themes* applied to them are keyword rules — so a missing theme means the vocabulary didn't match, not that the bullet was missed.
+Classification is rule-based keyword matching (see `responsibility_taxonomy.py::TAXONOMY`), not per-line LLM judgment — treat this as a directional map, not a precise census. Of 12664 extracted bullets, 10332 (81.6%) matched at least one theme; 2332 (18.4%) matched none (miscellaneous duties too specific/rare to warrant their own theme — not a sign of missing bullets). A bullet can match more than one theme, so theme percentages sum to well over 100%. Note the split of responsibility: the *bullets* are read out of the posting by a model, the *themes* applied to them are keyword rules — so a missing theme means the vocabulary didn't match, not that the bullet was missed.
 
 The corpus was deduplicated at the source (data/ directories, keyed on normalized job-posting URL — same company+role text alone was not treated as sufficient evidence, since several pairs turned out to be genuinely distinct openings at different locations). A residual same-company+role-text signature check against the current corpus (a cruder heuristic than the URL-based dedup actually applied) still shows a spread of at most 0.4 percentage points per theme, confirming no further collapsing would change the ranking.
 
@@ -10,26 +10,26 @@ The corpus was deduplicated at the source (data/ directories, keyed on normalize
 
 | Theme | % of JDs | # JDs | # bullets |
 |---|---|---|---|
-| BI & Reporting/Dashboards | 74.4% | 1125 | 2654 |
-| Stakeholder Collaboration & Requirements | 73.4% | 1111 | 2204 |
-| Data Modeling & Transformation | 73.3% | 1109 | 2590 |
-| Data Quality & Testing | 72.8% | 1102 | 2026 |
-| Governance & Documentation | 63.6% | 963 | 1729 |
-| Pipeline Engineering & Orchestration | 59.0% | 892 | 1355 |
-| Business Analysis & Insight Generation | 55.1% | 833 | 1466 |
-| Data Infrastructure & Warehouse Ops | 53.2% | 805 | 1276 |
-| Performance & Cost Optimization | 49.0% | 742 | 1200 |
-| Architecture & Platform Strategy | 41.2% | 624 | 938 |
-| Data Ownership (end-to-end) | 33.7% | 510 | 707 |
-| Self-Service Enablement & Data Literacy | 33.6% | 509 | 662 |
-| AI & Agentic Workflows | 32.1% | 486 | 847 |
-| Security, Privacy & Risk | 14.9% | 226 | 290 |
-| Mentorship & Leadership | 14.2% | 215 | 230 |
-| Vendor & Tooling Evaluation | 3.2% | 49 | 54 |
+| BI & Reporting/Dashboards | 74.6% | 1144 | 2703 |
+| Stakeholder Collaboration & Requirements | 73.3% | 1124 | 2225 |
+| Data Modeling & Transformation | 73.2% | 1123 | 2618 |
+| Data Quality & Testing | 73.1% | 1121 | 2056 |
+| Governance & Documentation | 63.8% | 978 | 1753 |
+| Pipeline Engineering & Orchestration | 58.9% | 904 | 1376 |
+| Business Analysis & Insight Generation | 55.0% | 844 | 1481 |
+| Data Infrastructure & Warehouse Ops | 53.5% | 820 | 1296 |
+| Performance & Cost Optimization | 49.1% | 753 | 1215 |
+| Architecture & Platform Strategy | 41.3% | 633 | 947 |
+| Data Ownership (end-to-end) | 33.6% | 516 | 719 |
+| Self-Service Enablement & Data Literacy | 33.5% | 514 | 667 |
+| AI & Agentic Workflows | 32.2% | 494 | 858 |
+| Security, Privacy & Risk | 14.9% | 229 | 295 |
+| Mentorship & Leadership | 14.3% | 220 | 235 |
+| Vendor & Tooling Evaluation | 3.3% | 50 | 55 |
 
 ## What each theme looks like
 
-### BI & Reporting/Dashboards — 74.4% of JDs
+### BI & Reporting/Dashboards — 74.6% of JDs
 
 Dashboards, reporting, visualization tools (Looker, Tableau, Power BI, Grafana), self-service BI.
 
@@ -48,7 +48,7 @@ Example bullets, verbatim from postings:
 - Build new Looker dashboards from scratch within tight deadlines
 - Identify and propose enhancements to reporting systems for better clarity and faster creation
 
-### Stakeholder Collaboration & Requirements — 73.4% of JDs
+### Stakeholder Collaboration & Requirements — 73.3% of JDs
 
 Partnering with business/analyst/engineering stakeholders, translating requirements, cross-functional alignment.
 
@@ -67,7 +67,7 @@ Example bullets, verbatim from postings:
 - Collaborate closely with Data Product Owners to prioritize and deliver data engineering work in alignment with business priorities.
 - Partner with Platform Engineering teams to ensure smooth operation of data pipelines within the shared core data platform.
 
-### Data Modeling & Transformation — 73.3% of JDs
+### Data Modeling & Transformation — 73.2% of JDs
 
 Building/maintaining dbt models, semantic layers, metrics definitions, dimensional models — turning raw data into trusted, reusable structures.
 
@@ -86,7 +86,7 @@ Example bullets, verbatim from postings:
 - Establish and continuously improve the operating model for data engineers within agile data product teams, ensuring clear accountability for delivery outcomes (timeliness, quality, completeness, compliance).
 - Oversee the development of robust ETL/ELT pipelines to ingest and transform data from multiple internal and external sources.
 
-### Data Quality & Testing — 72.8% of JDs
+### Data Quality & Testing — 73.1% of JDs
 
 Tests, validation, monitoring, anomaly detection, data trust/observability.
 
@@ -105,7 +105,7 @@ Example bullets, verbatim from postings:
 - Balance speed, accuracy, and maintainability in data modeling decisions.
 - Establish data quality standards using tests, CI/CD, and documentation.
 
-### Governance & Documentation — 63.6% of JDs
+### Governance & Documentation — 63.8% of JDs
 
 Cataloging, metadata, access control, lineage, documentation, standards, compliance frameworks.
 
@@ -124,7 +124,7 @@ Example bullets, verbatim from postings:
 - Establish data quality standards using tests, CI/CD, and documentation.
 - Document business logic for financial metrics including revenue recognition and deferred income
 
-### Pipeline Engineering & Orchestration — 59.0% of JDs
+### Pipeline Engineering & Orchestration — 58.9% of JDs
 
 ETL/ELT pipelines, ingestion, orchestration tooling (Airflow/Dagster/Prefect), moving data end to end.
 
@@ -143,7 +143,7 @@ Example bullets, verbatim from postings:
 - Owning ETL and ELT pipeline development using Python and low-code platforms such as RapidMiner
 - Collaborating with OEM partners and external developers to productionise pipelines at pace
 
-### Business Analysis & Insight Generation — 55.1% of JDs
+### Business Analysis & Insight Generation — 55.0% of JDs
 
 Generating insight, supporting decisions, forecasting, experimentation/A-B testing, KPI definition.
 
@@ -162,7 +162,7 @@ Example bullets, verbatim from postings:
 - Deliver high-quality semantic assets that fuel self-service analytics, reporting and AI-powered insights
 - Designing demand and revenue forecasting models for company-wide planning
 
-### Data Infrastructure & Warehouse Ops — 53.2% of JDs
+### Data Infrastructure & Warehouse Ops — 53.5% of JDs
 
 Warehouse platform work (Snowflake/BigQuery/Redshift/Databricks), CI/CD, cloud infra, Terraform.
 
@@ -181,7 +181,7 @@ Example bullets, verbatim from postings:
 - Build data marts and business layers using dbt on Databricks
 - Build, maintain, and drive the transition to our new DataPlatform (Dagster, dbt, AWS ECS, and GCP BigQuery). This involves creating foundational tools and monitoring systems for other data teams.
 
-### Performance & Cost Optimization — 49.0% of JDs
+### Performance & Cost Optimization — 49.1% of JDs
 
 Improving query/pipeline performance, cost efficiency, resource optimization.
 
@@ -200,7 +200,7 @@ Example bullets, verbatim from postings:
 - Develop modeling patterns, documentation standards, and workflows for analytical efficiency
 - Partner with data platform, engineering, and analytics teams on high-performance pipelines
 
-### Architecture & Platform Strategy — 41.2% of JDs
+### Architecture & Platform Strategy — 41.3% of JDs
 
 System/data architecture, platform design, scalability, tech-stack decisions, roadmap/strategy.
 
@@ -219,7 +219,7 @@ Example bullets, verbatim from postings:
 - Champion the adoption of modern data engineering and agile delivery practices, fostering close collaboration with product owners, BI, data analysis, data science, data platform, and tech teams.
 - Partner with Platform Engineering teams to ensure smooth operation of data pipelines within the shared core data platform.
 
-### Data Ownership (end-to-end) — 33.7% of JDs
+### Data Ownership (end-to-end) — 33.6% of JDs
 
 Explicit end-to-end/full-stack ownership language, independent of which stage.
 
@@ -238,7 +238,7 @@ Example bullets, verbatim from postings:
 - You'll be the go-to Lightdash pro, both internally and in the community. You'll stay current with our latest features, including our evolving AI capabilities (using Lightdash for our own analytics and demos), understand how they fit into broader BI and analytics engineering workflows, and share this knowledge widely. You'll represent Lightdash at community events, conferences, and meetups with curiosity and enthusiasm, showcasing how AI is transforming analytics workflows.
 - Build end-to-end data solutions independently: Deliver reliable, high-quality datasets/pipelines
 
-### Self-Service Enablement & Data Literacy — 33.6% of JDs
+### Self-Service Enablement & Data Literacy — 33.5% of JDs
 
 Enabling others to self-serve, training, data literacy programs, knowledge-sharing.
 
@@ -257,7 +257,7 @@ Example bullets, verbatim from postings:
 - Develop and execute strategies to grow and engage the analytics engineering community around Lightdash. This includes cultivating relationships with community members, identifying product champions, and creating spaces for knowledge sharing and collaboration around modern analytics practices.
 - Contribute to team planning, code reviews, and knowledge sharing
 
-### AI & Agentic Workflows — 32.1% of JDs
+### AI & Agentic Workflows — 32.2% of JDs
 
 Using AI/agentic tools to accelerate the candidate's own work (Claude Code, Cursor, Copilot), or building data infrastructure that AI/ML systems consume or run on — the bullet-level counterpart to the `ai_role` Layer B dimension.
 
@@ -295,7 +295,7 @@ Example bullets, verbatim from postings:
 - Design and implement data models using industry best practices that capture a complete ecosystem view of in- and out-of-game experiences (major game analytics KPI's, user profile/history) - while ensuring accuracy, compliance, scalability, and long-term usability.
 - Support multi-tenant architecture and security governance
 
-### Mentorship & Leadership — 14.2% of JDs
+### Mentorship & Leadership — 14.3% of JDs
 
 Mentoring, leading a team, hiring, coaching, people management.
 
@@ -314,7 +314,7 @@ Example bullets, verbatim from postings:
 - Mentor engineers through code reviews and pair programming
 - Lead, mentor, and guide more junior team members
 
-### Vendor & Tooling Evaluation — 3.2% of JDs
+### Vendor & Tooling Evaluation — 3.3% of JDs
 
 Evaluating/selecting third-party tools and vendors.
 
@@ -343,16 +343,16 @@ Each of the 15 responsibility themes is a binary per-JD indicator (matched at le
 
 | Theme | Dimension | V | p | n |
 |---|---|---|---|---|
-| AI & Agentic Workflows | ai_role | 0.70 | p<0.0001 | 1385 |
-| Data Quality & Testing | testing_framing | 0.51 | p<0.0001 | 1385 |
-| Data Ownership (end-to-end) | autonomy_level | 0.37 | p<0.0001 | 1385 |
-| BI & Reporting/Dashboards | has_power_bi | 0.28 | p<0.0001 | 1385 |
-| Security, Privacy & Risk | loss_aversion_framing | 0.24 | p<0.0001 | 1385 |
-| Data Modeling & Transformation | has_dbt | 0.16 | p<0.0001 | 1385 |
-| Pipeline Engineering & Orchestration | has_airflow | 0.16 | p<0.0001 | 1385 |
-| Security, Privacy & Risk | domain_risk | 0.15 | p<0.0001 | 1385 |
-| BI & Reporting/Dashboards | has_tableau | 0.10 | p<0.0001 | 1385 |
-| BI & Reporting/Dashboards | has_looker | 0.04 | p=0.09 | 1385 |
+| AI & Agentic Workflows | ai_role | 0.70 | p<0.0001 | 1405 |
+| Data Quality & Testing | testing_framing | 0.51 | p<0.0001 | 1405 |
+| Data Ownership (end-to-end) | autonomy_level | 0.37 | p<0.0001 | 1405 |
+| BI & Reporting/Dashboards | has_power_bi | 0.27 | p<0.0001 | 1405 |
+| Security, Privacy & Risk | loss_aversion_framing | 0.24 | p<0.0001 | 1405 |
+| Pipeline Engineering & Orchestration | has_airflow | 0.16 | p<0.0001 | 1405 |
+| Data Modeling & Transformation | has_dbt | 0.16 | p<0.0001 | 1405 |
+| Security, Privacy & Risk | domain_risk | 0.15 | p<0.0001 | 1405 |
+| BI & Reporting/Dashboards | has_tableau | 0.11 | p<0.0001 | 1405 |
+| BI & Reporting/Dashboards | has_looker | 0.04 | p=0.10 | 1405 |
 
 ### Clean relationships (p<0.01, min expected cell ≥5, no keyword overlap)
 
@@ -360,52 +360,52 @@ Ranked by effect size. These are exploratory — no multiple-comparison correcti
 
 | Theme | Dimension | V | p | n |
 |---|---|---|---|---|
-| Data Quality & Testing | loss_aversion_framing | 0.39 | p<0.0001 | 1385 |
-| Governance & Documentation | loss_aversion_framing | 0.35 | p<0.0001 | 1385 |
-| Governance & Documentation | testing_framing | 0.34 | p<0.0001 | 1385 |
-| Mentorship & Leadership | autonomy_level | 0.27 | p<0.0001 | 1385 |
-| Mentorship & Leadership | role_type | 0.26 | p<0.0001 | 1385 |
-| AI & Agentic Workflows | autonomy_level | 0.26 | p<0.0001 | 1385 |
-| Data Ownership (end-to-end) | seniority | 0.23 | p<0.0001 | 1385 |
-| Governance & Documentation | jd_authorship | 0.23 | p<0.0001 | 1385 |
-| Business Analysis & Insight Generation | stakeholder_orientation | 0.21 | p<0.0001 | 1385 |
-| Data Modeling & Transformation | jd_authorship | 0.21 | p<0.0001 | 1385 |
-| Data Infrastructure & Warehouse Ops | jd_authorship | 0.20 | p<0.0001 | 1385 |
-| Data Ownership (end-to-end) | jd_authorship | 0.20 | p<0.0001 | 1385 |
-| Data Modeling & Transformation | testing_framing | 0.20 | p<0.0001 | 1385 |
-| Data Quality & Testing | jd_authorship | 0.20 | p<0.0001 | 1385 |
-| Governance & Documentation | velocity_vs_rigour | 0.20 | p<0.0001 | 1385 |
-| Self-Service Enablement & Data Literacy | ai_role | 0.19 | p<0.0001 | 1385 |
-| Architecture & Platform Strategy | seniority | 0.18 | p<0.0001 | 1385 |
-| Architecture & Platform Strategy | autonomy_level | 0.18 | p<0.0001 | 1385 |
-| Data Infrastructure & Warehouse Ops | has_dbt | 0.18 | p<0.0001 | 1385 |
-| AI & Agentic Workflows | greenfield_vs_fix | 0.18 | p<0.0001 | 1385 |
+| Data Quality & Testing | loss_aversion_framing | 0.38 | p<0.0001 | 1405 |
+| Governance & Documentation | loss_aversion_framing | 0.35 | p<0.0001 | 1405 |
+| Governance & Documentation | testing_framing | 0.33 | p<0.0001 | 1405 |
+| Mentorship & Leadership | autonomy_level | 0.27 | p<0.0001 | 1405 |
+| Mentorship & Leadership | role_type | 0.26 | p<0.0001 | 1405 |
+| AI & Agentic Workflows | autonomy_level | 0.25 | p<0.0001 | 1405 |
+| Data Ownership (end-to-end) | seniority | 0.23 | p<0.0001 | 1405 |
+| Governance & Documentation | jd_authorship | 0.22 | p<0.0001 | 1405 |
+| Business Analysis & Insight Generation | stakeholder_orientation | 0.21 | p<0.0001 | 1405 |
+| Data Infrastructure & Warehouse Ops | jd_authorship | 0.20 | p<0.0001 | 1405 |
+| Data Ownership (end-to-end) | jd_authorship | 0.20 | p<0.0001 | 1405 |
+| Data Modeling & Transformation | jd_authorship | 0.20 | p<0.0001 | 1405 |
+| Data Modeling & Transformation | testing_framing | 0.20 | p<0.0001 | 1405 |
+| Data Quality & Testing | jd_authorship | 0.20 | p<0.0001 | 1405 |
+| Governance & Documentation | velocity_vs_rigour | 0.20 | p<0.0001 | 1405 |
+| Self-Service Enablement & Data Literacy | ai_role | 0.19 | p<0.0001 | 1405 |
+| Architecture & Platform Strategy | seniority | 0.18 | p<0.0001 | 1405 |
+| Architecture & Platform Strategy | autonomy_level | 0.18 | p<0.0001 | 1405 |
+| Data Modeling & Transformation | loss_aversion_framing | 0.18 | p<0.0001 | 1405 |
+| Data Infrastructure & Warehouse Ops | has_dbt | 0.18 | p<0.0001 | 1405 |
 
 ### Featured relationships, stratification-checked
 
 Hand-picked from the clean list above and, for the first one, re-tested within subgroups of a plausible confounder before being written up as a finding — a check the rest of the clean list has *not* individually received, so treat anything not covered by name below as directional only, same as the rest of this document.
 
-**Mentorship & Leadership × autonomy_level** — χ²=103.2, p<0.0001, V=0.273, n=1385
+**Mentorship & Leadership × autonomy_level** — χ²=104.97, p<0.0001, V=0.273, n=1405
 
-- Overall: execution: 4% (n=425); mixed: 13% (n=536); strategic: 28% (n=424)
-- Within seniority=mid: execution: 2% (n=253); mixed: 6% (n=288); strategic: 5% (n=102)
-- Within seniority=senior: execution: 9% (n=105); mixed: 21% (n=215); strategic: 29% (n=224)
+- Overall: execution: 4% (n=436); mixed: 13% (n=542); strategic: 29% (n=427)
+- Within seniority=mid: execution: 2% (n=261); mixed: 6% (n=292); strategic: 5% (n=102)
+- Within seniority=senior: execution: 9% (n=108); mixed: 22% (n=216); strategic: 29% (n=227)
 - **Verdict:** survives the stratification check — the gradient holds within each stratum, not just across the whole corpus.
 
-**Data Infrastructure & Warehouse Ops × jd_authorship** — χ²=56.86, p<0.0001, V=0.203, n=1385
+**Data Infrastructure & Warehouse Ops × jd_authorship** — χ²=58.32, p<0.0001, V=0.204, n=1405
 
-- Overall: hiring_manager: 59% (n=952); mixed: 46% (n=323); recruiter: 24% (n=110)
+- Overall: hiring_manager: 59% (n=966); mixed: 45% (n=328); recruiter: 24% (n=111)
 - Not independently stratification-checked beyond the overlap-keyword screen — read as directional.
 
 ### A relationship that looked real and didn't survive scrutiny
 
-**Architecture & Platform Strategy × work_arrangement** — unstratified: χ²=5.67, p=0.13, V=0.064, n=1385. Overall: hybrid: 42% (n=634); remote: 43% (n=135); onsite: 49% (n=72); not_stated: 37% (n=544)
+**Architecture & Platform Strategy × work_arrangement** — unstratified: χ²=5.34, p=0.15, V=0.062, n=1405. Overall: hybrid: 42% (n=641); remote: 42% (n=137); onsite: 49% (n=72); not_stated: 37% (n=555)
 
 This pairing clears the same p<0.01 / no-overlap screen as the clean findings above, and on its own looks like a headline ("remote roles get less architectural scope"). It doesn't survive a stratification check against `data_team_maturity` — a plausible confounder, since maturity is independently correlated with work arrangement (mature teams skew hybrid) and with this theme:
 
-- Within data_team_maturity=early: hybrid: 41% (n=73); remote: 22% (n=18); onsite: 57% (n=21); not_stated: 46% (n=57)
-- Within data_team_maturity=mid: hybrid: 39% (n=410); remote: 44% (n=95); onsite: 41% (n=41); not_stated: 34% (n=357)
-- Within data_team_maturity=mature: hybrid: 53% (n=151); remote: 55% (n=22); onsite: 60% (n=10); not_stated: 41% (n=130)
+- Within data_team_maturity=early: hybrid: 42% (n=74); remote: 22% (n=18); onsite: 57% (n=21); not_stated: 46% (n=57)
+- Within data_team_maturity=mid: hybrid: 38% (n=416); remote: 43% (n=97); onsite: 41% (n=41); not_stated: 34% (n=366)
+- Within data_team_maturity=mature: hybrid: 53% (n=151); remote: 55% (n=22); onsite: 60% (n=10); not_stated: 42% (n=132)
 
 Once split by maturity tier, `remote` stops being consistently the lowest group — `not_stated` is the consistently-lowest group in every tier instead, and several strata have single-digit cell counts for `remote`/`onsite`, which makes the unstratified comparison mostly noise rather than signal. Kept here as a documented negative result and a worked example of why a stratification check matters, not silently dropped.
 
