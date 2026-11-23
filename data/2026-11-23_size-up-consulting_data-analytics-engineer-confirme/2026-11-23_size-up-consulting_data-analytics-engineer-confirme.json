@@ -1,0 +1,157 @@
+{
+  "jd_id": "2026-11-23_size-up-consulting_data-analytics-engineer-confirme",
+  "company": "Size Up Consulting",
+  "role": "Data Analytics Engineer Confirmé",
+  "job_location": "Issy-les-Moulineaux, Île-de-France, France",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "execution",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "greenfield",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "French"
+  ],
+  "jd_language": "fr",
+  "ai_written": {
+    "score": 35.4,
+    "spread": 36.6,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.276,
+        "score": 55.2
+      },
+      "bullet_symmetry": {
+        "raw": 0.441,
+        "score": 68.8
+      },
+      "burstiness": {
+        "raw": 1.187,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 6.073,
+        "score": 88.1
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "smartrecruiters",
+  "ats_job_id": "744000163186394",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": true,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "Snowflake",
+    "dbt",
+    "Airflow",
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Tableau"
+  ],
+  "responsibilities": [
+    "Accompagner l’unification des données Sustainability du groupe pour alimenter les analyses et les tableaux de bord de suivi des consommations d’eau, d’énergie et du gaspillage alimentaire.",
+    "Établir et sécuriser les connexions aux sources, notamment Resource Advisor et les référentiels internes, via API, exports ou connecteurs.",
+    "Concevoir et automatiser les pipelines d’ingestion, en garantissant l’intégrité et la fraîcheur des données.",
+    "Structurer et modéliser les données dans Snowflake, avec des transformations dbt et une orchestration Airflow.",
+    "Mettre en place les contrôles qualité, la gestion des métadonnées, la traçabilité et le suivi des erreurs.",
+    "Développer les vues et agrégats nécessaires aux restitutions Tableau pour les équipes Sustainability et leurs interlocuteurs régionaux.",
+    "Documenter les pipelines, les modèles, les règles de transformation et les points de reprise."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.smartrecruiters.com/everience/744000163186394",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4493750609/",
+  "evidence": {
+    "velocity_vs_rigour": "en garantissant l’intégrité et la fraîcheur des données",
+    "velocity_vs_rigour_explanation": "Integrity, quality controls, metadata, traceability and error tracking dominate the mission; 'time-to-market' appears only in the consultancy blurb, so rigour.",
+    "domain_risk": "suivi des consommations d’eau, d’énergie et du gaspillage alimentaire",
+    "domain_risk_explanation": "Internal sustainability monitoring with no regulatory or financial-reporting language, so moderate.",
+    "collaboration_width": "équipes Sustainability; IT",
+    "data_team_maturity": "Structurer et modéliser les données dans Snowflake, avec des transformations dbt et une orchestration Airflow",
+    "data_team_maturity_explanation": "Snowflake, dbt and Airflow are named in the responsibilities as the existing platform, so mid.",
+    "jd_authorship": "Établir et sécuriser les connexions aux sources, notamment Resource Advisor et les référentiels internes",
+    "jd_authorship_explanation": "Names the source system (Resource Advisor), the stack and the subject data (eau, énergie, gaspillage alimentaire), so hiring manager.",
+    "stakeholder_orientation": "Accompagner l’unification des données Sustainability du groupe",
+    "stakeholder_orientation_explanation": "The work unifies sustainability data into a modelled platform for the group's sustainability teams, which the corpus scores as internal data.",
+    "autonomy_level": "Accompagner l’unification des données Sustainability du groupe",
+    "autonomy_level_explanation": "A scoped consulting mission delivering pipelines, models and views for a client team, so execution.",
+    "ai_role": "Utilisation de l’IA générative ou d’agents LLM pour la conception, la documentation, le code ou les tests",
+    "ai_role_explanation": "The candidate is preferred to use generative AI or LLM agents for their own design, code, documentation and tests, so ai_user.",
+    "testing_framing": "Mettre en place les contrôles qualité, la gestion des métadonnées, la traçabilité et le suivi des erreurs",
+    "testing_framing_explanation": "The candidate sets up quality controls and error tracking, an owned responsibility.",
+    "loss_aversion_framing": "en garantissant l’intégrité et la fraîcheur des données",
+    "loss_aversion_framing_explanation": "Pipeline integrity, freshness, error tracking and recovery points reflect operational-reliability concern without compliance framing, so moderate.",
+    "greenfield_vs_fix": "Établir et sécuriser les connexions aux sources",
+    "greenfield_vs_fix_explanation": "Verbs establish, design and build new connections, pipelines and models for unifying the data, so greenfield.",
+    "language_gate": "Français et anglais : capacité à travailler dans les deux langues.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "Concevoir et automatiser les pipelines d’ingestion, en garantissant l’intégrité et la fraîcheur des données — reliability of the feed is the main concern.",
+    "ats_keywords": [
+      "Snowflake",
+      "dbt",
+      "Airflow",
+      "Tableau",
+      "Resource Advisor",
+      "Data Vault",
+      "architecture médaillon",
+      "modèles dimensionnels",
+      "contrôles qualité",
+      "gestion des métadonnées",
+      "CI/CD",
+      "Sustainability"
+    ]
+  }
+}

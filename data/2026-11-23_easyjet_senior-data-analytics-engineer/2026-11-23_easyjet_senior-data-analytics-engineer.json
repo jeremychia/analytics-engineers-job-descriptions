@@ -1,0 +1,150 @@
+{
+  "jd_id": "2026-11-23_easyjet_senior-data-analytics-engineer",
+  "company": "easyJet",
+  "role": "Senior Data Analytics Engineer",
+  "job_location": "Luton, England, United Kingdom",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "mixed",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 4,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 28.0,
+    "spread": 31.8,
+    "measures": {
+      "marker_vocab": {
+        "raw": 1.524,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.152,
+        "score": 30.5
+      },
+      "bullet_symmetry": {
+        "raw": 1.061,
+        "score": 0.0
+      },
+      "burstiness": {
+        "raw": 0.559,
+        "score": 54.7
+      },
+      "specificity": {
+        "raw": 6.555,
+        "score": 82.7
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "unknown",
+  "ats_job_id": "17515",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": true,
+  "has_bigquery": true,
+  "has_redshift": true,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": true,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": true,
+  "has_azure": false,
+  "has_gcp": true,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL",
+    "Python"
+  ],
+  "preferred_tools": [
+    "Tableau"
+  ],
+  "responsibilities": [
+    "You’ll define, design and deploy critical analytical pipelines, delivering curated datasets for advanced analytics, reporting and AI and machine-learning applications.",
+    "You’ll develop sophisticated transformations and scalable data models, keeping pipelines documented, observable and built to strong data-quality and governance standards.",
+    "You’ll collaborate with BI Analysts and Data Scientists to improve methodologies, reporting and production-ready feature engineering, while working with architects and data stewards to align solutions with business priorities.",
+    "You’ll provide technical leadership and mentoring, communicate complex concepts clearly to stakeholders and help shape the future direction of easyJet’s data engineering and analytics practices."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://easyjet.taleo.net/careersection/2/jobdetail.ftl?job=17515",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4491567778/",
+  "evidence": {
+    "velocity_vs_rigour": "built to strong data-quality and governance standards",
+    "velocity_vs_rigour_explanation": "quality, governance, observability and trust language dominates; one 'fast-moving airline' is not enough for mixed.",
+    "domain_risk": "support high-impact business use cases across multiple domains",
+    "domain_risk_explanation": "airline analytics with no financial-reporting or regulatory language in this posting, so moderate.",
+    "collaboration_width": "BI Analysts; Data Scientists; Data Architects; Data Stewards",
+    "data_team_maturity": "You’ll work closely with Analytics Engineers, BI Analysts, Data Scientists, Data Architects and Data Stewards",
+    "data_team_maturity_explanation": "five specialised data roles including data stewards and a lakehouse already in place, so mature. related record: 2026-07-15_easyjet_data-analytics-engineer is the same team's non-senior data analytics engineer posting with different bullets (ThoughtSpot, Dagster) and a different Taleo id (17114).",
+    "jd_authorship": "keeping pipelines documented, observable and built to strong data-quality and governance standards",
+    "jd_authorship_explanation": "the duties are polished prose with few specifics beyond the named partner roles, so mixed.",
+    "stakeholder_orientation": "collaborate with BI Analysts and Data Scientists",
+    "stakeholder_orientation_explanation": "the primary audience is the data function itself: BI analysts, data scientists and the 'wider data community'.",
+    "autonomy_level": "Sitting between deep technical delivery and strategic direction",
+    "autonomy_level_explanation": "the role says it 'help shape the future direction' while also delivering pipelines, so mixed.",
+    "ai_role": "delivering curated datasets for advanced analytics, reporting and AI and machine-learning applications",
+    "ai_role_explanation": "the candidate builds curated data that AI and machine-learning applications consume.",
+    "testing_framing": "keeping pipelines documented, observable and built to strong data-quality and governance standards",
+    "testing_framing_explanation": "data quality and observability are framed as the candidate's own responsibility.",
+    "loss_aversion_framing": "You build trusted data foundations",
+    "loss_aversion_framing_explanation": "trust is the opening frame and recurs ('solutions people can genuinely trust', 'engineer data people can trust'), so high.",
+    "greenfield_vs_fix": "lead the development and optimisation of easyJet’s advanced analytics ecosystem",
+    "greenfield_vs_fix_explanation": "both building ('define, design and deploy') and optimising an existing ecosystem, so mixed.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "We need someone who cares about more than getting a pipeline to run ... helping the wider data community build solutions people can genuinely trust.",
+    "ats_keywords": [
+      "Senior Data Analytics Engineer",
+      "analytical pipelines",
+      "curated datasets",
+      "scalable data models",
+      "lakehouse",
+      "dimensional data modelling",
+      "star and snowflake schemas",
+      "ETL or ELT pipelines",
+      "Apache Airflow",
+      "feature engineering",
+      "technical leadership and mentoring",
+      "ThoughtSpot"
+    ]
+  }
+}
