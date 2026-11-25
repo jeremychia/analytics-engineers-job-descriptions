@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-25_braze_senior-analytics-engineer-i",
+  "company": "Braze",
+  "role": "Senior Analytics Engineer I",
+  "job_location": "New York City",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": 112000,
+  "salary_max": 176000,
+  "salary_currency": "USD",
+  "salary_period": "annual",
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 5,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 29.8,
+    "spread": 24.1,
+    "measures": {
+      "marker_vocab": {
+        "raw": 3.109,
+        "score": 9.2
+      },
+      "stock_phrases": {
+        "raw": 1.036,
+        "score": 20.7
+      },
+      "structure": {
+        "raw": 0.37,
+        "score": 74.1
+      },
+      "bullet_symmetry": {
+        "raw": 0.571,
+        "score": 39.7
+      },
+      "burstiness": {
+        "raw": 0.894,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 10.829,
+        "score": 35.2
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "8401624",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "required_tools": [
+    "dbt",
+    "SQL",
+    "Snowflake"
+  ],
+  "preferred_tools": [
+    "Python"
+  ],
+  "responsibilities": [
+    "Design and build dbt models in Snowflake for sales pipeline, marketing lifecycle, partnerships, professional services, and customer success. Every significant build starts with a written design that gets reviewed. You'll also make light Looker changes when a model change requires them",
+    "Model history so operators can see what was true at any point in time, using quarter-end snapshots, slowly changing attributes, and event time series",
+    "Own metric definitions end to end. Get the teams involved to agree on one canonical definition, document it, and state plainly what each model measures and where it stops",
+    "Fix problems wherever they live. When the issue sits in a model another team owns, trace the lineage, write the requirements, and get the fix made with that team",
+    "Shape how the team builds. Help set and evolve our development, testing, and code review standards. Review pull requests, mentor teammates, and consolidate models that past projects left redundant",
+    "Cut through ambiguity in both directions. Help stakeholders turn loose questions into precise asks. Help our data teams align on what a request means, which model it belongs in, and who should build it. Communicate clearly enough that everyone ends with the same understanding"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://job-boards.greenhouse.io/braze/jobs/8401624",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4493922159/",
+  "evidence": {
+    "velocity_vs_rigour": "take a project from an ambiguous ask to a tested, documented data product",
+    "velocity_vs_rigour_explanation": "rigour language dominates: written designs that get reviewed, testing standards and 'tests beyond uniqueness and not-null', with no velocity phrasing in the role itself.",
+    "domain_risk": "certified, decision-ready data products and business definitions",
+    "domain_risk_explanation": "b2b saas go-to-market analytics; errors affect business decisions, not regulated reporting, so 'certified, decision-ready data products' is moderate.",
+    "collaboration_width": "Sales; Marketing; Customer Experience; Partnerships; sister data teams",
+    "data_team_maturity": "We build on the foundations our sister data teams maintain, including ingestion, systems of record, and product telemetry",
+    "data_team_maturity_explanation": "several data sub-teams with distinct charters inside a named division point to a mature function: 'sister data teams maintain ... ingestion, systems of record, and product telemetry'.",
+    "jd_authorship": "Model history so operators can see what was true at any point in time, using quarter-end snapshots, slowly changing attributes, and event time series",
+    "jd_authorship_explanation": "bullets name precise modelling techniques and domains, e.g. 'quarter-end snapshots, slowly changing attributes, and event time series'.",
+    "stakeholder_orientation": "Our users are the teams that run the business: Sales, Marketing, Customer Experience, Partnerships, and their operations teams",
+    "stakeholder_orientation_explanation": "primary audience is go-to-market operations: 'Sales, Marketing, Customer Experience, Partnerships, and their operations teams'.",
+    "autonomy_level": "Own metric definitions end to end",
+    "autonomy_level_explanation": "the role owns definitions and shapes team standards ('Own metric definitions end to end') while building models on request for business teams, so mixed.",
+    "ai_role": "deliver more certified metrics through semantic models and AI agents in Snowflake",
+    "ai_role_explanation": "the candidate builds semantic models and certified metrics that ai agents consume, and is also expected to ship ai workflows for the team; the enabler signal wins.",
+    "testing_framing": "Help set and evolve our development, testing, and code review standards",
+    "testing_framing_explanation": "testing standards are a named responsibility the candidate helps set, not just a listed skill.",
+    "loss_aversion_framing": "an honest statement of what a model does and doesn't measure",
+    "loss_aversion_framing_explanation": "trust in definitions matters, but the posting is framed around delivery rather than compliance or outages, so moderate.",
+    "greenfield_vs_fix": "consolidate models that past projects left redundant",
+    "greenfield_vs_fix_explanation": "the work extends and cleans up an existing dbt and snowflake estate: 'consolidate models that past projects left redundant'.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "fostering hybrid ways of working",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "dbt models in Snowflake",
+      "dimensional modeling",
+      "snapshots and incremental models",
+      "metric definitions",
+      "semantic models",
+      "Snowflake Cortex Analyst",
+      "dbt Semantic Layer",
+      "sales pipeline",
+      "marketing lifecycle",
+      "B2B SaaS",
+      "code review standards",
+      "slowly changing attributes"
+    ]
+  }
+}

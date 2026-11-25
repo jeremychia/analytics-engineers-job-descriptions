@@ -1,0 +1,152 @@
+{
+  "jd_id": "2026-11-24_betterment_sr-manager-analytics-engineering",
+  "company": "Betterment",
+  "role": "Sr. Manager, Analytics Engineering",
+  "job_location": "New York, NY",
+  "seniority": "manager",
+  "role_type": "team_lead",
+  "salary_min": 180000,
+  "salary_max": 210000,
+  "salary_currency": "USD",
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "strategic",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 7,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 50.5,
+    "spread": 24.7,
+    "measures": {
+      "marker_vocab": {
+        "raw": 4.39,
+        "score": 19.9
+      },
+      "stock_phrases": {
+        "raw": 0.878,
+        "score": 17.6
+      },
+      "structure": {
+        "raw": 0.326,
+        "score": 65.2
+      },
+      "bullet_symmetry": {
+        "raw": 0.402,
+        "score": 77.3
+      },
+      "burstiness": {
+        "raw": 0.588,
+        "score": 46.2
+      },
+      "specificity": {
+        "raw": 7.112,
+        "score": 76.5
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "8319091",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL",
+    "dbt"
+  ],
+  "preferred_tools": [
+    "Airflow"
+  ],
+  "responsibilities": [
+    "Set and communicate the Analytics Engineering vision, roadmap, and priorities, connecting data investments to business outcomes.",
+    "Lead, coach, and grow individual contributors; set clear expectations, support career development, and build a healthy, inclusive team culture.",
+    "Partner with Analytics and cross functional leaders to understand where trusted datasets, and self-service capabilities can improve workflows and reduce repeated work.",
+    "Work with Data Platform and Product Engineering to shape data contracts, upstream changes, warehouse models, and reliable pathways from source data to business-ready products.",
+    "Guide the design and evolution of dbt models, Airflow pipelines, data quality, documentation, monitoring, and deployment practices.",
+    "Balance roadmap delivery, incoming requests, operational support, and technical health; make tradeoffs visible and align stakeholders on sequencing and scope."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.betterment.com/careers/current-openings/job?gh_jid=8319091",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4481471266/",
+  "evidence": {
+    "velocity_vs_rigour": "ensure our data products are accurate, understandable, observable, and useful",
+    "velocity_vs_rigour_explanation": "accuracy, observability, data contracts, testing and incident management run through the posting, with no speed language.",
+    "domain_risk": "We’re financial services pioneers",
+    "domain_risk_explanation": "betterment is a regulated financial services firm and the data products feed finance and operational workflows, so errors carry financial consequence.",
+    "collaboration_width": "Analytics; Data Platform; Product Engineering; Finance; Marketing; CRM; Revenue Operations",
+    "data_team_maturity": "Betterment’s Analytics Engineering team turns complex company data into reliable, well-modeled data products",
+    "data_team_maturity_explanation": "an existing analytics engineering team alongside separate Analytics and Data Platform teams, with dbt and Airflow in daily use, is a mature function.",
+    "jd_authorship": "Work with Data Platform and Product Engineering to shape data contracts, upstream changes, warehouse models, and reliable pathways from source data to business-ready products.",
+    "jd_authorship_explanation": "bullets name dbt models, Airflow pipelines, data contracts and the specific partner teams, so the work is concrete.",
+    "stakeholder_orientation": "Partner with Analytics and cross functional leaders to understand where trusted datasets, and self-service capabilities can improve workflows",
+    "stakeholder_orientation_explanation": "the main audience is the analytics function and data consumers through trusted datasets and self-service, an internal data orientation.",
+    "autonomy_level": "Set and communicate the Analytics Engineering vision, roadmap, and priorities",
+    "autonomy_level_explanation": "the holder sets vision and roadmap and leads the team, while empowering others to own implementation, so the role is strategic.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "no AI tool use or AI-facing data work is asked of the candidate.",
+    "testing_framing": "Guide the design and evolution of dbt models, Airflow pipelines, data quality, documentation, monitoring, and deployment practices.",
+    "testing_framing_explanation": "the holder guides data quality and monitoring practice and shapes data contracts, so testing is framed as a responsibility.",
+    "loss_aversion_framing": "lead the people and operating model that make it reliable at company scale",
+    "loss_aversion_framing_explanation": "trust and reliability frame the role summary ('trusted data', 'accurate, understandable, observable') and recur through the bullets, so trust in the data dominates.",
+    "greenfield_vs_fix": "Guide the design and evolution of dbt models",
+    "greenfield_vs_fix_explanation": "the role evolves and scales an existing dbt and Airflow estate rather than building from zero, so it is fix_scale.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "You will help Betterment build trusted data foundations for both decision-making and operational workflows.",
+    "ats_keywords": [
+      "Analytics Engineering",
+      "dbt",
+      "Airflow",
+      "data contracts",
+      "data modeling",
+      "ETL/ELT",
+      "reverse-ETL",
+      "CRM integrations",
+      "self-service capabilities",
+      "incident management",
+      "roadmap",
+      "directly managing a team"
+    ]
+  }
+}

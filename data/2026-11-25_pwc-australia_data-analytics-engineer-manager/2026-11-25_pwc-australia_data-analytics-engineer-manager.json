@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-25_pwc-australia_data-analytics-engineer-manager",
+  "company": "PwC Australia",
+  "role": "Data & Analytics Engineer | Manager | PwC",
+  "job_location": "Melbourne, Victoria, Australia",
+  "seniority": "manager",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "recruiter",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 51.8,
+    "spread": 18.1,
+    "measures": {
+      "marker_vocab": {
+        "raw": 6.274,
+        "score": 35.6
+      },
+      "stock_phrases": {
+        "raw": 2.509,
+        "score": 50.2
+      },
+      "structure": {
+        "raw": 0.138,
+        "score": 27.6
+      },
+      "bullet_symmetry": {
+        "raw": 0.409,
+        "score": 75.8
+      },
+      "burstiness": {
+        "raw": 0.586,
+        "score": 46.8
+      },
+      "specificity": {
+        "raw": 7.277,
+        "score": 74.7
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "linkedin",
+  "ats_job_id": "4491806313",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": true,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Python",
+    "dbt",
+    "Databricks",
+    "Spark"
+  ],
+  "responsibilities": [
+    "Analytics data modelling and transformation",
+    "Metric, KPI and semantic layer ownership",
+    "Data quality, testing and observability",
+    "Reporting, insight and decision support",
+    "AI-enabled and automation-aware analytics"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.linkedin.com/jobs/view/4491806313/",
+  "evidence": {
+    "velocity_vs_rigour": "Data quality testing, reconciliation, lineage, freshness checks, anomaly detection and root cause analysis.",
+    "velocity_vs_rigour_explanation": "quality, testing, governance and reconciliation recur throughout; the one speed phrase (\"to work faster\") sits in an AI skill line.",
+    "domain_risk": "support delivery decisions, service operations, continuous improvement and executive reporting",
+    "domain_risk_explanation": "errors affect managed-services delivery and executive reporting decisions, with no financial or regulatory reporting named, so it stays moderate.",
+    "collaboration_width": "data engineering; business analysis",
+    "data_team_maturity": "reusable data products that support delivery decisions",
+    "data_team_maturity_explanation": "the role turns existing operational data into \"reusable data products\" across offerings, inside a firm with data engineering already in place, which reads as a growing function.",
+    "jd_authorship": "Metric, KPI and semantic layer ownership",
+    "jd_authorship_explanation": "the duties are five topic labels with no tools, volumes or methods, so a reader cannot tell what a Tuesday looks like; the detail sits in the long skills list.",
+    "stakeholder_orientation": "support delivery decisions, service operations, continuous improvement and executive reporting",
+    "stakeholder_orientation_explanation": "the audience spans service operations, delivery leads and executive reporting with no single group dominant.",
+    "autonomy_level": "The Analytics Engineer is accountable for turning Managed Services Technology data",
+    "autonomy_level_explanation": "the role is \"accountable for\" the data and owns metrics and the semantic layer, while also delivering reporting and decision support for service teams.",
+    "ai_role": "Practical understanding of AI-ready data context, natural-language analytics risks, human review, access control and governed reuse.",
+    "ai_role_explanation": "the candidate prepares governed data context for natural-language analytics and also uses AI day to day; both signals resolve to enabler.",
+    "testing_framing": "Data quality, testing and observability",
+    "testing_framing_explanation": "testing and observability are listed as a duty in \"What you'll do\", backed by freshness checks and anomaly detection in the skills list.",
+    "loss_aversion_framing": "into trusted, reusable data products",
+    "loss_aversion_framing_explanation": "trust leads the role summary and controls, reconciliation and natural-language analytics risks recur, reflecting fear of untrustworthy numbers reaching executives.",
+    "greenfield_vs_fix": "it models raw operational data into well-defined datasets, metrics, semantic definitions, dashboards and quality checks",
+    "greenfield_vs_fix_explanation": "the role builds new data products from raw operational data while governing existing reporting, with neither verb set dominant.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Flexibility means trusting you to choose when, where, and how you work",
+    "loss_aversion": "turning Managed Services Technology data across platforms, workflows, service tooling, automation, controls and operational performance into trusted, reusable data products",
+    "ats_keywords": [
+      "analytics engineering",
+      "semantic layer",
+      "metric catalogues",
+      "business glossaries",
+      "dimensional modelling",
+      "Databricks",
+      "Unity Catalog",
+      "Delta Lake",
+      "PySpark",
+      "data observability",
+      "CI/CD",
+      "managed services"
+    ],
+    "ats_lookup": "resolve_ats miss; pwc.wd3.myworkdayjobs.com Global_Experienced_Careers search for the requisition 758366WD, the title and 'Melbourne analytics' returned no Australian posting; pwc.com.au careers search returns HTTP 403 to curl"
+  }
+}
