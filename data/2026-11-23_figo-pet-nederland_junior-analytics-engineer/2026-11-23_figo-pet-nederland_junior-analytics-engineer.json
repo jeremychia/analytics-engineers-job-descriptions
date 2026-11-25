@@ -1,0 +1,155 @@
+{
+  "jd_id": "2026-11-23_figo-pet-nederland_junior-analytics-engineer",
+  "company": "Figo Pet Nederland",
+  "role": "Junior Analytics Engineer",
+  "job_location": "Amsterdam Area",
+  "seniority": "junior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": 3500,
+  "salary_max": 4000,
+  "salary_currency": "EUR",
+  "salary_period": "monthly",
+  "jd_authorship": "mixed",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "execution",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "Dutch"
+  ],
+  "jd_language": "nl",
+  "ai_written": {
+    "score": 33.1,
+    "spread": 37.6,
+    "measures": {
+      "marker_vocab": {
+        "raw": 2.481,
+        "score": 4.0
+      },
+      "stock_phrases": {
+        "raw": 1.241,
+        "score": 24.8
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.358,
+        "score": 87.1
+      },
+      "burstiness": {
+        "raw": 1.35,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 6.576,
+        "score": 82.5
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "unknown",
+  "ats_job_id": "junior-analytics-engineer",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": true,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": true,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Python",
+    "Snowflake"
+  ],
+  "responsibilities": [
+    "onderhouden en verder ontwikkelen van bestaande datastromen, ETL-processen en data-automatiseringen in onder andere Azure, Snowflake, Excel en Power BI",
+    "ondersteunen bij het beheer van ons Snowflake-datawarehouse, waaronder datakwaliteit, structuur, documentatie, performance en kostenbewust gebruik",
+    "ontwikkelen, testen en verbeteren van datasets, queries, rapportages en automatiseringen voor analyses, dashboards en operationele processen",
+    "controleren van data-integriteit en signaleren van afwijkingen, inconsistenties of mogelijke verbeteringen in databronnen en processen",
+    "vertalen van dataverzoeken vanuit de organisatie naar duidelijke analyses, datasets, rapportages of dashboards",
+    "ontwikkelen en onderhouden van Power BI-rapportages en Excel-oplossingen die stakeholders helpen betere beslissingen te nemen",
+    "meedenken over verbeteringen in de digitale vastlegging, beschikbaarheid en betrouwbaarheid van interne data",
+    "bijdragen aan het verhogen van de datagedrevenheid van de organisatie door collega’s te helpen data zelfstandig en correct te gebruiken"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://figopet.homerun.co/junior-analytics-engineer",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4492822496/",
+  "evidence": {
+    "velocity_vs_rigour": "controleren van data-integriteit en signaleren van afwijkingen, inconsistenties",
+    "velocity_vs_rigour_explanation": "data quality, integrity and reliability recur with no speed language, so \"controleren van data-integriteit\" places it at rigour.",
+    "domain_risk": "de snelst groeiende huisdierenverzekeraar van Europa",
+    "domain_risk_explanation": "pet insurance is a default-high sector, but the bullets name no financial-reporting or regulatory output, so the generic language sets it at moderate.",
+    "collaboration_width": "Product; Pricing",
+    "data_team_maturity": "ontwikkelt je stap voor stap verder in het werken met ons moderne dataplatform",
+    "data_team_maturity_explanation": "an existing Snowflake warehouse, existing pipelines and a european analytics community point to a growing data function, which is mid.",
+    "jd_authorship": "ondersteunen bij het beheer van ons Snowflake-datawarehouse, waaronder datakwaliteit, structuur, documentatie, performance en kostenbewust gebruik",
+    "jd_authorship_explanation": "some bullets name the stack and warehouse duties, while others such as \"vertalen van dataverzoeken vanuit de organisatie\" are generic, so authorship is mixed.",
+    "stakeholder_orientation": "collega’s te helpen data zelfstandig en correct te gebruiken",
+    "stakeholder_orientation_explanation": "the role serves colleagues across the organisation with reliable data, reports and self-service use, so the emphasis is internal data.",
+    "autonomy_level": "ondersteunen bij het beheer van ons Snowflake-datawarehouse",
+    "autonomy_level_explanation": "a junior role that supports, maintains and helps, with no strategic verbs, so it is execution.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "the posting only asks for an interest in ai, which is a vague phrase and no expected ai skill.",
+    "testing_framing": "controleren van data-integriteit en signaleren van afwijkingen",
+    "testing_framing_explanation": "checking data integrity and flagging anomalies is a named responsibility of the role.",
+    "loss_aversion_framing": "meedenken over verbeteringen in de digitale vastlegging, beschikbaarheid en betrouwbaarheid van interne data",
+    "loss_aversion_framing_explanation": "reliability matters but sits beside delivery of reports and automation, so the risk register is moderate.",
+    "greenfield_vs_fix": "onderhouden en verder ontwikkelen van bestaande datastromen",
+    "greenfield_vs_fix_explanation": "the role maintains and extends existing pipelines and a warehouse already in place.",
+    "language_gate": "uitstekende communicatieve vaardigheden, zowel in het Nederlands als het Engels",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "de mogelijkheid om hybride te werken, we werken 50/50",
+    "loss_aversion": "je werkt nauwkeurig, documenteert je werk goed en vindt het belangrijk dat data betrouwbaar en herhaalbaar is",
+    "ats_keywords": [
+      "Junior Analytics Engineer",
+      "Snowflake-datawarehouse",
+      "Power BI",
+      "Excel",
+      "Azure",
+      "ETL-processen",
+      "data-automatiseringen",
+      "datakwaliteit",
+      "data-integriteit",
+      "SQL",
+      "kostenbewust gebruik"
+    ]
+  }
+}

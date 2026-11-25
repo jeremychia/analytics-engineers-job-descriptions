@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-16_scopely_analytics-engineer-finance",
+  "company": "Scopely",
+  "role": "Analytics Engineer, Finance",
+  "job_location": "Barcelona, Catalonia, Spain",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "finance",
+  "autonomy_level": "execution",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 42.3,
+    "spread": 33.2,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.943,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.377,
+        "score": 75.5
+      },
+      "bullet_symmetry": {
+        "raw": 0.364,
+        "score": 85.7
+      },
+      "burstiness": {
+        "raw": 0.581,
+        "score": 48.2
+      },
+      "specificity": {
+        "raw": 10.0,
+        "score": 44.4
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "5181280008",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": true,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": true,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Airflow",
+    "Looker",
+    "Python"
+  ],
+  "responsibilities": [
+    "Partner with Finance stakeholders to understand business requirements, financial processes, and controls, translating them into practical technical solutions with guidance from the Lead Analytics Engineer.",
+    "Develop, maintain, and troubleshoot data pipelines, SQL transformations, and reporting models supporting monthly close, revenue reporting, and accounting workflows.",
+    "Investigate missing, delayed, inconsistent, or incorrect financial data, identify root causes, and implement reliable solutions.",
+    "Help modernize legacy SQL, scheduled workflows, and manual processes into maintainable, documented, and dependency-aware pipelines using dbt.",
+    "Build and improve automated data-quality checks, reconciliations, monitoring, and alerting to strengthen the reliability of Finance data workflows.",
+    "Apply Git, code review, testing, and deployment practices to improve the quality and maintainability of Finance data assets.",
+    "Support the automation of recurring spreadsheet-based processes and manual handoffs, while maintaining technical documentation, dependency maps, runbooks, and recovery procedures.",
+    "Collaborate with the Lead Analytics Engineer to apply engineering standards and contribute to governed, reusable models within the Looker semantic and reporting layer."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://job-boards.greenhouse.io/scopely/jobs/5181280008",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4489739798/",
+  "evidence": {
+    "velocity_vs_rigour": "improve the reliability, accuracy, and maintainability of Finance data workflows",
+    "velocity_vs_rigour_explanation": "Reconciliations, data-quality checks and controls dominate with no speed language.",
+    "domain_risk": "dependable financial information for monthly close, revenue reporting, and accounting activities",
+    "domain_risk_explanation": "The data feeds month-end close and revenue reporting.",
+    "collaboration_width": "Finance; engineering colleagues",
+    "data_team_maturity": "Help modernize legacy SQL, scheduled workflows, and manual processes into maintainable, documented, and dependency-aware pipelines using dbt.",
+    "data_team_maturity_explanation": "A finance analytics function with a lead exists and is moving legacy workflows to dbt and Looker.",
+    "jd_authorship": "Investigate missing, delayed, inconsistent, or incorrect financial data, identify root causes, and implement reliable solutions.",
+    "jd_authorship_explanation": "Bullets name close, reconciliations, runbooks and the Looker semantic layer.",
+    "stakeholder_orientation": "supporting monthly close, revenue reporting, and accounting workflows",
+    "stakeholder_orientation_explanation": "Finance and accounting are the sole audience.",
+    "autonomy_level": "with guidance from the Lead Analytics Engineer",
+    "autonomy_level_explanation": "The role delivers finance pipelines under the lead's direction.",
+    "ai_role": "responsibly using AI-supported tools to improve SQL development, documentation, debugging, testing, and workflow efficiency",
+    "ai_role_explanation": "AI tools are expected for the candidate's own SQL work.",
+    "testing_framing": "Build and improve automated data-quality checks, reconciliations, monitoring, and alerting",
+    "testing_framing_explanation": "Data-quality checks and reconciliations are owned duties.",
+    "loss_aversion_framing": "Investigate missing, delayed, inconsistent, or incorrect financial data",
+    "loss_aversion_framing_explanation": "Wrong financial figures reaching close and accounting are the central fear.",
+    "greenfield_vs_fix": "Help modernize legacy SQL",
+    "greenfield_vs_fix_explanation": "The work modernises inherited pipelines.",
+    "work_arrangement": "on a hybrid basis, working 3 days a week from our hub",
+    "loss_aversion": "contributes to reducing manual processes, strengthening data quality, and ensuring dependable financial information",
+    "ats_keywords": [
+      "Analytics Engineer, Finance",
+      "monthly close",
+      "revenue reporting",
+      "reconciliations",
+      "dbt",
+      "Looker semantic",
+      "legacy SQL",
+      "runbooks",
+      "revenue recognition",
+      "Cloud Composer"
+    ],
+    "urgency": "No urgency signals present.",
+    "language_gate": "Not stated in JD"
+  }
+}

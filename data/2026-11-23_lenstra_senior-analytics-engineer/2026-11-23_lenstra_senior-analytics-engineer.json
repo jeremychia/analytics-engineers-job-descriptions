@@ -1,0 +1,158 @@
+{
+  "jd_id": "2026-11-23_lenstra_senior-analytics-engineer",
+  "company": "Lenstra",
+  "role": "Senior Analytics Engineer",
+  "job_location": "Paris, Île-de-France, France",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": 60000,
+  "salary_max": 75000,
+  "salary_currency": "EUR",
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "strategic",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "greenfield",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "French"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 38.4,
+    "spread": 28.8,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 3.781,
+        "score": 75.6
+      },
+      "structure": {
+        "raw": 0.172,
+        "score": 34.5
+      },
+      "bullet_symmetry": {
+        "raw": 0.621,
+        "score": 28.7
+      },
+      "burstiness": {
+        "raw": 0.482,
+        "score": 76.5
+      },
+      "specificity": {
+        "raw": 12.665,
+        "score": 14.8
+      }
+    }
+  },
+  "interview_stages": 3,
+  "ats_platform": "linkedin",
+  "ats_job_id": "4488173454",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": true,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": true,
+  "has_bigquery": true,
+  "has_redshift": true,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": true,
+  "has_looker": true,
+  "has_tableau": true,
+  "has_power_bi": true,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "required_tools": [
+    "dbt",
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Dagster",
+    "Airflow",
+    "Power BI",
+    "Tableau",
+    "Looker",
+    "Python"
+  ],
+  "responsibilities": [
+    "You will design and own the data models that matter: dimensional models, data marts and semantic layers built with dbt, from business requirement to production.",
+    "You will set the analytics engineering standards on your projects: modelling conventions, testing strategy, documentation, code review and CI with GitHub Actions.",
+    "You will sit with client business and data teams to turn ambiguous questions (“why are our numbers different from Finance’s?”) into clear metric definitions and models that answer them.",
+    "You will gather what analytics engineering teams need from the platform and design the features that solve it, working alongside our data platform engineers (Terraform, Dagster, Elementary for observability).",
+    "As technical lead, you will mentor other analytics engineers, review their models and be the reference for modelling decisions. No direct reports: this is a hands-on lead role, and you will still write a lot of SQL."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.linkedin.com/jobs/view/4488173454/",
+  "evidence": {
+    "velocity_vs_rigour": "modelling conventions, testing strategy, documentation, code review and CI with GitHub Actions",
+    "velocity_vs_rigour_explanation": "standards, testing and CI dominate with no velocity phrases; 'Pragmatic' is not a speed signal.",
+    "domain_risk": "helping top-tier clients in Banking, Insurance, Luxury and Tech",
+    "domain_risk_explanation": "consultancy clients include banks and insurers, but the duties carry no financial-reporting or regulatory language, so moderate.",
+    "collaboration_width": "client business and data teams; data platform engineers",
+    "data_team_maturity": "The platforms we deploy are used by large analytics communities",
+    "data_team_maturity_explanation": "clients already have analytics teams and the consultancy has data platform engineers and other analytics engineers, so mid.",
+    "jd_authorship": "working alongside our data platform engineers (Terraform, Dagster, Elementary for observability)",
+    "jd_authorship_explanation": "named tools, modelling methods and a concrete example question show a hiring manager wrote the duties.",
+    "stakeholder_orientation": "gather what analytics engineering teams need from the platform",
+    "stakeholder_orientation_explanation": "the primary audience is the clients' data and analytics engineering teams using the platform.",
+    "autonomy_level": "set the analytics engineering standards on your projects",
+    "autonomy_level_explanation": "the role sets standards, owns the models and is 'the reference for modelling decisions', so strategic.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "the posting asks for no AI skill from the candidate.",
+    "testing_framing": "You will set the analytics engineering standards on your projects: modelling conventions, testing strategy",
+    "testing_framing_explanation": "the candidate defines the testing strategy, so responsibility.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "the posting is framed around modelling craft and delivery, not risk or compliance.",
+    "greenfield_vs_fix": "design the features that solve it",
+    "greenfield_vs_fix_explanation": "design-and-build verbs dominate across models and platform features.",
+    "language_gate": "Fluent French and English: you will present to client stakeholders in both.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Hybrid: 2 days remote per week, 3 days onsite (Lenstra office or client premises).",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "analytics engineering standards",
+      "dimensional models",
+      "data marts",
+      "semantic layers",
+      "dbt",
+      "Kimball dimensional modelling",
+      "Data Vault",
+      "slowly changing dimensions",
+      "GitHub Actions",
+      "Elementary",
+      "metric definitions",
+      "hands-on lead role"
+    ],
+    "ats_lookup": "resolve_ats miss; lenstra.fr links only to its linkedin jobs page; web search found welcometothejungle.com/en/companies/lenstra/jobs/senior-analytics-engineer_paris(_LENST_4D5QdDp), but curl gets an empty 202 bot challenge and the wttj api returns 404, so the bullets could not be verified there"
+  }
+}

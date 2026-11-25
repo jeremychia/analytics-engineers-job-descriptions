@@ -118,13 +118,14 @@ python3 scripts/resolve_ats.py --company "{company}" --title "{title}" --text-fi
 - **Exit 0** prints JSON with `ats_platform`, `source_url` and `ats_job_id`. The match is verified: the posting's bullet lines appear in the ATS text.
   - Set `source_url`, `ats_platform` and `ats_job_id` from it.
   - Put the LinkedIn URL in `linkedin_url`.
-  - Keep the LinkedIn text as `jd_text`. It is the same posting, already verified.
+  - Fetch the employer's posting with curl and use its text as `jd_text`, with bullets, quotes and salary taken from it. It usually states more, such as a pay range LinkedIn drops.
 - **Exit 1** prints `NO VERIFIED ATS MATCH`, sometimes with unverified title matches. Never take an unverified title match. Titles like "Senior AI Engineer" and "Senior Analytics Engineer" score as similar.
 - The script covers Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Teamtailor, BambooHR and amazon.jobs.
 - **On exit 1, search the web for the employer's own posting before writing.** Do it now: the posting is live today and may be closed by the next pass.
   - Look at the employer's careers page, its Workday tenant (search it with the CXS `/jobs` POST), and any other ATS it links to.
   - Fetch the candidate with curl, never WebFetch, and save its plain text.
-  - Switch only when the responsibility bullets appear in that text, ignoring whitespace. Set `source_url`, `ats_platform` (`unknown` for a company careers site) and `ats_job_id` from it, and move the LinkedIn URL to `linkedin_url`.
+  - Switch only when the responsibility bullets appear in that text, ignoring whitespace. Set `source_url`, `ats_platform` (`unknown` for a company careers site) and `ats_job_id` from it, and move the LinkedIn URL to `linkedin_url`. Use the employer's text as `jd_text`.
+  - When a recruiter posts a role the corpus already holds from the employer, mark the recruiter copy a duplicate and keep the employer's record.
   - A job aggregator or recruiter repost (Indeed, StepStone, Glassdoor) is not the employer's posting. An agency's own site counts when the agency is the hiring company.
 - **When nothing matches**, keep the LinkedIn URL as `source_url`, `linkedin` as `ats_platform` and the LinkedIn job id as `ats_job_id`. Set `evidence.ats_lookup` to what was searched and why it missed, e.g. `"resolve_ats miss; careers.example.com lists no data roles; no workday tenant"`. `write_jd.py` refuses a LinkedIn `source_url` without it.
 - To switch an existing record later, run `python3 scripts/resolve_ats.py --record <jd_id> --url <url> --platform <platform> --job-id <id> --text-file <employer.txt>`. It checks the record's bullets against the text before changing anything.

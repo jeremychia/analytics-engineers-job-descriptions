@@ -1,0 +1,156 @@
+{
+  "jd_id": "2026-11-23_ostrom_analytics-engineer-power-trading",
+  "company": "Ostrom",
+  "role": "Analytics Engineer - Power Trading",
+  "job_location": "Berlin, Germany",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "greenfield",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "early",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "soft",
+  "language_gate_languages": [
+    "German"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 15.0,
+    "spread": 17.1,
+    "measures": {
+      "marker_vocab": {
+        "raw": 3.774,
+        "score": 14.8
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.236,
+        "score": 47.3
+      },
+      "bullet_symmetry": {
+        "raw": 0.636,
+        "score": 25.2
+      },
+      "burstiness": {
+        "raw": 1.27,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 13.774,
+        "score": 2.5
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "ashby",
+  "ats_job_id": "0e1820f2-157a-41d4-a168-131f0388e088",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": true,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": true,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL",
+    "Python"
+  ],
+  "preferred_tools": [
+    "Airflow",
+    "Terraform"
+  ],
+  "responsibilities": [
+    "We are looking for a motivated Analytics Engineer (m/f/d) to support us in the green revolution of the electricity market as a digital and smart electricity provider.",
+    "As a key member of our Trading team, you will take ownership of the data behind our trading, from pipelines and models to the analyses and dashboards that guide our decisions. Your work helps us shape how we trade energy and build a smarter, more flexible energy system.",
+    "Build and own our ETL pipelines for all data sources, including smart meter measurements, weather data, energy market data, home energy management system (HEMS) data, and trade data",
+    "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "Understand our business logic and provide clean, ready-to-use data for our trading algorithms and ML models",
+    "Analyze trading, portfolio, and energy market data to find patterns and explain what drives our results",
+    "Build and own our Python-based dashboards, so the team can track performance, positions, and data quality"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.ashbyhq.com/Ostrom/0e1820f2-157a-41d4-a168-131f0388e088",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4490616293/",
+  "evidence": {
+    "velocity_vs_rigour": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "velocity_vs_rigour_explanation": "data quality checks, monitoring and 'reliable, well-tested data models' with no velocity phrases, so rigour.",
+    "domain_risk": "provide clean, ready-to-use data for our trading algorithms and ML models",
+    "domain_risk_explanation": "the data feeds energy trading decisions, but the posting has no financial-reporting or regulatory language, so moderate.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "Build and own our ETL pipelines for all data sources",
+    "data_team_maturity_explanation": "a 50-person startup where the role builds the trading team's pipelines, models and dashboards itself, with no data team named, so early.",
+    "jd_authorship": "smart meter measurements, weather data, energy market data, home energy management system (HEMS) data, and trade data",
+    "jd_authorship_explanation": "the bullets name the exact data sources and consumers, so a hiring manager wrote them.",
+    "stakeholder_orientation": "As a key member of our Trading team",
+    "stakeholder_orientation_explanation": "the primary audience is the power trading team tracking 'performance, positions', a revenue-generating function.",
+    "autonomy_level": "take ownership of the data behind our trading",
+    "autonomy_level_explanation": "owns the technical data domain ('Build and own') while delivering analyses for the trading team, so mixed.",
+    "ai_role": "Familiarity with AI coding tools and AI-assisted workflows",
+    "ai_role_explanation": "the candidate is expected to use AI coding tools in their own work.",
+    "testing_framing": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring",
+    "testing_framing_explanation": "data quality checks and monitoring are owned responsibilities, not just a listed tool.",
+    "loss_aversion_framing": "data quality checks, and monitoring",
+    "loss_aversion_framing_explanation": "operational data reliability is a concern but secondary to building the pipelines, so moderate.",
+    "greenfield_vs_fix": "Build and own our ETL pipelines for all data sources",
+    "greenfield_vs_fix_explanation": "the build verbs dominate ('Build and own' twice) with no refactor or fix language.",
+    "language_gate": "German language skills",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Whether you prefer the office, your home desk, or a sunny spot in Sardinia",
+    "loss_aversion": "Own data modeling and data infrastructure, including orchestration, data quality checks, and monitoring — reliability is owned but framed around delivery.",
+    "ats_keywords": [
+      "Analytics Engineer",
+      "ETL pipelines",
+      "smart meter measurements",
+      "energy market data",
+      "data modeling",
+      "data quality checks",
+      "trading algorithms",
+      "Python-based dashboards",
+      "production-grade Python",
+      "SQLMesh",
+      "Dataform",
+      "AI coding tools"
+    ]
+  }
+}

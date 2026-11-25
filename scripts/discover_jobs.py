@@ -189,6 +189,12 @@ def cmd_search(args):
         regions = [r for r in cfg["regions"] + cfg.get("country_regions", []) if r["name"] in wanted]
         if not regions:
             sys.exit(f"no configured region matches {args.regions}")
+    keywords = cfg["keywords"]
+    if args.keywords:
+        wanted = {keyword.strip().strip('"').lower() for keyword in args.keywords.split(",")}
+        keywords = [keyword for keyword in cfg["keywords"] if keyword.strip('"').lower() in wanted]
+        if not keywords:
+            sys.exit(f"no configured keyword matches {args.keywords}")
     days = args.days or cfg.get("time_window_days", 7)
     max_pages = args.max_pages or cfg.get("max_pages_per_search", 5)
     budget = cfg.get("requests_per_sweep", 12)
@@ -196,7 +202,7 @@ def cmd_search(args):
 
     state = load_json(STATE_PATH, {})
     # least recently swept first, so a sweep cut short by the budget or a block resumes elsewhere next time
-    searches = sorted(((r, kw) for r in regions for kw in cfg["keywords"]),
+    searches = sorted(((r, kw) for r in regions for kw in keywords),
                       key=lambda s: state.get(f"{s[0]['name']}|{s[1]}", {}).get("swept_at", ""))
 
     corpus = load_corpus()
@@ -325,6 +331,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("search")
     s.add_argument("--regions", help="comma-separated region names from the config")
+    s.add_argument("--keywords", help="comma-separated keywords from the config, quotes optional")
     s.add_argument("--days", type=int, help="posted within this many days")
     s.add_argument("--max-pages", type=int, help="pages of 10 results per region x keyword")
     l = sub.add_parser("list")

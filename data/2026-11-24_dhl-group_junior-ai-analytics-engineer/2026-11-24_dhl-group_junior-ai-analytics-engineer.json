@@ -1,0 +1,155 @@
+{
+  "jd_id": "2026-11-24_dhl-group_junior-ai-analytics-engineer",
+  "company": "DHL Group",
+  "role": "Junior AI & Analytics Engineer (m/w/d)",
+  "job_location": "Bonn, bundesweit",
+  "seniority": "junior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "mixed",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "execution",
+  "ai_role": "ai_enabler",
+  "testing_framing": "absent",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "German"
+  ],
+  "jd_language": "de",
+  "ai_written": {
+    "score": 16.0,
+    "spread": 19.6,
+    "measures": {
+      "marker_vocab": {
+        "raw": 8.639,
+        "score": 55.3
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.038,
+        "score": 7.7
+      },
+      "bullet_symmetry": {
+        "raw": 0.719,
+        "score": 7.0
+      },
+      "burstiness": {
+        "raw": 1.491,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 11.663,
+        "score": 26.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "unknown",
+  "ats_job_id": "AV-393063",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": true,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL",
+    "Python",
+    "Power BI"
+  ],
+  "preferred_tools": [
+    "Snowflake"
+  ],
+  "responsibilities": [
+    "Entwicklung automatisierter, skalierbarer Datenpipelines, Datenmodelle und Datenprodukte als Grundlage für Analytics-, Reporting- und KI-Anwendungen",
+    "Identifikation und Bewertung neuer KI-Anwendungsfälle und Übersetzung fachlicher Problemstellungen in konkrete KI-Lösungen",
+    "Konzeption von KI-Anwendungen und KI-Agenten zur Automatisierung von Analysen und zur intelligenten Unterstützung betrieblicher Prozesse sowie Begleitung der technischen Umsetzung",
+    "Analyse komplexer Datenbestände zur Erkennung von Mustern, Auffälligkeiten und Ursachen sowie Ableitung konkreter Handlungsempfehlungen",
+    "Entwicklung von Power-BI-Dashboards zur transparenten Darstellung und Steuerung der betrieblichen Qualität",
+    "Weiterentwicklung unserer Data- und AI-Landschaft durch den Einsatz neuer Technologien und Methoden"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://careers.dhl.com/global/en/job/DPDHGLOBALAV393063ENGLOBALEXTERNAL/Junior-AI-Analytics-Engineer-m-w-d",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4492978819/",
+  "evidence": {
+    "velocity_vs_rigour": "Aufbau verlässlicher Datenprodukte und Kennzahlen",
+    "velocity_vs_rigour_explanation": "The only pace-or-quality signal is reliability (\"Aufbau verlässlicher Datenprodukte und Kennzahlen\") with no velocity phrases, so the tie-breaker gives rigour, though the signal is thin.",
+    "domain_risk": "Steuerung der betrieblichen Qualität",
+    "domain_risk_explanation": "Errors would affect operational quality steering of the parcel network (\"Steuerung der betrieblichen Qualität\"), a business decision without financial-reporting or regulatory language.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "Weiterentwicklung unserer Data- und AI-Landschaft",
+    "data_team_maturity_explanation": "An existing Quality Intelligence department with a data and AI landscape to extend (\"Weiterentwicklung unserer Data- und AI-Landschaft\") points to mid maturity.",
+    "jd_authorship": "Entwicklung von Power-BI-Dashboards zur transparenten Darstellung und Steuerung der betrieblichen Qualität",
+    "jd_authorship_explanation": "A few bullets name a concrete tool and purpose (Power BI dashboards for operational quality) while others are generic (\"Weiterentwicklung ... durch den Einsatz neuer Technologien und Methoden\"), so mixed.",
+    "stakeholder_orientation": "intelligenten Unterstützung betrieblicher Prozesse",
+    "stakeholder_orientation_explanation": "The audience is operations quality management (\"intelligenten Unterstützung betrieblicher Prozesse\") alongside the department's own data and AI platform, with neither category dominating, so mixed.",
+    "autonomy_level": "Begleitung der technischen Umsetzung",
+    "autonomy_level_explanation": "A junior role that develops pipelines and dashboards and accompanies implementation (\"Begleitung der technischen Umsetzung\") rather than setting direction, so execution.",
+    "ai_role": "Datenprodukte als Grundlage für Analytics-, Reporting- und KI-Anwendungen",
+    "ai_role_explanation": "The candidate builds data products that AI applications and agents run on (\"Datenprodukte als Grundlage für ... KI-Anwendungen\") and designs those agents, so ai_enabler.",
+    "testing_framing": "No testing or data quality signal.",
+    "testing_framing_explanation": "The posting names no testing, data quality framework or observability practice.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "The posting is framed in delivery and capability terms with no risk register.",
+    "greenfield_vs_fix": "Weiterentwicklung unserer Data- und AI-Landschaft",
+    "greenfield_vs_fix_explanation": "New pipelines and AI use cases are built (\"Entwicklung\", \"Konzeption\") on top of an existing landscape to extend, so mixed.",
+    "language_gate": "Verhandlungssichere Deutsch- und Englischkenntnisse",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Mobiles Arbeiten möglich",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "Datenpipelines",
+      "Datenmodelle",
+      "Datenprodukte",
+      "KI-Agenten",
+      "Power-BI-Dashboards",
+      "SQL und Python",
+      "Snowflake",
+      "LLMs",
+      "Prompting",
+      "Kubeflow",
+      "Quality Intelligence",
+      "Anforderungsmanagement"
+    ]
+  }
+}

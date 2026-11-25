@@ -1,0 +1,150 @@
+{
+  "jd_id": "2026-11-16_asics-technology_senior-analytics-engineer-semantic-layer-conversational-bi",
+  "company": "ASICS Technology",
+  "role": "Senior Analytics Engineer (Semantic Layer & Conversational BI)",
+  "job_location": "Hoofddorp, North Holland, Netherlands",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 5,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 17.2,
+    "spread": 16.5,
+    "measures": {
+      "marker_vocab": {
+        "raw": 2.46,
+        "score": 3.8
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.567,
+        "score": 40.7
+      },
+      "burstiness": {
+        "raw": 0.635,
+        "score": 32.8
+      },
+      "specificity": {
+        "raw": 11.685,
+        "score": 25.7
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "linkedin",
+  "ats_job_id": "4488504881",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": true,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Python",
+    "Tableau"
+  ],
+  "responsibilities": [
+    "Design and build the unified semantic layer. You will model governed business entities, relationships and metrics in SQL (e.g., Snowflake Semantic Views) so that every KPI is defined once and reused consistently across dashboards, applications and AI tools.",
+    "Develop and maintain analytics-ready data models. You will build modular, tested and documented SQL transformations in Snowflake, refreshed on a reliable schedule, to give the semantic layer and BI tools trusted data.",
+    "Deliver and continuously improve Conversational BI. You will enable natural-language analytics on top of the semantic layer (e.g., semantic descriptions, synonyms, verified queries and evaluation sets) so business users can self-serve accurate answers.",
+    "Establish metric governance and data quality standards. You will conduct data Validation and collaborate with data governance for the glossary set up.",
+    "Collaborate with stakeholders to turn business needs into governed metrics. You will work with business, product, tagging, data engineering and data science & AI teams to understand data needs and prioritise semantic layer and conversational BI deliverables.",
+    "Enable the analytics community and advance BI tooling. You will act as the technical expert on SQL, semantic modelling and BI tooling, and evaluate and introduce new tools and best practices (e.g., Git-based workflows, CI/CD for analytics code)."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.linkedin.com/jobs/view/4488504881/",
+  "evidence": {
+    "velocity_vs_rigour": "business metrics are defined once, governed and trusted",
+    "velocity_vs_rigour_explanation": "Governed metrics, validation and tested models dominate with no speed language.",
+    "domain_risk": "preferably in ecommerce or retail",
+    "domain_risk_explanation": "Retail BI informs business decisions without regulatory exposure.",
+    "collaboration_width": "product; tagging; data engineering; data science & AI teams; data governance",
+    "data_team_maturity": "Global BI and Analytics team",
+    "data_team_maturity_explanation": "A global BI team, a separate data governance function and data science & AI teams show specialised sub-teams.",
+    "jd_authorship": "semantic descriptions, synonyms, verified queries and evaluation sets",
+    "jd_authorship_explanation": "Bullets name Snowflake Semantic Views and the parts of a conversational BI build.",
+    "stakeholder_orientation": "so business users can self-serve accurate answers",
+    "stakeholder_orientation_explanation": "The semantic layer serves self-service users across the company.",
+    "autonomy_level": "Design and build the unified semantic layer.",
+    "autonomy_level_explanation": "The role designs the semantic layer and sets metric governance standards.",
+    "ai_role": "natural-language / text-to-SQL analytics",
+    "ai_role_explanation": "The candidate builds the semantic layer and evaluation sets that conversational AI runs on.",
+    "testing_framing": "Establish metric governance and data quality standards.",
+    "testing_framing_explanation": "Quality standards and validation are owned responsibilities.",
+    "loss_aversion_framing": "defined once, governed and trusted",
+    "loss_aversion_framing_explanation": "Trusted, consistent metrics are the role's opening framing.",
+    "greenfield_vs_fix": "Design and build the unified semantic layer.",
+    "greenfield_vs_fix_explanation": "A new semantic layer is built on existing Snowflake models.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "so that every KPI is defined once and reused consistently across dashboards, applications and AI tools",
+    "ats_keywords": [
+      "Snowflake Semantic Views",
+      "semantic layer",
+      "Conversational BI",
+      "text-to-SQL",
+      "verified queries",
+      "evaluation sets",
+      "Snowflake Cortex",
+      "dbt Semantic Layer",
+      "LookML",
+      "metric governance"
+    ],
+    "ats_lookup": "resolve_ats miss; no ASICS Workday tenant answered and corp.asics.com careers links no ATS; web search found only other ASICS roles on aggregators",
+    "urgency": "No urgency signals present.",
+    "language_gate": "Not stated in JD"
+  }
+}

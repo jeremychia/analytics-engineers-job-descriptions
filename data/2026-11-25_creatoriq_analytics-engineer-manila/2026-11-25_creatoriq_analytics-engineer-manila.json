@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-25_creatoriq_analytics-engineer-manila",
+  "company": "CreatorIQ",
+  "role": "Analytics Engineer (Manila)",
+  "job_location": "Manila, Philippines",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": 1800000,
+  "salary_max": 2200000,
+  "salary_currency": "PHP",
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "greenfield",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 6,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 23.6,
+    "spread": 17.1,
+    "measures": {
+      "marker_vocab": {
+        "raw": 4.46,
+        "score": 20.5
+      },
+      "stock_phrases": {
+        "raw": 0.892,
+        "score": 17.8
+      },
+      "structure": {
+        "raw": 0.169,
+        "score": 33.8
+      },
+      "bullet_symmetry": {
+        "raw": 0.504,
+        "score": 54.7
+      },
+      "burstiness": {
+        "raw": 0.897,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 12.667,
+        "score": 14.8
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "ashby",
+  "ats_job_id": "9476270e-1929-4211-8a63-30ea962c3206",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": true,
+  "has_power_bi": true,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "dbt",
+    "SQL",
+    "Tableau"
+  ],
+  "preferred_tools": [
+    "Snowflake"
+  ],
+  "responsibilities": [
+    "Build our GTM sales and marketing datamart from scratch. Design the fact and dimension models across lead and contact lifecycle, opportunities and pipeline snapshots, campaigns and touches, ad spend, and sales activity. Connect them to our existing support, product usage, and sentiment marts through the account spine.",
+    "Encode the funnel once. Document and implement governed MQL, SQL, and handoff definitions in dbt, in partnership with Marketing Ops, Sales Ops, and RevOps, with a designated GTM leader approving the definitions. Every dashboard and query should use the same logic.",
+    "Publish Snowflake models back to Salesforce. Design curated, contract-backed outputs (e.g., lifecycle stage, MQL flag, scores) that flow into Salesforce, with field-level ownership documented and reconciliation against native Salesforce reporting.",
+    "Deliver trusted self-serve analytics. Build performant Tableau dashboards for funnel, pipeline, and marketing performance, plus lightweight Streamlit or Coco apps for operational use. Gather stakeholder feedback to improve reliability and adoption.",
+    "Own data quality at the mart layer. Write dbt tests and contracts, maintain documentation and exposures, and monitor the accuracy of the metrics you publish.",
+    "Translate business questions into scoped requirements. Partner with GTM Strategy & Insights managers on requirements, plus light ad hoc analysis."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.ashbyhq.com/creatoriq/9476270e-1929-4211-8a63-30ea962c3206",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4492098969/",
+  "evidence": {
+    "velocity_vs_rigour": "Own data quality at the mart layer. Write dbt tests and contracts, maintain documentation and exposures, and monitor the accuracy of the metrics you publish.",
+    "velocity_vs_rigour_explanation": "governed definitions, contract-backed outputs and reconciliation dominate; the only speed phrase (\"moves quickly and deliberately\") sits in the company blurb.",
+    "domain_risk": "help make Snowflake the source of truth that Salesforce consumes",
+    "domain_risk_explanation": "B2B SaaS go-to-market funnel data steers sales and marketing decisions but carries no financial reporting or regulatory exposure, so \"the source of truth that Salesforce consumes\" stays moderate.",
+    "collaboration_width": "Marketing Ops; Sales Ops; RevOps; Data Engineers; GTM Strategy & Insights managers; GTM leadership",
+    "data_team_maturity": "Our support, product usage, and sentiment datamarts are in place",
+    "data_team_maturity_explanation": "existing marts, a data engineering team that \"own ingestion and the account spine\" and dbt conventions place the function at mid; this is a new Manila opening with a go-to-market datamart scope, separate from the dashboard-led role in 2026-07-22_creatoriq_analytics-engineer whose responsibilities share no bullets with this one.",
+    "jd_authorship": "Design the fact and dimension models across lead and contact lifecycle, opportunities and pipeline snapshots, campaigns and touches, ad spend, and sales activity.",
+    "jd_authorship_explanation": "bullets name the exact models, definitions (MQL, SQL, handoff) and a 30/60/90-day plan, so a reader knows what Tuesday morning looks like.",
+    "stakeholder_orientation": "As an Analytics Engineer partnering with our GTM Ops organization",
+    "stakeholder_orientation_explanation": "the audience is go-to-market: \"partnering with our GTM Ops organization\" and marketing, sales and RevOps teams.",
+    "autonomy_level": "you’ll own the governed data models that tell us how prospects become customers",
+    "autonomy_level_explanation": "the role will \"own the governed data models\" and settle funnel definitions, while also delivering dashboards and ad hoc analysis for GTM managers.",
+    "ai_role": "Experience with AI-assisted analytics (e.g., Snowflake Coco, Omni, Claude)",
+    "ai_role_explanation": "the candidate is expected to use AI-assisted analytics tools in their own work, a preferred qualification.",
+    "testing_framing": "Own data quality at the mart layer. Write dbt tests and contracts",
+    "testing_framing_explanation": "testing and contracts are a responsibility with an ownership verb, not a tool list.",
+    "loss_aversion_framing": "monitor the accuracy of the metrics you publish",
+    "loss_aversion_framing_explanation": "trust in published metrics and reconciliation with Salesforce matter, but the framing is delivery-led rather than compliance-led.",
+    "greenfield_vs_fix": "Build our GTM sales and marketing datamart from scratch.",
+    "greenfield_vs_fix_explanation": "the core task is a new datamart \"from scratch\", connected to existing marts.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Workplace type: Hybrid",
+    "loss_aversion": "Deliver trusted self-serve analytics. ... monitor the accuracy of the metrics you publish.",
+    "ats_keywords": [
+      "dbt",
+      "Snowflake",
+      "Salesforce",
+      "Tableau",
+      "MQL",
+      "dimensional modeling",
+      "slowly changing dimensions",
+      "reverse ETL",
+      "Hightouch",
+      "Gong",
+      "RevOps",
+      "star schemas"
+    ]
+  }
+}

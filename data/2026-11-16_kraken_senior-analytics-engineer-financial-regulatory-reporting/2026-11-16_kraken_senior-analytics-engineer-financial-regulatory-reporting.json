@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-16_kraken_senior-analytics-engineer-financial-regulatory-reporting",
+  "company": "Kraken",
+  "role": "Senior Analytics Engineer",
+  "job_location": "London, England, United Kingdom",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "mixed",
+  "stakeholder_orientation": "finance",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 3,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 38.1,
+    "spread": 36.2,
+    "measures": {
+      "marker_vocab": {
+        "raw": 5.181,
+        "score": 26.5
+      },
+      "stock_phrases": {
+        "raw": 3.454,
+        "score": 69.1
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 1.303,
+        "score": 0.0
+      },
+      "burstiness": {
+        "raw": 0.635,
+        "score": 32.8
+      },
+      "specificity": {
+        "raw": 4.577,
+        "score": 100.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "ashby",
+  "ats_job_id": "13f7bc7a-a452-4c76-b5a8-2b441043019e",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": true,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": true,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "required_tools": [
+    "SQL",
+    "dbt"
+  ],
+  "preferred_tools": [
+    "Databricks"
+  ],
+  "responsibilities": [
+    "Become a subject matter expert on the Kraken data model, especially regarding financial and regulatory reporting.",
+    "Lead on building models, data flows, and metrics specific to your expertise.",
+    "Work with Data and Product leadership to prioritize projects across our clients.",
+    "Be exposed to new technologies and tools, and receive guidance on developing your skills.",
+    "Build and maintain dashboards and data apps for senior stakeholders.",
+    "Contribute to the development of the Kraken Analytics team and to our coding standards, continuous integration testing, and AI readiness.",
+    "Lead and own major strategic projects end to end.",
+    "Work closely with a broad range of teams at Kraken.",
+    "Continue to develop your analytics engineering skills."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.ashbyhq.com/krakentech/13f7bc7a-a452-4c76-b5a8-2b441043019e",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4489271673/",
+  "evidence": {
+    "velocity_vs_rigour": "especially regarding financial and regulatory reporting",
+    "velocity_vs_rigour_explanation": "Financial and regulatory reporting models plus CI testing and coding standards outweigh the single \"Learns fast\" phrase.",
+    "domain_risk": "mission-critical financial and regulatory reporting",
+    "domain_risk_explanation": "The models underlie utilities' \"mission-critical financial and regulatory reporting\".",
+    "collaboration_width": "Product; delivery teams; engineering teams",
+    "data_team_maturity": "We build and maintain core, curated datasets–A “Unified Data Layer” comprising tables, a semantic layer, and dashboards",
+    "data_team_maturity_explanation": "A named analytics team runs a unified data layer with a semantic layer and a full platform stack, so the function is established at scale.",
+    "jd_authorship": "Become a subject matter expert on the Kraken data model, especially regarding financial and regulatory reporting.",
+    "jd_authorship_explanation": "Some bullets are specific to the Kraken data model, others are generic, such as \"Work closely with a broad range of teams at Kraken.\"",
+    "stakeholder_orientation": "the data models that underlie clients’ mission-critical financial and regulatory reporting",
+    "stakeholder_orientation_explanation": "The primary output is financial and regulatory reporting for utility clients.",
+    "autonomy_level": "Lead and own major strategic projects end to end.",
+    "autonomy_level_explanation": "The role leads model building and owns strategic projects end to end.",
+    "ai_role": "Comfortable working with AI tools to automate rote work",
+    "ai_role_explanation": "The candidate uses AI tools for their own work; AI readiness appears only as a contribution.",
+    "testing_framing": "coding standards, continuous integration testing",
+    "testing_framing_explanation": "The candidate contributes to the team's CI testing and coding standards.",
+    "loss_aversion_framing": "mission-critical financial and regulatory reporting",
+    "loss_aversion_framing_explanation": "Regulatory reporting risk sits in the role summary and the first responsibility.",
+    "greenfield_vs_fix": "We build and maintain core, curated datasets",
+    "greenfield_vs_fix_explanation": "The role extends an existing unified data layer.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "You’ll focus especially on the data models that underlie clients’ mission-critical financial and regulatory reporting.",
+    "ats_keywords": [
+      "Unified Data Layer",
+      "semantic layer",
+      "Databricks Delta Lake",
+      "dbt",
+      "Airflow",
+      "Kubernetes",
+      "Circle CI",
+      "regulatory reporting",
+      "energy/utilities",
+      "AI readiness"
+    ],
+    "urgency": "No urgency signals present.",
+    "language_gate": "Not stated in JD"
+  }
+}
