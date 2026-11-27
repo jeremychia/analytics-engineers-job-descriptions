@@ -1,0 +1,151 @@
+{
+  "jd_id": "2026-11-26_katchme_senior-analytics-engineer-product-cdi",
+  "company": "KatchMe",
+  "role": "Senior Analytics Engineer/Product (CDI) - Scale-up Tech for Good · Full remote (France)",
+  "job_location": "France",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "product",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_enabler",
+  "testing_framing": "absent",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "velocity",
+  "domain_risk": "moderate",
+  "collaboration_width": 4,
+  "data_team_maturity": "early",
+  "urgency": "standard",
+  "work_arrangement": "remote",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "fr",
+  "ai_written": {
+    "score": 57.3,
+    "spread": 31.4,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 1.869,
+        "score": 37.4
+      },
+      "structure": {
+        "raw": 0.269,
+        "score": 53.8
+      },
+      "bullet_symmetry": {
+        "raw": 0.394,
+        "score": 79.0
+      },
+      "burstiness": {
+        "raw": 0.446,
+        "score": 86.8
+      },
+      "specificity": {
+        "raw": 6.168,
+        "score": 87.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "linkedin",
+  "ats_job_id": "4494923666",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": false,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "dbt"
+  ],
+  "preferred_tools": [
+    "Python"
+  ],
+  "responsibilities": [
+    "Modéliser la donnée via dbt et intégrer en continu les évolutions du produit dans le modèle existant.",
+    "Construire la couche sémantique qui alimente le self-service piloté par l'IA, pour que les équipes métier répondent elles-mêmes à leurs questions.",
+    "Livrer des dashboards et data products consommés directement par les PM et les utilisateurs finaux.",
+    "Prendre en charge les sujets data engineering : ingestion des données, support sur le maintien de la pipeline data.",
+    "Automatiser via l'IA : un de vos premiers objectifs (à 3 mois) est de mettre en place un process automatisé avec l'IA.",
+    "Prioriser et arbitrer : traduire des besoins métier mouvants en assets data utiles, en identifiant les 20 % d'effort qui couvrent 80 % du besoin."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.linkedin.com/jobs/view/4494923666/",
+  "evidence": {
+    "velocity_vs_rigour": "en identifiant les 20 % d'effort qui couvrent 80 % du besoin",
+    "velocity_vs_rigour_explanation": "Pragmatic speed signals ('20 % d'effort', 'besoins métier mouvants', 'avancer sans ticket entièrement spécifié') outweigh any quality language.",
+    "domain_risk": "votre travail a un impact direct sur l’accès de millions de patients aux essais cliniques",
+    "domain_risk_explanation": "Healthcare sector, but the data work is product and self-service analytics with no regulatory language, so moderate.",
+    "collaboration_width": "Product; CS; Marketing; clients",
+    "data_team_maturity": "vous rejoignez une petite équipe data de 2 personnes",
+    "data_team_maturity_explanation": "A two-person data team where the hire covers modelling, ingestion and dashboards is an early-stage function.",
+    "jd_authorship": "Construire la couche sémantique qui alimente le self-service piloté par l'IA",
+    "jd_authorship_explanation": "Bullets name dbt, the semantic layer, ingestion and a three-month AI automation goal, so the work is concrete.",
+    "stakeholder_orientation": "Livrer des dashboards et data products consommés directement par les PM et les utilisateurs finaux.",
+    "stakeholder_orientation_explanation": "The role owns the Product scope and serves PMs and end users first.",
+    "autonomy_level": "prenez la pleine ownership du périmètre Produit",
+    "autonomy_level_explanation": "Full ownership of the product data scope plus prioritising and arbitrating ('Prioriser et arbitrer') make it strategic.",
+    "ai_role": "Construire la couche sémantique qui alimente le self-service piloté par l'IA",
+    "ai_role_explanation": "The candidate builds the semantic layer that AI-driven self-service runs on, and also uses AI to code, so ai_enabler.",
+    "testing_framing": "No testing or data quality signal.",
+    "testing_framing_explanation": "No testing, data quality or observability is mentioned.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "The posting is framed in delivery and ownership terms with no risk register.",
+    "greenfield_vs_fix": "intégrer en continu les évolutions du produit dans le modèle existant",
+    "greenfield_vs_fix_explanation": "The hire extends an existing dbt model while building a new AI-facing semantic layer and automation, so mixed.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Full remote en France",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "Analytics Engineering",
+      "dbt",
+      "couche sémantique",
+      "self-service",
+      "BigQuery",
+      "Snowflake",
+      "data products",
+      "Product mindset",
+      "coding agentique",
+      "Python",
+      "CI/CD",
+      "HealthTech"
+    ],
+    "ats_lookup": "resolve_ats miss; KatchMe is a recruiter and does not name the client; the description (clinical-trial HealthTech, TypeScript/Effect) suggests Inato, but Inato's Ashby board lists no analytics role, so the employer could not be verified; no matching record in the corpus"
+  }
+}

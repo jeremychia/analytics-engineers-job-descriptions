@@ -1,0 +1,150 @@
+{
+  "jd_id": "2026-11-27_rest_analytics-engineer-12m-ftc",
+  "company": "Rest",
+  "role": "Analytics Engineer - 12M FTC",
+  "job_location": "Sydney, NSW, Australia",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "execution",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 3,
+  "data_team_maturity": "mid",
+  "urgency": "urgent",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 32.5,
+    "spread": 31.6,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 4.202,
+        "score": 84.0
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.469,
+        "score": 62.4
+      },
+      "burstiness": {
+        "raw": 0.701,
+        "score": 14.1
+      },
+      "specificity": {
+        "raw": 10.924,
+        "score": 34.2
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "smartrecruiters",
+  "ats_job_id": "744000163385630",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL",
+    "Snowflake"
+  ],
+  "preferred_tools": [
+    "Python"
+  ],
+  "responsibilities": [
+    "Working within the Data team, you’ll collaborate closely with Marketing Automation, Marketing Information and Data Science to develop reliable, analytics-ready data products that support member communications and campaigns.",
+    "You’ll help build and enhance AI-enabled capabilities that improve audience selection, automate elements of the campaign process and provide clearer insights into campaign performance.",
+    "This includes developing new tools to help size and build member audiences, as well as strengthening an existing capability that measures engagement and whether communications drive meaningful member actions.",
+    "Using technologies including Snowflake and SQL, you’ll create and maintain scalable data models, improve data quality and support the reliable flow of audience data into marketing automation platforms such as Marketo.",
+    "You’ll also contribute to semantic modelling, data governance and engineering practices that make data easier to understand, trust and use."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.smartrecruiters.com/Rest1/744000163385630-analytics-engineer-12m-ftc",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4492691027/",
+  "evidence": {
+    "velocity_vs_rigour": "improve data quality and support the reliable flow of audience data",
+    "velocity_vs_rigour_explanation": "the work is framed around reliability, data quality and governance (\"improve data quality and support the reliable flow of audience data\") with no speed language.",
+    "domain_risk": "support member communications and campaigns",
+    "domain_risk_explanation": "the employer is a super fund but the role serves marketing (\"support member communications and campaigns\"), so the sector default gives way to moderate.",
+    "collaboration_width": "Marketing Automation; Marketing Information; Data Science",
+    "data_team_maturity": "strengthening an existing capability that measures engagement",
+    "data_team_maturity_explanation": "an existing data team, Snowflake in the responsibilities and \"strengthening an existing capability\" point to a growing, established function.",
+    "jd_authorship": "developing new tools to help size and build member audiences",
+    "jd_authorship_explanation": "the prose names concrete work such as audience sizing, engagement measurement and feeding Marketo, so a reader can picture the day.",
+    "stakeholder_orientation": "improve how Rest identifies member audiences, enables targeted communications and understands campaign performance",
+    "stakeholder_orientation_explanation": "the primary audience is marketing and campaign teams (\"enables targeted communications and understands campaign performance\").",
+    "autonomy_level": "You’ll help build and enhance",
+    "autonomy_level_explanation": "the verbs are help, support and contribute (\"You’ll help build and enhance\"), so the role delivers scoped work.",
+    "ai_role": "help build and enhance AI-enabled capabilities that improve audience selection",
+    "ai_role_explanation": "the candidate builds AI-enabled audience and campaign capabilities and semantic models, which outranks the Copilot interest in the qualifications.",
+    "testing_framing": "improve data quality",
+    "testing_framing_explanation": "data quality sits in the responsibilities with an action verb, though no testing tool is named.",
+    "loss_aversion_framing": "make data easier to understand, trust and use",
+    "loss_aversion_framing_explanation": "trust and reliability appear but stay secondary to delivering audience and campaign tools.",
+    "greenfield_vs_fix": "developing new tools to help size and build member audiences, as well as strengthening an existing capability",
+    "greenfield_vs_fix_explanation": "the role both builds new audience tools and strengthens an existing engagement capability.",
+    "language_gate": "Not stated in JD",
+    "urgency": "Closing date: Wednesday 9th December.",
+    "work_arrangement": "Hybrid working",
+    "loss_aversion": "You’ll also contribute to semantic modelling, data governance and engineering practices that make data easier to understand, trust and use.",
+    "ats_keywords": [
+      "analytics-ready data products",
+      "Snowflake",
+      "audience selection",
+      "segmentation",
+      "marketing automation",
+      "Marketo",
+      "semantic modelling",
+      "data governance",
+      "scalable data models",
+      "Microsoft Copilot",
+      "campaign performance"
+    ]
+  }
+}

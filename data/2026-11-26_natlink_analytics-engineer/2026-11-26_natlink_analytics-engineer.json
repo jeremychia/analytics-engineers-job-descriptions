@@ -1,0 +1,152 @@
+{
+  "jd_id": "2026-11-26_natlink_analytics-engineer",
+  "company": "Natlink",
+  "role": "Analytics Engineer",
+  "job_location": "Stockholm or Remote Sweden",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "mixed",
+  "domain_risk": "moderate",
+  "collaboration_width": 6,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "soft",
+  "language_gate_languages": [
+    "Swedish",
+    "Finnish",
+    "Norwegian"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 34.9,
+    "spread": 44.3,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.077,
+        "score": 15.4
+      },
+      "bullet_symmetry": {
+        "raw": 0.327,
+        "score": 93.9
+      },
+      "burstiness": {
+        "raw": 0.858,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 3.792,
+        "score": 100.0
+      }
+    }
+  },
+  "interview_stages": 4,
+  "ats_platform": "unknown",
+  "ats_job_id": "9594e6b3-f7dd-4f90-8725-c4aadbc50394",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "required_tools": [
+    "dbt",
+    "SQL"
+  ],
+  "preferred_tools": [],
+  "responsibilities": [
+    "The dbt project on BigQuery: structure, layering, testing, performance",
+    "The definitions and semantic layer that support, marketing, product, commercial and finance rely on daily",
+    "Delivery speed, so a new domain gets properly modelled in days rather than weeks",
+    "Over time, the standards and review process that keep it coherent, including for engineering teams contributing to the platform"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://natlink.careers.haileyhr.app/en-GB/job/3d625a44-60c4-4810-a91f-1fc7972bbc62/9594e6b3-f7dd-4f90-8725-c4aadbc50394/03530298-626d-49f1-9a02-00a23ac8563e",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4492621535/",
+  "evidence": {
+    "velocity_vs_rigour": "Delivery speed, so a new domain gets properly modelled in days rather than weeks...We don't publish figures we can't reconcile or trust.",
+    "velocity_vs_rigour_explanation": "Speed is an explicit goal ('days rather than weeks', 'a rough standard on the table this week') alongside testing, review and trust, so mixed.",
+    "domain_risk": "Finance wants revenue that ties out across hardware and subscription.",
+    "domain_risk_explanation": "Consumer hardware and subscription analytics with some finance reconciliation, but no regulatory language, so moderate.",
+    "collaboration_width": "Support; Marketing; Finance; Product; commercial; engineering teams",
+    "data_team_maturity": "Four people, reporting to the Head of Data.",
+    "data_team_maturity_explanation": "A small four-person team with an existing dbt project, semantic layer and steering group is a mid-stage function.",
+    "jd_authorship": "The dbt project on BigQuery: structure, layering, testing, performance",
+    "jd_authorship_explanation": "The posting names the stack, the team split and concrete stakeholder problems, so the work is clear.",
+    "stakeholder_orientation": "The definitions and semantic layer that support, marketing, product, commercial and finance rely on daily",
+    "stakeholder_orientation_explanation": "Support, marketing, product and finance carry equal weight, so mixed.",
+    "autonomy_level": "You'd own the layer between raw data and the models people use every day",
+    "autonomy_level_explanation": "The role owns the model layer and is expected to set standards and argue priorities, so strategic.",
+    "ai_role": "extending the model layer beyond analytics into operational and agent workloads",
+    "ai_role_explanation": "The candidate uses AI coding agents daily and is expected to extend the model layer to agent workloads, so ai_enabler by the tie-breaker.",
+    "testing_framing": "structure, layering, testing, performance",
+    "testing_framing_explanation": "Testing of the dbt project is part of what the candidate owns.",
+    "loss_aversion_framing": "We don't publish figures we can't reconcile or trust.",
+    "loss_aversion_framing_explanation": "Trust in published numbers matters but the role is framed around modelling speed and definitions, so moderate.",
+    "greenfield_vs_fix": "We can land data faster than we can model it.",
+    "greenfield_vs_fix_explanation": "The job is to scale an existing dbt project to more domains faster.",
+    "language_gate": "Swedish, Finnish or Norwegian",
+    "urgency": "That gap is the biggest constraint on the company right now",
+    "work_arrangement": "Stockholm or Remote Sweden",
+    "loss_aversion": "Numbers that leave the building come from the data platform, not from source systems. We don't publish figures we can't reconcile or trust.",
+    "ats_keywords": [
+      "dbt in production",
+      "BigQuery",
+      "Lightdash",
+      "semantic layer",
+      "Git and CI",
+      "AI coding agents",
+      "Claude Code",
+      "Cursor",
+      "modelling standards",
+      "metrics layer",
+      "attribution",
+      "Head of Data"
+    ]
+  }
+}

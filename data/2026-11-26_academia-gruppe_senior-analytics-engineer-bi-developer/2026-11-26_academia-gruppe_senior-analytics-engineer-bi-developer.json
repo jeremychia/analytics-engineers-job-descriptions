@@ -1,0 +1,157 @@
+{
+  "jd_id": "2026-11-26_academia-gruppe_senior-analytics-engineer-bi-developer",
+  "company": "Academia Gruppe",
+  "role": "(Senior) Analytics Engineer / BI Developer (m/w/d)",
+  "job_location": "München",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "finance",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "greenfield",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 6,
+  "data_team_maturity": "early",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "German"
+  ],
+  "jd_language": "de",
+  "ai_written": {
+    "score": 39.4,
+    "spread": 29.8,
+    "measures": {
+      "marker_vocab": {
+        "raw": 5.597,
+        "score": 30.0
+      },
+      "stock_phrases": {
+        "raw": 3.731,
+        "score": 74.6
+      },
+      "structure": {
+        "raw": 0.04,
+        "score": 8.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.54,
+        "score": 46.7
+      },
+      "burstiness": {
+        "raw": 1.109,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 7.09,
+        "score": 76.8
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "personio",
+  "ats_job_id": "2901562",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": true,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Python"
+  ],
+  "responsibilities": [
+    "Mitaufbau und anschließende Verantwortung für unsere Group Data Platform als zentrale Basis für Management-Reporting und Steuerung",
+    "Modellierung und Pflege von Datenmodellen, Kennzahlenlogik und Dimensionen (z. B. Segmente, Peer-Gruppen, Like-for-like) auf Basis unserer Konsolidierungsdaten aus LucaNet sowie weiterer Quellsysteme",
+    "Entwicklung und Weiterentwicklung von Reports und Dashboards für Geschäftsführung, Finance, Strategie und Standorte",
+    "Sicherstellung von Datenqualität, Nachvollziehbarkeit und Dokumentation entlang der gesamten Datenstrecke",
+    "Zentraler interner Ansprechpartner für unseren externen Umsetzungspartner, inklusive Steuerung von Anforderungen und Abnahmen",
+    "Enge Zusammenarbeit mit Finance, Controlling und Geschäftsführung sowie Übersetzung fachlicher Fragestellungen in belastbare technische Datenlösungen",
+    "Einsatz und Weiterentwicklung KI-gestützter Analysen und Automatisierungen",
+    "Monat 1–3: Du lernst Plattform, Datenquellen und Kennzahlenlogik kennen und baust gemeinsam mit unserem Umsetzungspartner am Erst-Setup mit.",
+    "Monat 4–6: Du übernimmst schrittweise Betrieb und Weiterentwicklung, steuerst Anforderungen und Abnahmen und setzt erste eigene Auswertungen um.",
+    "Ab Monat 7: Du verantwortest die Plattform eigenständig, bindest weitere Datenquellen und KPIs an und entwickelst die Roadmap gemeinsam mit der Geschäftsführung weiter."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://academia-holding-gmbh.jobs.personio.de/job/2901562?language=de",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4493903299/",
+  "evidence": {
+    "velocity_vs_rigour": "Sicherstellung von Datenqualität, Nachvollziehbarkeit und Dokumentation entlang der gesamten Datenstrecke",
+    "velocity_vs_rigour_explanation": "Data quality, traceability and documentation lead the work; 'Agilität' appears only in the benefits.",
+    "domain_risk": "auf Basis unserer Konsolidierungsdaten aus LucaNet",
+    "domain_risk_explanation": "The platform is built on financial consolidation data for management reporting to Finance and Controlling, so high.",
+    "collaboration_width": "Geschäftsführung; Finance; Strategie; Standorte; Controlling; externen Umsetzungspartner",
+    "data_team_maturity": "bauen gerade unsere zentrale Group Data Platform auf",
+    "data_team_maturity_explanation": "The group is building its first central data platform with an external partner, and the hire takes it over, so early.",
+    "jd_authorship": "Modellierung und Pflege von Datenmodellen, Kennzahlenlogik und Dimensionen (z. B. Segmente, Peer-Gruppen, Like-for-like) auf Basis unserer Konsolidierungsdaten aus LucaNet",
+    "jd_authorship_explanation": "Bullets name LucaNet, specific dimensions and a month-by-month plan, so the job is concrete.",
+    "stakeholder_orientation": "Enge Zusammenarbeit mit Finance, Controlling und Geschäftsführung",
+    "stakeholder_orientation_explanation": "The primary audience is Finance, Controlling and management reporting.",
+    "autonomy_level": "Du verantwortest die Plattform eigenständig",
+    "autonomy_level_explanation": "The hire owns the platform and shapes the roadmap with management, so strategic.",
+    "ai_role": "Einsatz und Weiterentwicklung KI-gestützter Analysen und Automatisierungen",
+    "ai_role_explanation": "The candidate is expected to use and develop AI-supported analyses and automations in their own work.",
+    "testing_framing": "Sicherstellung von Datenqualität, Nachvollziehbarkeit und Dokumentation",
+    "testing_framing_explanation": "Data quality and traceability are a responsibility the candidate ensures.",
+    "loss_aversion_framing": "belastbare technische Datenlösungen",
+    "loss_aversion_framing_explanation": "Reliable, traceable figures matter for management reporting, but the posting is framed around building, so moderate.",
+    "greenfield_vs_fix": "Mitaufbau und anschließende Verantwortung für unsere Group Data Platform",
+    "greenfield_vs_fix_explanation": "The hire co-builds a new group data platform from its first setup.",
+    "language_gate": "Verhandlungssichere Deutsch- und gute Englischkenntnisse",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "die Möglichkeit zum Homeoffice",
+    "loss_aversion": "Sicherstellung von Datenqualität, Nachvollziehbarkeit und Dokumentation entlang der gesamten Datenstrecke",
+    "ats_keywords": [
+      "Analytics Engineer",
+      "BI Developer",
+      "Group Data Platform",
+      "Management-Reporting",
+      "LucaNet",
+      "Kennzahlenlogik",
+      "Power BI",
+      "SQL",
+      "Python",
+      "Datenmodellierung",
+      "Controlling",
+      "Gesundheitswesen"
+    ]
+  }
+}
