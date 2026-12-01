@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-29_amazon_business-intelligence-engineer-ii-amazon-freight",
+  "company": "Amazon",
+  "role": "Business Intelligence Engineer II, Amazon Freight",
+  "job_location": "Bellevue, WA",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": 99500,
+  "salary_max": 160000,
+  "salary_currency": "USD",
+  "salary_period": "annual",
+  "jd_authorship": "recruiter",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "execution",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 47.7,
+    "spread": 42.4,
+    "measures": {
+      "marker_vocab": {
+        "raw": 10.836,
+        "score": 73.6
+      },
+      "stock_phrases": {
+        "raw": 4.644,
+        "score": 92.9
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.275,
+        "score": 100.0
+      },
+      "burstiness": {
+        "raw": 1.742,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 12.229,
+        "score": 19.7
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "amazon_jobs",
+  "ats_job_id": "10451992",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": true,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": true,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "Python",
+    "Redshift"
+  ],
+  "preferred_tools": [
+    "Tableau"
+  ],
+  "responsibilities": [
+    "Generate insightful analysis, reporting, and data visualizations to answer critical business questions, proactively identify notable trends, and communicate business performance",
+    "Translate data into actionable insights for stakeholders while proactively identifying new areas of opportunity to drive further improvements",
+    "Apply expertise in data mining and modeling leveraging multiple data sources to uncover unique insights, identify key performance drivers, and build predictive models",
+    "Work backwards from your end-customer to define, design, and execute each work item with an emphasis on improved metrics, productivity, and efficiency",
+    "Recognize and adopt best practices in reporting and analysis: data integrity, test design, analysis, validation, and documentation"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.amazon.jobs/en/jobs/10451992/business-intelligence-engineer-ii-amazon-freight",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4488469404/",
+  "evidence": {
+    "velocity_vs_rigour": "Recognize and adopt best practices in reporting and analysis: data integrity, test design, analysis, validation, and documentation",
+    "velocity_vs_rigour_explanation": "the only process language is about \"data integrity, test design, analysis, validation\"; the startup framing is about ambiguity, not shipping speed, so it reads as rigour.",
+    "domain_risk": "communicate business performance",
+    "domain_risk_explanation": "insights feed business decisions for a freight business with no financial reporting or regulatory language, so \"communicate business performance\" puts it at moderate.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "build and scale a new and growing business",
+    "data_team_maturity_explanation": "the business is new (\"build and scale a new and growing business\") but sits inside Amazon's existing data stack (Redshift, Quicksight), so mid.",
+    "jd_authorship": "Translate data into actionable insights for stakeholders",
+    "jd_authorship_explanation": "responsibilities are Amazon's standard BIE template, e.g. \"Translate data into actionable insights for stakeholders\", with no freight-specific detail.",
+    "stakeholder_orientation": "answer critical business questions, proactively identify notable trends, and communicate business performance",
+    "stakeholder_orientation_explanation": "the audience is the freight business itself, reporting \"business performance\" for a customer-facing transportation offering.",
+    "autonomy_level": "execute each work item",
+    "autonomy_level_explanation": "the role delivers analysis and reporting on business questions (\"execute each work item\") rather than setting data direction.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "no AI tools or AI data work are mentioned.",
+    "testing_framing": "Recognize and adopt best practices in reporting and analysis: data integrity, test design",
+    "testing_framing_explanation": "data integrity and validation sit in the responsibilities as practices the candidate adopts, so responsibility, though weakly.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "framed in insight and growth terms with no risk or reliability language.",
+    "greenfield_vs_fix": "enjoys building a new business",
+    "greenfield_vs_fix_explanation": "the business is new but the work is reporting and modelling on existing Amazon data sources, so mixed.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "Business Intelligence Engineer",
+      "data visualizations",
+      "data mining and modeling",
+      "predictive models",
+      "Redshift",
+      "Tableau",
+      "Quicksight",
+      "data modeling, warehousing and building ETL pipelines",
+      "SQL",
+      "Python",
+      "R, SAS and Matlab",
+      "Excel"
+    ]
+  }
+}

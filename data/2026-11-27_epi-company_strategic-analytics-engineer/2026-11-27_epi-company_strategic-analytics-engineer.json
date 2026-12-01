@@ -1,0 +1,158 @@
+{
+  "jd_id": "2026-11-27_epi-company_strategic-analytics-engineer",
+  "company": "EPI Company",
+  "role": "Strategic Analytics Engineer – Remote-First",
+  "job_location": "Remote-first (Paris, France; Brussels, Belgium; Berlin, Germany; Madrid, Spain)",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "strategic",
+  "ai_role": "none",
+  "testing_framing": "tool_listed",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "greenfield",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 4,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "remote",
+  "language_gate_type": "soft",
+  "language_gate_languages": [
+    "French",
+    "German",
+    "Dutch"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 44.4,
+    "spread": 37.2,
+    "measures": {
+      "marker_vocab": {
+        "raw": 4.525,
+        "score": 21.0
+      },
+      "stock_phrases": {
+        "raw": 4.525,
+        "score": 90.5
+      },
+      "structure": {
+        "raw": 0.02,
+        "score": 3.9
+      },
+      "bullet_symmetry": {
+        "raw": 0.434,
+        "score": 70.1
+      },
+      "burstiness": {
+        "raw": 0.768,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 6.697,
+        "score": 81.1
+      }
+    }
+  },
+  "interview_stages": 4,
+  "ats_platform": "teamtailor",
+  "ats_job_id": "8783909",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": true,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "Python"
+  ],
+  "preferred_tools": [
+    "Databricks",
+    "Tableau"
+  ],
+  "responsibilities": [
+    "Architect and build trusted, production-grade analytics data models, transforming complex data into clean, reusable dimensions, facts and semantic layers.",
+    "Partner directly with senior stakeholders to translate ambiguous business challenges into rigorous analytical frameworks, metric trees and automated reporting.",
+    "Lead executive decision-support analytics, building board-ready dashboards, data packs and automated alerting that reveal underlying business and product dynamics.",
+    "Champion metric governance and standardization, driving company definitions, canonical business logic and lineage to eliminate discrepancies across teams.",
+    "Conduct deep-dive strategic and diagnostic analyses, identifying growth drivers, payment lifecycle funnels, user adoption patterns and performance shifts.",
+    "Develop lightweight forecasting and predictive models, such as volume projections, seasonality estimation and spend trajectories, to support planning and forecasting initiatives.",
+    "Bridge the gap between the core data team and business stakeholders, setting best practices for data-driven decision-making and reusable self-service analytics.",
+    "Synthesize findings into clear executive narratives, recommendations and documentation that help the business make better decisions faster."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://careers.epicompany.eu/jobs/8783909-strategic-analytics-engineer-remote-first",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4495093205/",
+  "evidence": {
+    "velocity_vs_rigour": "Build trusted, production-grade analytical data models",
+    "velocity_vs_rigour_explanation": "trusted, governed and production-grade work dominates, with one 'decisions faster' as the only speed phrase, so rigour.",
+    "domain_risk": "in a regulated, high-trust environment",
+    "domain_risk_explanation": "a payments company describing a 'regulated, high-trust environment' with board-level reporting is high risk.",
+    "collaboration_width": "Analytics Engineers; Data Analysts; Data Engineering; CEO Office",
+    "data_team_maturity": "Shape metric governance, canonical business logic and self-service analytics standards in a growing European payment system",
+    "data_team_maturity_explanation": "a Data & Analytics team with several roles and a Databricks/dbt stack exists and is growing, so mid.",
+    "jd_authorship": "Develop lightweight forecasting and predictive models, such as volume projections, seasonality estimation and spend trajectories",
+    "jd_authorship_explanation": "duties name concrete methods and outputs (metric trees, data packs, seasonality estimation), so a hiring manager wrote them.",
+    "stakeholder_orientation": "help senior leaders understand business performance, product adoption, transaction volume, spend dynamics and payment lifecycle health",
+    "stakeholder_orientation_explanation": "the audience is senior leaders and the CEO Office, across business performance and product adoption with equal weight, so mixed.",
+    "autonomy_level": "owning end-to-end analytical initiatives from the data model layer through to automated reporting",
+    "autonomy_level_explanation": "the role architects, leads and champions governance with 'a high degree of autonomy', so strategic.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "the posting asks for no AI tool use or AI data work.",
+    "testing_framing": "dbt for modular models, incremental strategies, testing, documentation and dependency management",
+    "testing_framing_explanation": "testing appears in the stack list and data quality frameworks as a secondary skill, with no ownership verb, so tool_listed.",
+    "loss_aversion_framing": "Build trusted, production-grade analytical data models...to eliminate discrepancies across teams",
+    "loss_aversion_framing_explanation": "trust in executive numbers in a regulated setting frames the role from its summary onward, so high.",
+    "greenfield_vs_fix": "Architect and build trusted, production-grade analytics data models",
+    "greenfield_vs_fix_explanation": "the dominant verbs are architect, build and develop, so greenfield.",
+    "language_gate": "French, German, Dutch or other European languages.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "we embrace a remote-first culture, enabling our teams to work remotely from the country where they are based",
+    "loss_aversion": "'Champion metric governance and standardization, driving company definitions, canonical business logic and lineage to eliminate discrepancies across teams.' frames the role around trusted executive numbers.",
+    "ats_keywords": [
+      "metric governance",
+      "semantic layers",
+      "metric trees",
+      "board-ready dashboards",
+      "Unity Catalog",
+      "Databricks lakehouse platform",
+      "canonical business logic",
+      "self-service analytics",
+      "executive narratives",
+      "payment lifecycle"
+    ]
+  }
+}

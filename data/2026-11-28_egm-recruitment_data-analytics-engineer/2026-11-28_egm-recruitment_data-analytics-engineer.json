@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-28_egm-recruitment_data-analytics-engineer",
+  "company": "EGM Recruitment",
+  "role": "Data Analytics Engineer",
+  "job_location": "Adelaide, South Australia, Australia",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "execution",
+  "ai_role": "none",
+  "testing_framing": "absent",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 32.0,
+    "spread": 45.0,
+    "measures": {
+      "marker_vocab": {
+        "raw": 2.137,
+        "score": 1.1
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.291,
+        "score": 100.0
+      },
+      "burstiness": {
+        "raw": 0.431,
+        "score": 91.1
+      },
+      "specificity": {
+        "raw": 14.53,
+        "score": 0.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "linkedin",
+  "ats_job_id": "4495347630",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": true,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": true,
+  "has_power_bi": true,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": true,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Snowflake"
+  ],
+  "responsibilities": [
+    "Implement data ingestion, maintain data pipelines and build complex data transformations in Snowflake using dbt.",
+    "Model and transform raw data so it is ready for analytics and easy for end users to explore.",
+    "Look after the data pipeline day to day, including new fields, changes and requests from the business.",
+    "Build and maintain Power BI reports from clean data layers and semantic models, with training provided where needed.",
+    "Collaborate with business stakeholders to understand data challenges, document requirements and deliver reports or data solutions.",
+    "Analyse data for trends, patterns and run analytical experiments to help solve business problems.",
+    "Follow coding standards, compliance guidance and maintain data documentation.",
+    "Provide training to business stakeholders on data exploration, visualisation and report usage."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.linkedin.com/jobs/view/4495347630/",
+  "evidence": {
+    "velocity_vs_rigour": "making sure complex datasets are structured, accurate and actionable",
+    "velocity_vs_rigour_explanation": "accuracy, coding standards and compliance guidance appear with no speed language, so rigour.",
+    "domain_risk": "the anti-fraud technology that helps protect their funding",
+    "domain_risk_explanation": "the business manages disability scheme funding, but the duties are internal reporting with only a passing \"compliance guidance\", so moderate.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "Having moved off its legacy systems, the business is now well placed to scale its data capability",
+    "data_team_maturity_explanation": "a data and analytics function and platform owner already exist and the business is now scaling it, so mid.",
+    "jd_authorship": "Look after the data pipeline day to day, including new fields, changes and requests from the business.",
+    "jd_authorship_explanation": "bullets describe concrete daily work in Snowflake, dbt and Power BI, so a reader can picture a Tuesday morning.",
+    "stakeholder_orientation": "Model and transform raw data so it is ready for analytics and easy for end users to explore.",
+    "stakeholder_orientation_explanation": "the main output is a clean, explorable data layer and reports for business users, so internal_data.",
+    "autonomy_level": "You will report directly to the Data Analytics Platform Owner and be supported with training and hands-on guidance",
+    "autonomy_level_explanation": "the role delivers pipelines and reports under a platform owner with guidance, so execution.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "the posting names no AI tools or AI-facing data work.",
+    "testing_framing": "No testing or data quality signal.",
+    "testing_framing_explanation": "accuracy is a stated aim but no testing, observability or data quality practice is named.",
+    "loss_aversion_framing": "Look after the data pipeline day to day",
+    "loss_aversion_framing_explanation": "the risk is keeping pipelines running and accurate, an operational concern secondary to delivery, so moderate.",
+    "greenfield_vs_fix": "responsible for expanding and optimising MPMG data",
+    "greenfield_vs_fix_explanation": "the platform exists after a migration and the role expands and optimises it, so fix_scale.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "Follow coding standards, compliance guidance and maintain data documentation.",
+    "ats_keywords": [
+      "Data Analytics Engineer",
+      "Snowflake using dbt",
+      "Power BI reports",
+      "semantic models",
+      "star schema",
+      "Azure Data Factory",
+      "Snowflake Semantic Views",
+      "Azure Analysis Services",
+      "DAX",
+      "SSRS",
+      "NDIS plan management"
+    ],
+    "ats_lookup": "resolve_ats miss for My Plan Manager (the named employer); myplanmanager.com.au careers page links only to its Seek listings, an aggregator, and web search found no employer posting; EGM Recruitment is the agency, not the hiring company"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "jd_id": "2026-11-28_lichtblick_junior-analytics-engineer-green-energy-markets",
+  "company": "LichtBlick SE",
+  "role": "(Junior) Analytics Engineer (gn)",
+  "job_location": "Hamburg, Germany",
+  "seniority": "junior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "mixed",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "execution",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "German"
+  ],
+  "jd_language": "de",
+  "ai_written": {
+    "score": 19.3,
+    "spread": 36.5,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.08,
+        "score": 16.0
+      },
+      "bullet_symmetry": {
+        "raw": 1.305,
+        "score": 0.0
+      },
+      "burstiness": {
+        "raw": 1.711,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 3.393,
+        "score": 100.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "linkedin",
+  "ats_job_id": "4494168572",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": true,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Snowflake",
+    "dbt",
+    "Airflow",
+    "Python"
+  ],
+  "responsibilities": [
+    "Als Teil des Green Energy Markets-Teams arbeitest du intensiv an den Themen Datenmodellierung, Datenanalyse und Reporting",
+    "Du steigst genau zum richtigen Zeitpunkt ein und unterstützt uns dabei, unsere Datenlandschaft nachhaltig weiterzuentwickeln",
+    "Komplexe Datenmodelle und Tests erstellst du in dbt und bringst dabei dein Verständnis für unterschiedliche Datenmodellierungsprinzipien ein",
+    "Mit SQL verfasst du komplexe Datenbankabfragen und sorgst für eine saubere und nachvollziehbare Datengrundlage",
+    "Daten sind für dich kein Selbstzweck, du behältst immer den Blick auf das Business und den konkreten MehrwertIm engen Austausch mit Stakeholder*innen verstehst du ihre Anforderungen und entwickelst daraus passende, nachvollziehbare Lösungen",
+    "Mit klarer Kommunikation und sinnvoller Dokumentation sorgst du dafür, dass Wissen transparent bleibt und gemeinsam gute Ergebnisse entstehen"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.linkedin.com/jobs/view/4494168572/",
+  "evidence": {
+    "velocity_vs_rigour": "Strukturiertes und sorgfältiges Arbeiten liegt dir, gleichzeitig hast du einen hohen Anspruch an die Qualität deiner Ergebnisse",
+    "velocity_vs_rigour_explanation": "care, quality and a 'saubere und nachvollziehbare Datengrundlage' dominate, with no speed language beyond 'Pragmatismus'.",
+    "domain_risk": "Business Excellence & Reporting: zentrales Team für Requirement Engineering, Reporting, Data Prozess- / Projektmanagement für Green Energy Markets",
+    "domain_risk_explanation": "energy-market reporting informs business decisions, with no financial reporting or regulatory duties named, so moderate.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "unterstützt uns dabei, unsere Datenlandschaft nachhaltig weiterzuentwickeln",
+    "data_team_maturity_explanation": "an existing data landscape is being developed further with dbt, so the function exists and is growing.",
+    "jd_authorship": "Komplexe Datenmodelle und Tests erstellst du in dbt",
+    "jd_authorship_explanation": "one bullet names dbt and tests, but most bullets are generic about business value, communication and documentation.",
+    "stakeholder_orientation": "du behältst immer den Blick auf das Business und den konkreten Mehrwert",
+    "stakeholder_orientation_explanation": "the audience is the Green Energy Markets business unit and its reporting needs.",
+    "autonomy_level": "unterstützt uns dabei",
+    "autonomy_level_explanation": "a junior role that supports the team ('unterstützt uns dabei') and builds models to stakeholder requirements.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "ai appears only in the recruiting-process notice, not in the role.",
+    "testing_framing": "Komplexe Datenmodelle und Tests erstellst du in dbt",
+    "testing_framing_explanation": "writing dbt tests is part of the candidate's own responsibilities.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "the posting is about delivery and business value, with no risk or compliance framing.",
+    "greenfield_vs_fix": "unsere Datenlandschaft nachhaltig weiterzuentwickeln",
+    "greenfield_vs_fix_explanation": "the role develops an existing data landscape further rather than building one from scratch.",
+    "language_gate": "Fließend Englisch und Deutsch in Wort und Schrift? Yes, please!",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Arbeitsmodell: Hybrid mit regelmäßiger Office-Präsenz",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "Datenmodellierung",
+      "Datenanalyse und Reporting",
+      "Tests erstellst du in dbt",
+      "Datenmodellierungsprinzipien",
+      "komplexe Datenbankabfragen",
+      "ELT-Prozessen",
+      "BI-Tools",
+      "Snowflake",
+      "DataVault",
+      "Airflow",
+      "MS Azure",
+      "Green Energy Markets"
+    ],
+    "ats_lookup": "resolve_ats miss; lichtblick.de/karriere/jobs listing and its search show no analytics roles and slug guesses for the junior title 404; web search finds only aggregator copies of the senior green energy markets role. related records: 2026-10-23_lichtblick_senior-analytics-engineer-green-energy-markets (same team, senior level, reworded bullets) and 2026-10-23_lichtblick_analytics-engineer-central-data (different team); this is a separate junior opening."
+  }
+}

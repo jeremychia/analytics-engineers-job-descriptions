@@ -1,0 +1,151 @@
+{
+  "jd_id": "2026-11-28_immoscout24_senior-marketing-analytics-engineer",
+  "company": "ImmoScout24",
+  "role": "Senior Marketing Analytics Engineer (d/m/f)",
+  "job_location": "Berlin",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 49.6,
+    "spread": 36.0,
+    "measures": {
+      "marker_vocab": {
+        "raw": 3.66,
+        "score": 13.8
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.387,
+        "score": 77.4
+      },
+      "bullet_symmetry": {
+        "raw": 0.602,
+        "score": 32.9
+      },
+      "burstiness": {
+        "raw": 0.41,
+        "score": 97.2
+      },
+      "specificity": {
+        "raw": 7.136,
+        "score": 76.3
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "8420662",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": true,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Tableau",
+    "Airflow"
+  ],
+  "responsibilities": [
+    "Build marketing data integrations, models, and reporting datasets. Enable self-service reporting and build or maintain dashboards where needed.",
+    "Own the quality and reliability of solutions in your scope after launch: set quality and freshness expectations, monitor them, investigate failures, lead fixes, and document how others can support them.",
+    "Own technical marketing tracking topics, including platform architecture, conversion setup, custom attributes, and debugging.",
+    "Automate manual marketing processes and make data easier for stakeholders to use independently.",
+    "Work with business and technical stakeholders to clarify needs, manage priorities and timelines, negotiate scope, and improve standards for marketing data and measurement."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.scout24.com/en/career/jobs/8420662?gh_jid=8420662",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4495822315/",
+  "evidence": {
+    "velocity_vs_rigour": "Own the quality and reliability of solutions in your scope after launch",
+    "velocity_vs_rigour_explanation": "quality, freshness, monitoring and reliability language dominates with no speed language, so rigour.",
+    "domain_risk": "help stakeholders make better marketing decisions",
+    "domain_risk_explanation": "marketing measurement for a property marketplace with no financial or regulatory language, so moderate.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "improve the integrations, models, reporting, and tracking",
+    "data_team_maturity_explanation": "the role improves an existing marketing data estate inside a large tech company, so mid.",
+    "jd_authorship": "Own technical marketing tracking topics, including platform architecture, conversion setup, custom attributes, and debugging.",
+    "jd_authorship_explanation": "bullets describe concrete tracking, freshness monitoring and integration work, so hiring manager.",
+    "stakeholder_orientation": "make marketing data reliable, useful, and easy to work with",
+    "stakeholder_orientation_explanation": "the primary audience is marketing, a go-to-market function, so commercial.",
+    "autonomy_level": "Own the quality and reliability of solutions in your scope",
+    "autonomy_level_explanation": "the role owns quality and tracking in its domain while delivering datasets and dashboards for marketing stakeholders, so mixed.",
+    "ai_role": "enabling more automation and self-service with AI-supported tools",
+    "ai_role_explanation": "the candidate uses ai development tools and also builds ai-supported self-service and data access for stakeholders; with both signals the tie-breaker gives ai enabler.",
+    "testing_framing": "set quality and freshness expectations, monitor them, investigate failures",
+    "testing_framing_explanation": "the candidate owns and defines quality and freshness expectations, so responsibility.",
+    "loss_aversion_framing": "investigate failures, lead fixes",
+    "loss_aversion_framing_explanation": "the fear is broken or stale marketing data after launch, an operational reliability concern, so moderate.",
+    "greenfield_vs_fix": "You’ll improve the integrations, models, reporting, and tracking",
+    "greenfield_vs_fix_explanation": "the work improves and automates an existing setup, so fix and scale.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "We offer a hybrid work model with three days of on-site work per week in the office",
+    "loss_aversion": "Experience taking data or analytics solutions into production and remaining accountable for their quality and reliability after launch.",
+    "ats_keywords": [
+      "marketing data integrations",
+      "self-service reporting",
+      "conversion setup",
+      "Google Ads",
+      "Adverity",
+      "Tealium",
+      "Google Tag Manager",
+      "GA4",
+      "AI-supported development",
+      "spec-driven development",
+      "freshness expectations"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-11-28_redcare-pharmacy_senior-analytics-engineer",
+  "company": "Redcare Pharmacy",
+  "role": "Senior Analytics Engineer (m/f/d)",
+  "job_location": "Cologne, Germany",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 80.6,
+    "spread": 14.6,
+    "measures": {
+      "marker_vocab": {
+        "raw": 10.671,
+        "score": 72.3
+      },
+      "stock_phrases": {
+        "raw": 4.573,
+        "score": 91.5
+      },
+      "structure": {
+        "raw": 0.75,
+        "score": 100.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.333,
+        "score": 92.6
+      },
+      "burstiness": {
+        "raw": 0.528,
+        "score": 63.4
+      },
+      "specificity": {
+        "raw": 8.232,
+        "score": 64.1
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "smartrecruiters",
+  "ats_job_id": "744000163680079",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": true,
+  "has_python": true,
+  "has_sql": false,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "Python"
+  ],
+  "preferred_tools": [
+    "Spark",
+    "Databricks",
+    "dbt"
+  ],
+  "responsibilities": [
+    "Shape marketing investment decisions: Develop scalable analytics solutions that help us understand marketing performance, optimise channel spending, and make data-driven budget allocation decisions across digital and offline channels.",
+    "Unlock the value of marketing data: Integrate and transform data from external sources, including Google and Meta, to create reliable datasets that support marketing mix modelling, regional performance analysis, and campaign effectiveness measurement.",
+    "Deepen our understanding of customers: Build analytical models around customer lifetime value (CLV) and marketing attribution, connecting acquisition costs and channel investments to long-term customer value.",
+    "Drive innovation in analytics engineering: Design and improve robust data pipelines and transformation processes, ensuring marketing data is accessible, trustworthy, and ready for advanced analysis.",
+    "Explore smarter ways of working: Bring an agentic-first approach to analytics engineering by identifying opportunities to leverage AI, automation, and modern engineering practices while collaborating closely with marketing teams and Product Managers."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.smartrecruiters.com/Redcare-Pharmacy/744000163680079-senior-analytics-engineer-m-f-d-",
+  "linkedin_url": "https://www.linkedin.com/jobs/view/4493413844/",
+  "evidence": {
+    "velocity_vs_rigour": "ensuring marketing data is accessible, trustworthy, and ready for advanced analysis",
+    "velocity_vs_rigour_explanation": "reliable, robust and trustworthy data are stressed and no speed language appears, so rigour by default.",
+    "domain_risk": "Shape marketing investment decisions",
+    "domain_risk_explanation": "the work informs marketing spend at an e-pharmacy, a business decision without regulatory or financial-reporting consequence.",
+    "collaboration_width": "marketing teams; Product Managers",
+    "data_team_maturity": "Design and improve robust data pipelines and transformation processes",
+    "data_team_maturity_explanation": "existing pipelines are to be improved inside an established data & analytics function, so mid.",
+    "jd_authorship": "Integrate and transform data from external sources, including Google and Meta, to create reliable datasets that support marketing mix modelling",
+    "jd_authorship_explanation": "bullets name concrete sources and methods (Google, Meta, marketing mix modelling, CLV, attribution), so the work is clear.",
+    "stakeholder_orientation": "help us understand marketing performance, optimise channel spending",
+    "stakeholder_orientation_explanation": "the primary audience is marketing, with budget allocation, attribution and campaign measurement at the centre.",
+    "autonomy_level": "Shape marketing investment decisions",
+    "autonomy_level_explanation": "the role shapes and drives analytics approaches ('Drive innovation in analytics engineering') while building datasets that serve the marketing team.",
+    "ai_role": "Bring an agentic-first approach to analytics engineering by identifying opportunities to leverage AI, automation, and modern engineering practices",
+    "ai_role_explanation": "the candidate is expected to use ai and agentic tools to improve their own analytics workflows.",
+    "testing_framing": "ensuring marketing data is accessible, trustworthy",
+    "testing_framing_explanation": "trustworthy data is framed as something the candidate ensures, though no testing tool is named.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "the posting is framed around insight and investment decisions, not risk.",
+    "greenfield_vs_fix": "Design and improve robust data pipelines",
+    "greenfield_vs_fix_explanation": "the role builds new models (CLV, attribution) and improves existing pipelines.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "it may require occasional on-site collaboration at our offices in Berlin or Cologne",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "marketing mix modelling",
+      "customer lifetime value (CLV)",
+      "marketing attribution",
+      "incrementality testing",
+      "Google and Meta",
+      "agentic-first approach",
+      "performance marketing",
+      "budget allocation",
+      "Databricks",
+      "Apache Spark",
+      "dbt",
+      "Python"
+    ]
+  }
+}
