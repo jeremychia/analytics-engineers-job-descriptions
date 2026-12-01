@@ -19,6 +19,7 @@ TOOL_PATTERNS = {
     "has_azure": r"\bazure\b",
     "has_gcp": r"\bgcp\b|google cloud",
     "has_semantic_layer": r"semantic layer|metrics layer|metricflow|dbt semantic|\bcube\.dev\b|\batscale\b",
+    "has_lightdash": r"\blightdash\b",
 }
 TOOL_FIELDS = list(TOOL_PATTERNS)
 

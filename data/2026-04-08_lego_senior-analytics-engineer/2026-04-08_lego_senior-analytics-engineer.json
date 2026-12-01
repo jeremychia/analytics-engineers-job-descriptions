@@ -80,6 +80,7 @@
   "has_azure": false,
   "has_gcp": false,
   "has_semantic_layer": true,
+  "has_lightdash": false,
   "evidence": {
     "velocity_vs_rigour": "Ensure Data Products follow CI/CD standards, adhere to data quality frameworks; include assertion checks and have performance & cost optimization applied.",
     "domain_risk": "highly controlled compliant environment",

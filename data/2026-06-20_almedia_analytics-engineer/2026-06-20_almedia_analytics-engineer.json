@@ -80,6 +80,7 @@
   "has_azure": false,
   "has_gcp": true,
   "has_semantic_layer": false,
+  "has_lightdash": false,
   "evidence": {
     "velocity_vs_rigour": "Apply software engineering practices to analytics code, including version control, testing, and continuous integration.",
     "domain_risk": "ensuring our data is clean, accessible, and ready for analysis",
