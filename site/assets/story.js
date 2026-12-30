@@ -1,5 +1,11 @@
 /* The story page: the headline figures, one figure per chapter from viz.js, and the stage chapter's panels from panels.js. */
 renderHeroQuote(document.getElementById('heroQuote'));
+function keyFindings(slot) {   // one line per chapter: the title of the chapter's first figure that has one, linking to the chapter
+  if (!slot) return;
+  const items = [...document.querySelectorAll('.chapter[id]')].map(chapter => [chapter, chapter.querySelector('.story-fig-title')]).filter(([, title]) => title);
+  if (!items.length) return;
+  slot.innerHTML = `<h2 class="key-findings-head">In short</h2><ol class="key-findings">${items.map(([chapter, title]) => `<li><a href="#${chapter.id}">${title.innerHTML}</a></li>`).join('')}</ol>`;
+}
 (function chapterBar() {   // a reading aid only: the chapter you are in and how far through the story you are
   const chapters = [...document.querySelectorAll('.chapter[id]')].filter(section => section.querySelector('.chapter-num'));
   const start = document.querySelector('.story-figures'), end = document.getElementById('close');
@@ -31,4 +37,5 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
   const source = `Source: ${Site.formatCount(ads.length)} job ads saved ${JDViz.savedSpan(ads)}.`;
   document.querySelectorAll('[data-panel]').forEach(slot => { slot.innerHTML = Panels.renderStory(panels[slot.dataset.panel], ads, source); });
   document.querySelectorAll('[data-takeaway]').forEach(link => { const panel = panels[link.dataset.takeaway]; link.innerHTML = panel.headline ? panel.headline() : panel.takeaway; });
+  keyFindings(document.querySelector('[data-key-findings]'));
 }).catch(error => Site.loadFailed(document.getElementById('main'), error));
