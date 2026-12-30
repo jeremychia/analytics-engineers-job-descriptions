@@ -115,7 +115,7 @@
   const clickable = action => (action ? ` data-act="${escapeHtml(action[0])}" data-v="${escapeHtml(action[1])}" role="button" tabindex="0"` : '');
 
   /* ── charts; each returns { html, table } in the house look ── */
-  const stackedBars = (groups, key, sideNote) => Site.stackedBars(groups, DIMENSION[key], ad => valueOf(ad, key), sideNote);
+  const stackedBars = (groups, key, sideNote, focus) => Site.stackedBars(groups, focus ? Site.focusSplit(DIMENSION[key], focus) : DIMENSION[key], ad => valueOf(ad, key), sideNote);
 
   function rankedBars(items, options = {}) {   // bars on one baseline; a long bar carries its value inside
     const valueText = item => (options.value ? options.value(item) : `${percent(item.count, item.total)}%`);
@@ -381,7 +381,7 @@
       bridge: 'The edges follow the tools. Hold the level fixed, and the stack an ad names still goes with a different kind of job.',
       controls: [{ key: 'field', label: 'Show', options: [['autonomy_level', 'Who sets direction'], ['greenfield_vs_fix', 'Build or fix'], ['ai_role', 'AI ask'], ['data_team_maturity', 'Team stage']], initial: 'autonomy_level' },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
-      build(rows, settings) {
+      build(rows, settings, story) {
         const pool = settings.level === 'all' ? rows : rows.filter(ad => DERIVED.level(ad) === settings.level);
         const groups = groupBy(pool, 'stack'), dimension = DIMENSION[settings.field], lead = dimension.order[0];
         const leadShare = key => { const group = groups.find(item => item.key === key); return group ? [group.items.filter(ad => ad[settings.field] === lead).length, group.items.length] : [0, 0]; };
@@ -393,7 +393,7 @@
           takeaway: `${dimension.name[lead]} appears in ${shareOf(dbt)}% of dbt ads and ${shareOf(powerBi)}% of Power BI ads${atLevel}. ${holds(test) ? 'The stacks go with different jobs, beyond chance.' : 'Under this filter, the gap could be chance.'} It is a pattern in ads, not proof that a tool causes the work.`,
           method: 'Ads are grouped by the modelling and BI tools they name: dbt without Power BI or Fabric, Power BI or Fabric without dbt, both, or neither. Each bar shows how the chosen reading splits inside a group. The test is a χ² test of independence across all four groups; V (Cramér\'s V) measures how strong the link is, from 0 (none) to 1 (total). Picking a level holds seniority fixed, because Power BI ads include more junior and mid roles.',
           tips: { seeker: 'Pick the job by what fills the ad. If you want to set direction and build models, look at the dbt ads first. If you like building reports, the Power BI ads are your market.', manager: 'Name the stack. It tells candidates more about the job than the title does, and it is the first thing they check.' },
-          chart: stackedBars(groups, settings.field),
+          chart: stackedBars(groups, settings.field, null, story && lead),
         };
       },
     },
@@ -593,9 +593,9 @@
       question: 'What changes from one level to the next, and what stays the same?',
       bridge: 'Each ad describes one level, never the path between them. Read across the levels, and the path appears.',
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
-      build(rows, settings) {
+      build(rows, settings, story) {
         const levels = DIMENSION.level.order.map(level => ({ label: DIMENSION.level.name[level], items: rows.filter(ad => DERIVED.level(ad) === level) }));
-        const palette = [COLOUR.accent, COLOUR.amber, COLOUR.green, COLOUR.violet];
+        const palette = story ? [COLOUR.accent, '#5b8def', COLOUR.ink] : [COLOUR.accent, COLOUR.amber, COLOUR.green, COLOUR.violet];   // on the story page the two climbing asks are blue and the flat one is the dark comparison
         const picked = settings.pick.map(key => METRIC_BY_KEY[key]).filter(metric => metric && (!metric.theme || view.themeSets));
         const series = picked.map((metric, i) => ({ name: metric.label, colour: palette[i], points: levels.map(level => measure(level.items, metric)) }));
         const verdicts = series.map(line => {
@@ -795,7 +795,7 @@
     const panel = step.querySelector('.rel-panel'), settings = settingsFor(card);
     const opened = new Set([...panel.querySelectorAll('details[data-keep]')].filter(details => details.open).map(details => details.dataset.keep));
     const focused = panel.contains(document.activeElement) ? { control: document.activeElement.dataset.ctl, value: document.activeElement.dataset.v, caret: document.activeElement.selectionStart } : null;
-    const rows = view.rows(), out = card.build(rows, settings);
+    const rows = view.rows(), out = card.build(rows, settings, story);
     if (story) {
       const chart = out.storyChart || out.chart;
       panel.innerHTML = Site.storyFigure({ headline: out.headline || out.takeaway, chart: chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
