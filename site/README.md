@@ -4,7 +4,7 @@ The public site, built from `site/` into `site/dist` by `scripts/build_site.py`.
 
 ## Build and check
 
-- [ ] Build: `python3 scripts/build_site.py`
+- [ ] Build: `python3 scripts/build_site.py`. It fails on unresolved directives, broken local links, script syntax errors and CSS rules nothing uses.
 - [ ] Serve the build: `python3 scripts/build_site.py --serve 8000`
 - [ ] Check every page renders: `./.venv/bin/python scripts/check_site.py` (needs Playwright in `.venv`; screenshots go to `site/dist-shots`)
 

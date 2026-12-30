@@ -32,10 +32,7 @@
 .null-result strong { color: var(--text); }
 .null-takeaway { font-size: var(--t-sm); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 0.6rem; }
 .null-test { margin-top: 0.6rem; font-size: var(--t-xs); color: var(--muted); }
-.null-apply { margin-top: 0.85rem; padding: 0.7rem 0.85rem; background: #fff; border-radius: var(--r-md); border-left: 3px solid var(--text); font-size: var(--t-xs); color: var(--text); line-height: 1.65; }
-.null-apply b { color: var(--text); }
 .null-takeaway strong { color: var(--text); }
-.null-apply a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* numeric-by-category bar (e.g. median collaboration width per group) */
 .numbar-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; }

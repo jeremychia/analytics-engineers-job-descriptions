@@ -37,7 +37,7 @@
 body { font-family: var(--font-text); background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
 
 /* sans for controls, labels and figures; the serif carries the reading text */
-button, select, input, label, nav, .section-kicker, .skip-link { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+button, select, input, label, nav, .skip-link { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 
 .skip-link {
   position: absolute; top: -48px; left: 1rem; z-index: 9999;
@@ -52,10 +52,7 @@ button, select, input, label, nav, .section-kicker, .skip-link { font-family: va
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: var(--r-sm); }
 
-.section-kicker { font-size: var(--t-xs); font-weight: 600; color: var(--muted); margin-bottom: 0.4rem; }
 /* lead-in between parts of a section */
-.chart-lead { font-size: var(--t-base); color: var(--muted); max-width: var(--measure); line-height: 1.75; margin-top: 2rem; }
-.chart-lead strong { color: var(--text); }
 
 /* ── MASTHEAD AND FOOTER: the same on every page ── */
 .masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 0.8rem 1.5rem; border-bottom: 1px solid var(--border); font-family: var(--font-ui); }
@@ -119,12 +116,7 @@ details.rel-details summary::before { content: '▸'; font-size: var(--t-xs); tr
 details.rel-details[open] summary::before { transform: rotate(90deg); }
 details.rel-details summary:hover { color: var(--text); }
 .rel-details-body { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
-.resume-tip {
-  margin-top: 1rem; padding: 0.85rem 1rem; background: var(--surface); border-radius: var(--r-md);
-  border-left: 3px solid var(--text); font-size: var(--t-sm); color: var(--text);
-}
-.resume-tip b { color: var(--text); }
-.rel-read a, .resume-tip a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.rel-read a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* a 100% bar per group, split by one field's values (Site.stackedBars) */
 .xtab-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; }

@@ -173,9 +173,24 @@ def render(template, page, facts, seen=()):
     return DIRECTIVE.sub(replace, template)
 
 
+# class names a script builds at runtime, such as badge-${it.badge} in toolkit.js
+RUNTIME_CLASS_PREFIXES = ("badge-",)
+
+
+def unused_classes():
+    """CSS classes in site/assets that no page, partial or script mentions."""
+    sources = "".join(path.read_text(encoding="utf-8") for pattern in ("pages/*.html", "partials/*.html", "assets/*.js") for path in SITE.glob(pattern))
+    words = set(re.findall(r"[A-Za-z0-9_-]+", sources))
+    for sheet in sorted((SITE / "assets").glob("*.css")):
+        rules = re.sub(r"/\*.*?\*/|url\([^)]*\)|\d*\.\d+", "", sheet.read_text(encoding="utf-8"), flags=re.S)
+        for name in sorted(set(re.findall(r"\.([A-Za-z_][A-Za-z0-9_-]*)", rules))):
+            if name not in words and not name.startswith(RUNTIME_CLASS_PREFIXES):
+                yield sheet.name, name
+
+
 def check(build_id):
     """Fail the build on what would otherwise only show in a browser."""
-    problems = []
+    problems = [f"{sheet}: .{name} is styled but nothing uses it; delete the rule, or add its prefix to RUNTIME_CLASS_PREFIXES if a script builds it" for sheet, name in unused_classes()]
     for page in DIST.glob("*.html"):
         html = page.read_text(encoding="utf-8")
         if "{%" in html:
