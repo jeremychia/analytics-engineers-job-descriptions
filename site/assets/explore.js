@@ -103,12 +103,12 @@ function buildScatter(data) {
     const rec = charts.scatter.data.datasets[pts[0].datasetIndex].data[pts[0].index].record;
     const ev  = rec.evidence || {};
     Site.showTip(`
-      <div class="tt-company">${rec.company}</div>
-      <div class="tt-role">${rec.role}</div>
+      <div class="tt-company">${Site.escapeHtml(rec.company)}</div>
+      <div class="tt-role">${Site.escapeHtml(rec.role)}</div>
       <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.FIELDS.seniority.name[rec.seniority]||rec.seniority||'—'}</div></div>
       <div class="tt-field"><div class="tt-label">Autonomy</div><div class="tt-quote">${Site.FIELDS.autonomy_level.name[rec.autonomy_level]||rec.autonomy_level||'—'}</div></div>
-      <div class="tt-field"><div class="tt-label">Domain risk</div><div class="tt-quote">${ev.domain_risk||'—'}</div></div>
-      <div class="tt-field"><div class="tt-label">Rigour signal</div><div class="tt-quote">${ev.velocity_vs_rigour||'—'}</div></div>`, e.clientX, e.clientY);
+      <div class="tt-field"><div class="tt-label">Domain risk</div><div class="tt-quote">${Site.escapeHtml(ev.domain_risk||'—')}</div></div>
+      <div class="tt-field"><div class="tt-label">Rigour signal</div><div class="tt-quote">${Site.escapeHtml(ev.velocity_vs_rigour||'—')}</div></div>`, e.clientX, e.clientY);
   };
   canvas.onmouseleave = Site.hideTip;
   document.getElementById('scatterLegend').innerHTML = Site.legend(datasets.map(ds => [ds.label, ds.backgroundColor]));
@@ -153,9 +153,9 @@ function selectOrientation(dataKey, key) {
   container.innerHTML = data.map(d => {
     const ev = d.evidence || {};
     const rawQuote = ev[dataKey] || '';
-    const quote = rawQuote ? highlightKeywords(rawQuote, dataKey, key) : '';
+    const quote = rawQuote ? highlightKeywords(Site.escapeHtml(rawQuote), dataKey, key) : '';
     return `<div class="company-card">
-      <div class="cc-header"><span class="cc-company">${d.company}</span><span class="cc-role">${d.role}</span></div>
+      <div class="cc-header"><span class="cc-company">${Site.escapeHtml(d.company)}</span><span class="cc-role">${Site.escapeHtml(d.role)}</span></div>
       ${quote ? `<div class="cc-quote">${quote}</div>` : ''}
     </div>`;
   }).join('');
@@ -185,7 +185,7 @@ function buildToolCompanyList(tool) {
   document.getElementById('toolPanelTitle').textContent = tool.label;
   document.getElementById('toolPanelCount').textContent = `${yes.length} of ${activeData.length} roles (${tool.pct}%)`;
   document.getElementById('toolCompanyList').innerHTML = yes.length
-    ? yes.map(d => `<div class="company-card"><div class="cc-header"><span class="cc-company">${d.company}</span><span class="cc-role">${d.role}</span></div></div>`).join('')
+    ? yes.map(d => `<div class="company-card"><div class="cc-header"><span class="cc-company">${Site.escapeHtml(d.company)}</span><span class="cc-role">${Site.escapeHtml(d.role)}</span></div></div>`).join('')
     : '<div class="empty-state">None in current filter.</div>';
   const panel = document.getElementById('toolCompanyPanel');
   panel.style.display = 'block';
@@ -269,7 +269,7 @@ function buildSalary(data) {
       const x1 = pct(parseFloat(d.salary_min)), x2 = pct(parseFloat(d.salary_max));
       return `
       <div class="salary-row" data-jd="${d.jd_id}">
-        <div class="salary-row-label"><b>${d.company}</b>${Site.FIELDS.seniority.name[d.seniority]||d.seniority||''}</div>
+        <div class="salary-row-label"><b>${Site.escapeHtml(d.company)}</b>${Site.FIELDS.seniority.name[d.seniority]||d.seniority||''}</div>
         <div class="salary-row-track">
           <div class="salary-range-line" style="left:${x1}%;width:${Math.max(x2-x1,0.5)}%;background:${color}"></div>
           <div class="salary-range-dot" style="left:${x1}%;background:${color}"></div>
@@ -302,8 +302,8 @@ function buildSalary(data) {
     row.addEventListener('mousemove', e => {
       const sym = SALARY_CUR_SYM[rec.salary_currency] || '';
       Site.showTip(`
-        <div class="tt-company">${rec.company}</div>
-        <div class="tt-role">${rec.role}</div>
+        <div class="tt-company">${Site.escapeHtml(rec.company)}</div>
+        <div class="tt-role">${Site.escapeHtml(rec.role)}</div>
         <div class="tt-field"><div class="tt-label">Range</div><div class="tt-quote">${sym}${Number(rec.salary_min).toLocaleString()}–${sym}${Number(rec.salary_max).toLocaleString()} ${rec.salary_currency} / year</div></div>
         <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.FIELDS.seniority.name[rec.seniority]||rec.seniority||'—'}</div></div>`, e.clientX, e.clientY);
     });
@@ -377,7 +377,7 @@ function buildSalaryEstimated(data) {
     const color = e.periodInferred ? '#d97706' : '#3d4452';
     return `
       <div class="salary-row${e.periodInferred ? ' inferred' : ''}" data-jd="${d.jd_id}">
-        <div class="salary-row-label"><b>${d.company}</b>${Site.FIELDS.seniority.name[d.seniority]||d.seniority||''}</div>
+        <div class="salary-row-label"><b>${Site.escapeHtml(d.company)}</b>${Site.FIELDS.seniority.name[d.seniority]||d.seniority||''}</div>
         <div class="salary-row-track">
           <div class="salary-range-line" style="left:${x1}%;width:${Math.max(x2-x1,0.5)}%;background:${color}${e.periodInferred?';opacity:0.75':''}"></div>
           <div class="salary-range-dot" style="left:${x1}%;background:${color}"></div>
@@ -410,8 +410,8 @@ function buildSalaryEstimated(data) {
       if (e.periodInferred) assumptions.push(`No period stated — inferred <b>${e.period}</b> from magnitude`);
       else assumptions.push(`Period stated as <b>${e.period}</b> in the JD`);
       Site.showTip(`
-        <div class="tt-company">${d.company}</div>
-        <div class="tt-role">${d.role}</div>
+        <div class="tt-company">${Site.escapeHtml(d.company)}</div>
+        <div class="tt-role">${Site.escapeHtml(d.role)}</div>
         <div class="tt-field"><div class="tt-label">Original</div><div class="tt-quote">${Number(d.salary_min).toLocaleString()}–${Number(d.salary_max||d.salary_min).toLocaleString()} ${d.salary_currency}${d.salary_period ? ' / '+d.salary_period : ''}</div></div>
         <div class="tt-field"><div class="tt-label">Estimated EUR/annual</div><div class="tt-quote">€${e.lo.toLocaleString()}–€${e.hi.toLocaleString()}</div></div>
         <div class="tt-field"><div class="tt-label">Assumptions</div><div class="tt-quote">${assumptions.join('<br>')}</div></div>
