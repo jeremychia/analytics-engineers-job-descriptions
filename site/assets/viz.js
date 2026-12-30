@@ -121,9 +121,9 @@
     const valueText = item => (options.value ? options.value(item) : `${percent(item.count, item.total)}%`);
     const html = items.map((item, i) => {
       const width = options.width ? options.width(item) : 100 * item.count / (item.total || 1), inside = width > 78;
-      const divider = options.divider && i === options.divider.after ? `<div class="sv-bdivide"><span>${options.divider.text}</span></div>` : '';
+      const divider = options.divider && i === options.divider.after ? `<div class="sv-bdivide">${options.divider.text ? `<span>${options.divider.text}</span>` : ''}</div>` : '';
       const tip = `<b>${valueText(item)}</b> ${escapeHtml(item.label)}<br><span>${item.count} of ${item.total}</span>`;
-      return `${divider}<div class="sv-brow${item.active ? ' sv-active' : ''}${item.core ? ' sv-core' : ''}${item.action ? ' sv-click' : ''}"${clickable(item.action)}${tipAttribute(tip)}>`
+      return `${divider}<div class="sv-brow${item.active ? ' sv-active' : ''}${item.core ? ' sv-core' : ''}${item.rest ? ' sv-rest' : ''}${item.action ? ' sv-click' : ''}"${clickable(item.action)}${tipAttribute(tip)}>`
         + `<div class="sv-blabel">${escapeHtml(item.label)}</div><div class="sv-btrack"><div class="sv-bfill" style="width:${width}%"></div>`
         + `<span class="sv-bval${inside ? ' sv-in' : ''}" style="${inside ? `right:calc(${100 - width}% + 6px)` : `left:calc(${width}% + 6px)`}">${valueText(item)}</span></div></div>`;
     }).join('');
@@ -310,12 +310,16 @@
           profile = dumbbell(items, { name: `"${picked}" ads (${inTitle.length})`, colour: COLOUR.accent }, { name: `All other ads (${others.length})`, colour: COLOUR.grey });
           difference = ` The biggest difference is ${lower(items[0].label)}: ${shareOf(items[0].first)}% of "${escapeHtml(picked)}" ads against ${shareOf(items[0].second)}% of the rest.`;
         }
-        const engineer = byTitle['Analytics Engineer'] || 0;
+        const engineer = byTitle['Analytics Engineer'] || 0, shownTop = ranked.slice(0, 6), rest = rows.length - shownTop.reduce((sum, [, count]) => sum + count, 0);
+        const storyBars = rankedBars([...shownTop.map(([title, count]) => ({ label: title, count, total: rows.length, core: title === 'Analytics Engineer' })),
+          { label: `The other ${formatCount(ranked.length - shownTop.length)} titles`, count: rest, total: rows.length, rest: true }], { divider: { after: shownTop.length, text: '' } });
         return {
+          storyChart: storyBars, storyTips: null,   // the duties figure below it carries the chapter's advice
+          title: engineer ? `One title leads, but ${formatCount(ranked.length)} names are in use` : undefined,
           stat: `${formatCount(rows.length)} ads use ${formatCount(rawTitles)} different titles. With level words and team names removed, ${formatCount(ranked.length)} remain, and "Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads.${difference}`,
           test: view.themeSets ? tallyLine(profile.held, THEMES.length, `kinds of duty differ beyond chance between "${escapeHtml(picked)}" ads and all other ads (two-proportion tests, Holm-corrected)`) : countLine('loading the duties…'),
           takeaway: `Titles bunch on a few names: the top three cover ${percent(topThree, rows.length)}% of ads. But one name covers many jobs${view.themeSets ? `: "${escapeHtml(picked)}" ads differ from the rest on ${plural(profile.held, 'kind')} of duty` : ''}. Pick a title on the left to compare it.`,
-          headline: `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
+          headline: engineer ? `"Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads. The next five titles cover ${percent(shownTop.slice(1).reduce((sum, [, count]) => sum + count, 0), rows.length)}%, and the other ${formatCount(ranked.length - shownTop.length)} share the remaining ${percent(rest, rows.length)}%.` : `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
           method: `Titles are cleaned before counting: anything after a dash, comma, bracket or bar is dropped (team names, places, "m/f/d"), and level words such as senior, junior, lead, staff and principal are removed. The comparison uses the duties read from each ad's list of responsibilities, sorted into ${THEMES.length} kinds of work; each dot is the share of ads that list at least one duty of that kind. Ads without a list of responsibilities are left out of the comparison.`,
           tips: { seeker: 'Search by title to find ads, then read the duties to decide. If the duties lean to dashboards, it is a reporting job whatever the title says.', manager: 'Your title will be read as one of a dozen names. The duties tell a candidate which job it is, so put the defining ones first.' },
           chart: { html: `<div class="sv-two"><div>${subheading('Most common titles, after cleaning. Click one to compare.')}${titleBars.html}</div><div>${subheading('Duties in those ads, against all other ads')}${profile.html}</div></div>`, table: profile.table || titleBars.table },
@@ -806,7 +810,7 @@
     const rows = view.rows(), out = card.build(rows, settings);
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
+      panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, tips: 'storyTips' in out ? out.storyTips : out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
         source: `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
