@@ -29,6 +29,9 @@ DIST = SITE / "dist"
 ANALYSIS = ROOT / "analysis"
 CORPUS = ROOT / "data"
 
+# the published address, for the link-preview tags, which need absolute links
+SITE_URL = "https://jeremychia.github.io/analytics-engineers-job-descriptions/"
+
 # one entry per page: the template in site/pages and what the page says about itself
 PAGES = {
     "index.html": {
@@ -224,9 +227,10 @@ def build():
     for deck in talk.glob("*.html"):
         shutil.copy(deck, DIST / "data_conference_2026" / deck.name)
     data_hash = hashlib.sha256(b"".join(path.read_bytes() for path in sorted((DIST / "data").glob("*.js")))).hexdigest()[:10]
-    facts = facts_for(ads, classification) | {"build_id": data_hash}
+    facts = facts_for(ads, classification) | {"build_id": data_hash, "site_url": SITE_URL}
     for page, own in PAGES.items():
-        html = render((SITE / "pages" / page).read_text(encoding="utf-8"), page, facts | own)
+        page_url = {"page_url": SITE_URL + ("" if page == "index.html" else page)}
+        html = render((SITE / "pages" / page).read_text(encoding="utf-8"), page, facts | own | page_url)
         (DIST / page).write_text(html, encoding="utf-8")
         say(page)
     check(data_hash)
