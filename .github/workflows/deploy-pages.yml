@@ -4,12 +4,12 @@ on:
   push:
     branches: [ main ]
     paths:
-      - 'analysis/index.html'
+      - 'site/**'
+      - 'scripts/build_site.py'
+      - 'scripts/employer_cap.py'
       - 'analysis/data.json'
-      - 'analysis/full-analysis.html'
-      - 'analysis/*.js'
-      - 'analysis/*.css'
       - 'analysis/responsibility_classification.json'
+      - 'analysis/consistency_report.md'
       - 'analysis/data_conference_2026/*.html'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
@@ -33,13 +33,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build site
+        run: python3 scripts/build_site.py
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'analysis'
+          path: 'site/dist'
 
       - name: Deploy to GitHub Pages
         id: deployment
