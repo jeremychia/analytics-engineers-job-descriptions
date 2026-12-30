@@ -175,6 +175,14 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-active .sv-blabel, .sv-active .sv-dlabel { color: var(--accent); }
 .sv-bval { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; color: var(--text); white-space: nowrap; }
 .sv-bval.sv-in { color: #fff; }
+.sv-units { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+.sv-ugrid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; width: min(300px, 100%); }
+.sv-ugrid i { aspect-ratio: 1; border-radius: 2px; }
+.sv-ukey { flex: 1 1 220px; font-family: var(--font-ui); }
+.sv-ukey ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; font-size: var(--t-sm); color: var(--text); }
+.sv-ukey li i { display: inline-block; width: 12px; height: 12px; margin-right: 0.4rem; border-radius: 2px; vertical-align: -1px; }
+.sv-ukey li span, .sv-unote { color: var(--muted); }
+.sv-unote { margin: 0.75rem 0 0; font-size: var(--t-xs); }
 /* two groups compared item by item */
 .sv-dumb { display: flex; flex-direction: column; gap: 0.35rem; }
 .sv-drow { display: grid; grid-template-columns: minmax(140px, 30%) 1fr 44px; align-items: center; gap: 0.75rem; padding: 0.15rem 0.2rem; border-radius: var(--r-sm); }
