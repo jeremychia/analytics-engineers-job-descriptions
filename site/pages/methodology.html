@@ -49,7 +49,7 @@
     <li><b>Europe is the largest share.</b> A region appears once the search reached it, not because hiring is concentrated there.</li>
     <li><b>The regions are a rough match on the location text.</b> Some ads have a location too vague to place, such as a multi-city remote listing; the table below counts them as "Other / unclear". A remote role that requires German can land in "global remote" instead of Berlin, because the match looks for city names.</li>
   </ul>
-  <p>The tests that compare regions use three broad groups of similar size: Europe, APAC and NYC metro. Three effects hold there after checking that the mix of risk and the largest employers don't explain them: language requirements, rigour wording and pay stated. Read every other split by region as a description of what the search found.</p>
+  <p>The tests that compare regions use three broad groups: Europe, APAC and NYC metro. Europe is much the largest, and NYC metro the smallest. Two effects hold there after checking that the mix of risk doesn't explain them: language requirements and pay stated. Rigour wording differs too, but the link is below this site's 0.10 bar for a finding. With at most {% fact employer_cap %} ads per employer, no single employer can drive any of them. Read every other split by region as a description of what the search found.</p>
   <div class="table-wrap"><table class="data-table" id="coverageTable" aria-label="Ads by region"></table></div>
 </section>
 
@@ -63,7 +63,7 @@
       <tr><th scope="row">Team stage</th><td>early, mid, mature</td><td>Early means the data function is still being set up. Mature means several specialised data teams working at scale.</td></tr>
       <tr><th scope="row">Who sets direction</th><td>sets direction, mixed, carries out plans</td><td>The verbs. "Define", "own" and "shape" set direction; "support", "assist" and "deliver" carry out plans.</td></tr>
       <tr><th scope="row">Build or fix</th><td>builds from scratch, mixed, fixes and scales</td><td>The main verb across the infrastructure work: build and establish, or improve, migrate and maintain.</td></tr>
-      <tr><th scope="row">Rigour or velocity</th><td>rigour, mixed, velocity</td><td>Whether the duties stress correctness, testing and governance, or speed and shipping.</td></tr>
+      <tr><th scope="row">Rigour or speed</th><td>rigour, mixed, speed</td><td>Whether the duties stress correctness, testing and governance, or speed and shipping.</td></tr>
       <tr><th scope="row">Domain risk</th><td>low, moderate, high</td><td>High means errors reach financial reporting, regulation or a public product at scale.</td></tr>
       <tr><th scope="row">Who the work serves</th><td>finance, internal data, commercial, product, mixed</td><td>Where the duties place the main audience.</td></tr>
       <tr><th scope="row">Who wrote the ad</th><td>hiring manager, mixed, recruiter</td><td>Whether the duties name tools, scale and methods, or read as boilerplate that fits any data role.</td></tr>
@@ -91,12 +91,12 @@
   <ul class="plain">
     <li><b>Two readings crossed</b> use a χ² test of independence. "Holds beyond chance" means p is below 0.05, and "marginal" means between 0.05 and 0.10.</li>
     <li><b>The strength of a link</b> is Cramér's V, from 0 (none) to 1 (total). Links below 0.10 are treated as too weak to report as findings, even when p is small.</li>
-    <li><b>Small groups are not tested</b>: under 30 ads for a χ² test, under 20 for a test on ranks. Where some expected cell counts fall below 5, the result is marked approximate.</li>
+    <li><b>Small groups are not tested</b>: under 30 ads for a χ² test, under 20 for a test on ranks. Where some expected counts fall below 5, the test line says to read it as a rough guide.</li>
     <li><b>Many comparisons at once</b>, such as 16 kinds of duty, are corrected with the Holm method, because testing many items makes a chance gap more likely somewhere.</li>
     <li><b>Every share has a likely range</b> (95%, Wilson), shown as a band on the line charts and in the tooltips.</li>
     <li><b>Counts</b>, such as partner teams named, use a Kruskal–Wallis test on ranks.</li>
     <li><b>Pairs that travel together</b>, of tools or duties, use lift: how often two appear together, divided by how often they would by chance.</li>
-    <li><b>Confounders.</b> A pattern is checked inside a likely confounding subgroup before it is featured. The data page keeps an example that looked real and failed that check.</li>
+    <li><b>Third factors.</b> Before a pattern is featured, it is checked within the groups most likely to explain it away, such as team stage or risk. The data page keeps an example that looked real and failed that check.</li>
     <li><b>Circular pairings are left out.</b> A duty theme and a classification that look for the same words would only measure one signal twice.</li>
   </ul>
 </section>
