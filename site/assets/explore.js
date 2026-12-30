@@ -198,9 +198,12 @@ function buildToolChart(data) {
   const n = data.length||1;
   sortedTools = TOOLS.map(t=>({...t,pct:Math.round(data.filter(d=>String(d[t.key]).toLowerCase()==='true').length/n*100)}));
   document.getElementById('toolCompanyPanel').style.display = 'none';
-  const dbtPct = sortedTools.find(t=>t.key==='has_dbt')?.pct ?? 0;
+  const shareOf = key => sortedTools.find(t => t.key === key)?.pct ?? 0;
+  const names = (ad, key) => String(ad[key]).toLowerCase() === 'true';
+  const withoutDbt = data.filter(ad => !names(ad, 'has_dbt'));
+  const otherStack = Site.percentWhere(withoutDbt, ad => ['has_databricks', 'has_bigquery', 'has_spark'].some(key => names(ad, key)));
   document.getElementById('stackBody').innerHTML =
-    `SQL and dbt are the baseline. Not knowing either rules you out of most roles. After the core stack, there's a real cliff to niche tools. <strong>${dbtPct}% require dbt — real, but not universal.</strong> A meaningful share of this market runs on Databricks SQL, BigQuery-native pipelines, or Spark-first stacks instead.`;
+    `SQL is named in ${shareOf('has_sql')}% of ads, Python in ${shareOf('has_python')}% and dbt in ${shareOf('has_dbt')}%. <strong>dbt is common, but not universal.</strong> Of the ads that don't name dbt, ${otherStack}% name Databricks, BigQuery or Spark. Naming a tool is not the same as requiring it.`;
 
   const byGroup = {};
   sortedTools.forEach(t => { (byGroup[t.group] = byGroup[t.group] || []).push(t); });
