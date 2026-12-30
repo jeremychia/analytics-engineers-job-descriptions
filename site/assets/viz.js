@@ -94,7 +94,7 @@
   }
   const holds = test => Boolean(test) && test.p < 0.05;
   const strengthWord = effect => (effect >= 0.3 ? 'strong' : effect >= 0.15 ? 'moderate' : effect >= 0.08 ? 'weak' : 'negligible');
-  const countLine = text => `<span class="sig sig-na">a count</span> ${text}`;
+  const countLine = text => `<span class="sig sig-na">note</span> ${text}`;
   const tallyLine = (held, of, text) => `<span class="sig ${held ? 'sig-ok' : 'sig-none'}">${held} of ${of}</span> ${text}`;
 
   /* ── markup; every value from the data goes through escapeHtml ── */
@@ -406,7 +406,7 @@
     {
       id: 'mix', tag: 'Your tools × every ad · coverage', wide: true,
       question: 'Which ads does your set of tools cover, and which tool would open the most new ones?',
-      bridge: 'Put together, the tools an ad names make a mix that is almost never repeated. Here is where your own set lands.',
+      bridge: 'Put together, the tools an ad names often make a mix no other ad shares. Here is where your own set lands.',
       controls: [{ key: 'mine', label: 'Your tools', multiple: true, options: TOOLS.map(([tool]) => [tool, tool]), initial: ['SQL', 'Python', 'dbt'] },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['junior', 'Junior'], ['mid', 'Mid'], ['senior', 'Senior'], ['lead', 'Lead and above']], initial: 'all' }],
       build(rows, settings) {
@@ -495,18 +495,18 @@
       question: 'What does an ad tell you, region by region?',
       bridge: 'Start with what ads tell a candidate at all, region by region.',
       build(rows) {
-        const COLUMNS = [{ label: 'States the pay', test: statesPay }, { label: 'Says where you work', test: ad => ad.work_arrangement && ad.work_arrangement !== 'not_stated' },
-          { label: 'Describes the interview', test: ad => ad.interview_stages != null }, { label: 'Names partner teams', test: ad => ad.collaboration_width > 0 },
-          { label: 'Names a language requirement', test: ad => ad.language_gate_type && ad.language_gate_type !== 'none' }];
+        const COLUMNS = [{ label: 'States the pay', plural: 'state the pay', test: statesPay }, { label: 'Says where you work', plural: 'say where you work', test: ad => ad.work_arrangement && ad.work_arrangement !== 'not_stated' },
+          { label: 'Describes the interview', plural: 'describe the interview', test: ad => ad.interview_stages != null }, { label: 'Names partner teams', plural: 'name partner teams', test: ad => ad.collaboration_width > 0 },
+          { label: 'Names a language requirement', plural: 'name a language requirement', test: ad => ad.language_gate_type && ad.language_gate_type !== 'none' }];
         const regions = regionGroups(rows, 10), groups = [{ label: 'All ads', items: rows }, ...regions];
         const grid = heatGrid(groups.map(group => ({ label: `${group.label} (${group.items.length})` })), COLUMNS, (i, j) => ({ count: groups[i].items.filter(COLUMNS[j].test).length, total: groups[i].items.length }));
         const test = chiSquare(regions.map(region => [region.items.filter(statesPay).length, region.items.filter(ad => !statesPay(ad)).length]));
-        const told = COLUMNS.map(column => ({ label: lower(column.label), share: percent(rows.filter(column.test).length, rows.length) })).sort((a, b) => b.share - a.share);
+        const told = COLUMNS.map(column => ({ label: column.plural, share: percent(rows.filter(column.test).length, rows.length) })).sort((a, b) => b.share - a.share);
         const payByRegion = regions.filter(region => region.items.length >= 30).map(region => [region.label, percent(region.items.filter(statesPay).length, region.items.length)]).sort((a, b) => b[1] - a[1]);
         const nyc = regions.find(region => region.key === 'nyc_metro'), nycPay = nyc && nyc.items.length >= 30 ? percent(nyc.items.filter(statesPay).length, nyc.items.length) : null;
         const lawLine = nycPay != null && nycPay > 2 * percent(rows.filter(statesPay).length, rows.length) ? ` Where the law asks for pay, ads give it: ${nycPay}% of NYC metro ads state a range.` : '';
         return {
-          stat: `${joinList(told.map(item => `${item.share}% ${item.label}`))}.${payByRegion.length > 1 ? ` Among regions with at least 30 ads, pay is stated most in ${escapeHtml(payByRegion[0][0])} (${payByRegion[0][1]}%) and least in ${escapeHtml(payByRegion[payByRegion.length - 1][0])} (${payByRegion[payByRegion.length - 1][1]}%).` : ''}`,
+          stat: `Of all ads, ${joinList(told.map(item => `${item.share}% ${item.label}`))}.${payByRegion.length > 1 ? ` Among regions with at least 30 ads, pay is stated most in ${escapeHtml(payByRegion[0][0])} (${payByRegion[0][1]}%) and least in ${escapeHtml(payByRegion[payByRegion.length - 1][0])} (${payByRegion[payByRegion.length - 1][1]}%).` : ''}`,
           test: significanceLine(test, 'pay stated, by region'),
           takeaway: `An ad asks a lot and tells little. Ads most often ${told[0].label} and ${told[1].label}; few ${told[told.length - 1].label} or ${told[told.length - 2].label}.${lawLine}`,
           method: 'Each column counts ads that state the item at all, however briefly. Pay counts when the ad gives a figure or a range. Interview counts when the ad lists its stages. Partner teams counts when the ad names at least one team you would work with. Regions with fewer than 10 ads under the current filter are left out of the grid but stay in "All ads". The test asks whether the share stating pay differs between regions more than chance allows.',
@@ -626,11 +626,11 @@
         const highest = groups.map(group => [group.label, percent(group.items.filter(isJunior).length, group.items.length), group.items.length]).sort((a, b) => b[1] - a[1])[0];
         const withAll = Object.assign([{ label: 'All ads', items: rows }, ...groups], { label: groups.label });
         return {
-          stat: `${ratio ? `There is 1 junior ad for every ${ratio} at senior level or above (${juniors} against ${formatCount(seniorPlus)}).` : 'No junior ads under this filter.'} Junior ads are ${percent(juniors, rows.length)}% of all ads.${highest ? ` The junior share is highest among ${escapeHtml(lower(highest[0]))} ads (${highest[1]}% of ${highest[2]}).` : ''}`,
+          stat: `${ratio ? `There is 1 junior ad for every ${ratio} at senior level or above (${juniors} against ${formatCount(seniorPlus)}).` : 'No junior ads under this filter.'} Junior ads are ${percent(juniors, rows.length)}% of all ads.${highest ? (test && test.p < 0.05 ? ` The junior share is highest among ${escapeHtml(highest[0])} ads (${highest[1]}% of ${formatCount(highest[2])}).` : ` The junior share is about the same in every group; the highest, ${escapeHtml(highest[0])} at ${highest[1]}% of ${formatCount(highest[2])} ads, is within chance.`) : ''}`,
           test: significanceLine(test, 'junior share differs'),
           takeaway: ratio ? `For every junior ad there are ${ratio} at senior level or above. Today's juniors are the seniors teams will need in five years, and these ads open few doors for them.` : 'No junior ads under this filter.',
           method: 'Level is read from each ad: junior, mid, senior, and lead and above (lead, staff and manager together). The ads come from one person\'s job search, which leans senior, so read the ratio as this snapshot\'s, not the market\'s. The test asks whether the junior share differs between the groups more than chance allows.',
-          tips: { seeker: 'The doors are fewer, not shut. Look where the junior share is highest, and apply to the mid-level ads that ask for little experience.', manager: 'Opening a junior role is the cheapest way to have seniors in five years. If you do, say who will teach the new hire.' },
+          tips: { seeker: 'The doors are fewer, not shut. Apply to the junior ads that exist, and to the mid-level ads that ask for little experience.', manager: 'Opening a junior role is the cheapest way to have seniors in five years. If you do, say who will teach the new hire.' },
           chart: stackedBars(withAll, 'level', group => `junior ${percent(group.items.filter(isJunior).length, group.items.length)}%`),
         };
       },
@@ -702,7 +702,7 @@
         return {
           stat: `${formatCount(rows.length)} ads from ${plural(employers, 'employer')} in ${plural(regions, 'region')}, saved between ${dates.length ? asDay(dates[0]) : '–'} and ${dates.length ? asDay(dates[dates.length - 1]) : '–'}. ${percent(english, rows.length)}% are written in English${languages > 1 ? `; the rest use ${plural(languages - 1, 'other language')}` : ''}. The busiest ${settings.by} was ${busiest ? escapeHtml(busiest.label) : '–'}, with ${busiest ? busiest.items.length : 0} ads.`,
           test: countLine(`no employer has more than ${mostFromOne} ads, so one big hirer cannot tilt a share on its own`),
-          takeaway: 'These ads come from one person\'s job search, mostly in English. Read every share as this snapshot\'s habit, not the whole market\'s size.',
+          takeaway: 'These ads come from one person\'s job search, and most are in English. Read every share as this snapshot\'s habit, not the whole market\'s size.',
           method: 'Each ad was saved from LinkedIn or a company\'s own careers page, then read by a language model against a fixed set of questions: level, team stage, who sets direction, the tools named, the AI ask, what the ad states about pay and work arrangement, and the duties in its list of responsibilities. The search followed one person\'s interests, so senior roles and English-language ads are over-represented, and some regions appear only once a search reached them. Later snapshots can be compared with this one, which is why the dates matter.',
           tips: { seeker: 'Read a share as "what ads I am likely to meet", not as how many jobs exist. Where a region or level has few ads, one posting can swing its numbers.', manager: 'Use these shares to see what candidates are used to reading in ads like yours. They describe habits in ads, not the size of the market.' },
           chart: { html: kpiRow([[formatCount(rows.length), 'ads'], [formatCount(employers), 'employers'], [regions, 'regions'], [languages, 'ad languages'], [`${percent(english, rows.length)}%`, 'written in English']]) + columns.html, table: columns.table },
