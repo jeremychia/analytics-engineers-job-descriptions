@@ -387,7 +387,7 @@
         return {
           title: settings.compare === 'none' ? `${core.length} duties make up the shared core of the job` : undefined,
           headline: settings.compare === 'none' ? `Each appears in ${percent(core[core.length - 1].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads: ${core.slice(0, -1).map(share => lower(share.label)).join(', ')}, and ${lower(core[core.length - 1].label)}.` : undefined,   // the comma before "and" keeps labels that contain "and" apart
-          stat, test, takeaway,
+          stat, test, takeaway, base: { n: withDuties, who: 'those with a list of duties to read' },
           method: `Each ad's list of responsibilities is split into single lines, and each line is matched against ${THEMES.length} kinds of work using fixed phrase lists. A line can match more than one kind. A share is the percentage of ads with at least one matching line. Comparisons use a two-proportion test for each kind of duty, then a Holm correction, because testing ${THEMES.length} kinds at once makes a chance gap more likely somewhere. The quoted lines are spread evenly across the matching lines in the current filter.`,
           tips: { seeker: 'Read an ad\'s duties against this core. If an ad lists only the core, the role is broad. If it leans hard on one edge, such as pipelines or dashboards, that edge is the job.', manager: 'Start from the shared core, then name the edge that makes your role different. Candidates compare your list against every other ad they read.' },
           chart: { html: chart.html, extra: evidence, table: chart.table },
@@ -606,6 +606,7 @@
         const inEach = panels.map(panel => `${panel.ads.length} ${panel.currency} ads`).join(' and ');
         return {
           title: rising ? 'Where ads state the pay, each level up pays more' : undefined,
+          base: { n: panels.reduce((sum, panel) => sum + panel.ads.length, 0), who: 'those giving a yearly range in USD or EUR' },
           headline: panels.map(panel => `In the ${panel.ads.length} ${panel.currency} ads that give a yearly range, the median midpoint is ${medians(panel)}.`).join(' '),
           stat: `${inEach} give a yearly range${nyc ? `; ${nyc} of the USD ads are in NYC metro` : ''}. Junior ads are left out: only ${junior} state a yearly range in these currencies.`,
           test: countLine('these are the few ads that state pay, so read them as examples, not as the market rate'),
@@ -873,7 +874,7 @@
     if (story) {
       const chart = out.storyChart || out.chart;
       panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, tips: 'storyTips' in out ? out.storyTips : out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
-        source: `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });
+        source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
       panel.innerHTML = panelContent({ tag: escapeHtml(card.tag), question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
