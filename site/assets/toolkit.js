@@ -33,6 +33,10 @@ function computeFacts() {
     matureGreen: Site.percentWhere(ALL_DATA.filter(d => d.data_team_maturity === 'mature'), d => d.greenfield_vs_fix === 'greenfield'),
     matureFix: Site.percentWhere(ALL_DATA.filter(d => d.data_team_maturity === 'mature'), d => d.greenfield_vs_fix === 'fix_scale'),
     matureMixed: Site.percentWhere(ALL_DATA.filter(d => d.data_team_maturity === 'mature'), d => d.greenfield_vs_fix === 'mixed'),
+    financeHighRisk: Site.percentWhere(ALL_DATA.filter(d => d.stakeholder_orientation === 'finance'), d => d.domain_risk === 'high'),
+    productHighRisk: Site.percentWhere(ALL_DATA.filter(d => d.stakeholder_orientation === 'product'), d => d.domain_risk === 'high'),
+    mixedDirection: Site.percentWhere(ALL_DATA.filter(d => d.autonomy_level), d => d.autonomy_level === 'mixed'),
+    ownsQuality: Site.percentWhere(ALL_DATA.filter(d => d.testing_framing), d => d.testing_framing === 'responsibility'),
   };
 }
 // static copy marks a computed figure as {{name}}
@@ -70,7 +74,7 @@ function buildHygiene() {
     : `${workStatedPct}% state a policy. The rest say nothing. Don't read silence as "onsite by default" — ask directly, regardless of company stage.`;
   const langNote = region === 'nyc_metro' || region === 'apac'
     ? `${hardLangPct}% require a specific language here. Language requirements in this data are mostly European: ${FACTS.gateEurope}% of European ads require or prefer one, against ${FACTS.gateApac}% in APAC and ${FACTS.gateNyc}% in NYC metro.`
-    : `${hardLangPct}% require fluency in a specific language, not just "a plus." It is a yes-or-no dealbreaker, and the strongest regional pattern in this data, far more common in Europe than in APAC or NYC metro. Check before you spend time on an application.`;
+    : `${hardLangPct}% require fluency in a specific language, not just "a plus." It is a yes-or-no dealbreaker, and one of the clearest regional patterns in this data: far more common in Europe than in APAC or NYC metro. Check before you spend time on an application.`;
 
   const cards = [
     { label: 'Salary stated', stat: salaryPct + '%', bar: salaryPct, note: salaryNote },
@@ -132,7 +136,7 @@ const MOTIVATORS = [
     key: 'autonomy', name: 'Freedom to decide, not just carrying out plans',
     desc: 'You want to set direction, not just deliver against someone else\'s plan.',
     items: [
-      { badge: 'look', text: `A "Senior" title raises the share of roles where you set direction from {{strategicMid}}% of Mid roles to {{strategicSenior}}%. But among Senior roles alone, it's close to a coin flip. Read the verbs: "define/own/shape" versus "support/assist/deliver."`, link: 'full-analysis.html#rel-seniority-autonomy' },
+      { badge: 'look', text: `A "Senior" title raises the share of roles where you set direction from {{strategicMid}}% of Mid roles to {{strategicSenior}}%. But even among Senior roles, fewer than half do. Read the verbs: "define/own/shape" versus "support/assist/deliver."`, link: 'full-analysis.html#rel-seniority-autonomy' },
       { badge: 'look', text: `An ad where one specific project really starts from nothing ("first analytics hire," "from the ground up," "no existing pipeline") is a better sign of freedom than "modernise everything" or the company's stage.`, link: 'full-analysis.html#rel-mission-autonomy' },
       { badge: 'do', text: `Weight the claim by who wrote it. Engineer-written tells: specific tools and scale ("dbt," "Airflow," "1B rows," "multi-terabyte," named platforms). Recruiter-template tells: generic soft language with no specifics ("collaborate," "team player," "passionate," "dynamic," "stakeholder management"). If a templated ad says "you'll own X," confirm it directly — don't take it at face value.`, link: 'full-analysis.html#rel-authorship-autonomy' },
       { badge: 'look', text: `"Must be comfortable with AI coding tools" — look for named tools ("GitHub Copilot," "Cursor," "Claude Code," "AI-assisted coding") — goes with MORE room to set direction in this market, not less. Don't read it as a sign of a junior role.`, link: 'full-analysis.html#rel-ai-autonomy' },
@@ -159,7 +163,7 @@ const MOTIVATORS = [
     key: 'quality', name: 'Quality ownership, not just "quality talk"',
     desc: 'You want data quality to be your named job, not a vibe everyone claims to share.',
     items: [
-      { badge: 'caution', text: `Most ads stress accuracy over speed at every level of risk, but not equally: {{rigourHigh}}% in high-risk fields, {{rigourModerate}}% in moderate and {{rigourLow}}% in low-risk. Either way it tells you the team values correctness, not whether YOU personally own it. Check how the ad talks about testing separately: <b>owns it</b> — "own the quality," "you will define testing standards," "data contracts" as a named responsibility — versus <b>tool listed</b> — "Great Expectations," "Soda," "dbt tests" in a skills list with no ownership verb — versus <b>absent</b> entirely.`, link: 'full-analysis.html#rel-testing-rigour' },
+      { badge: 'caution', text: `Most high- and moderate-risk ads stress accuracy over speed ({{rigourHigh}}% and {{rigourModerate}}%). Low-risk ads split about evenly ({{rigourLow}}%). Either way it tells you the team values correctness, not whether YOU personally own it. Check how the ad talks about testing separately: <b>owns it</b> — "own the quality," "you will define testing standards," "data contracts" as a named responsibility — versus <b>tool listed</b> — "Great Expectations," "Soda," "dbt tests" in a skills list with no ownership verb — versus <b>absent</b> entirely.`, link: 'full-analysis.html#rel-testing-rigour' },
       { badge: 'flag', text: `"You own quality" almost always travels with a named fear — look for "regulatory," "compliance," "audit," "SLOs," "production reliability," "data accuracy has direct business impact." An ad that claims you own quality but names no risk is unusual. Ask directly what "quality" is protecting against.`, link: 'full-analysis.html#rel-testing-fear' },
     ],
   },
@@ -167,8 +171,8 @@ const MOTIVATORS = [
     key: 'stakes', name: 'Work that matters to the people it reaches',
     desc: 'You care who your work actually reaches and affects — not just that it\'s "high stakes."',
     items: [
-      { badge: 'caution', text: `"High-stakes" in these ads in practice means finance and compliance — look for "FP&A," "P&L," "financial reporting," "forecast," "audit," "controllership," "board." Product words ("experiment," "A/B," "funnel," "activation," "growth") are almost never read as high-risk, even when a mistake, such as a bad experiment or a bad growth call, is costly. If business or product impact matters more to you, don't expect the ad's wording to show the stakes.`, link: 'full-analysis.html#rel-domain-stakeholder' },
-      { badge: 'look', text: `Who you serve barely tells you how much you'll decide. Product roles lean towards setting direction and internal data roles towards carrying out plans, but the gap is too small to count. Read the actual verbs, not the label for who you serve.` },
+      { badge: 'caution', text: `"High-stakes" in these ads in practice means finance and compliance — look for "FP&A," "P&L," "financial reporting," "forecast," "audit," "controllership," "board." Product work ("experiment," "A/B," "funnel," "activation," "growth") is read as high-risk far less often: {{productHighRisk}}% of product-facing ads, against {{financeHighRisk}}% of finance-facing ones. That holds even when a mistake, such as a bad experiment or a bad growth call, is costly. If business or product impact matters more to you, don't expect the ad's wording to show the stakes.`, link: 'full-analysis.html#rel-domain-stakeholder' },
+      { badge: 'look', text: `Who you serve barely tells you how much you'll decide. Product roles lean towards setting direction and internal data roles towards carrying out plans, but the link is weak, below this site's bar for a finding. Read the actual verbs, not the label for who you serve.` },
     ],
   },
   {
@@ -216,9 +220,9 @@ const ASSESS = [
       { label: 'Executes a set plan', result: `That's fine to say plainly. Don't dress it up with ownership language ("own," "define," "shape") if it isn't true. Candidates who care about autonomy read those verbs literally, and a mismatch surfaces fast once they're in the role.`, link: 'full-analysis.html#rel-authorship-autonomy',
         sample: `"You'll build against a roadmap the team has already agreed on — this is an execution-focused role, not a direction-setting one, at least for the first year."`,
         why: `Overselling freedom you can't give is how you lose a strong hire in month two, once they realise the roadmap was never theirs to change.` },
-      { label: 'Genuinely mixed', result: `Say which parts are theirs to decide and which aren't. "Mixed" is the most common answer and tells candidates the least. Being specific is rare enough to stand out on its own.`, link: 'full-analysis.html#rel-mission-autonomy',
+      { label: 'Genuinely mixed', result: `Say which parts are theirs to decide and which aren't. "Mixed" is the most common answer ({{mixedDirection}}% of ads) and tells candidates the least. Being specific stands out on its own.`, link: 'full-analysis.html#rel-mission-autonomy',
         sample: `"You'll own how we implement testing standards, but the overall data platform roadmap is set by the Head of Data — you're shaping execution, not the strategic direction."`,
-        why: `"Mixed" is what nearly every posting defaults to when nobody's thought it through — splitting out the actual boundary is rare enough to read as honesty, not hedging.` },
+        why: `"Mixed" is what many postings default to when nobody has thought it through. Splitting out the actual boundary reads as honesty, not hedging.` },
     ],
   },
   {
@@ -249,9 +253,9 @@ const ASSESS = [
     key: 'quality', name: 'Quality ownership',
     question: 'Does this person personally own data quality, or is it a shared team value?',
     options: [
-      { label: 'Personally owns it', result: `Name something concrete they are answerable for ("you own the data contract framework," "you define the testing standards"). "Data quality mindset" appears in nearly every posting and selects for nobody A named personal responsibility is rare, and it's exactly what candidates who care about quality look for.`, link: 'full-analysis.html#rel-testing-rigour',
+      { label: 'Personally owns it', result: `Name something concrete they are answerable for ("you own the data contract framework," "you define the testing standards"). "Data quality mindset" appears in nearly every posting and selects for nobody. {{ownsQuality}}% of ads already make quality the hire's job, so name the part this hire owns. That detail is what candidates who care about quality look for.`, link: 'full-analysis.html#rel-testing-rigour',
         sample: `"You own our data contract framework — defining and enforcing the testing standards every model has to pass before it ships."`,
-        why: `Nearly every posting claims a "quality mindset," so that phrase alone selects for nobody — a named, individual accountability is rare enough to actually catch the candidates who want that job.` },
+        why: `Nearly every posting claims a "quality mindset," so that phrase alone selects for nobody. A concrete thing they answer for is what catches the candidates who want that job.` },
       { label: 'Shared team culture', result: `Don't dress it up as personal ownership — that reads as scope inflation in the interview. Still name what you're protecting against (incidents, compliance, trust), even as a team-level concern.`, link: 'full-analysis.html#rel-testing-fear',
         sample: `"Data quality is a shared team responsibility, not one person's job — we care about it because a bad number reaching the board is expensive to walk back."`,
         why: `Candidates who probe for ownership in the interview will find out it's shared anyway — saying so upfront avoids a mismatch that reads as scope inflation once they're in the room.` },
