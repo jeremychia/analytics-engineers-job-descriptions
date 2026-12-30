@@ -119,14 +119,15 @@
 
   function rankedBars(items, options = {}) {   // bars on one baseline; a long bar carries its value inside
     const valueText = item => (options.value ? options.value(item) : `${percent(item.count, item.total)}%`);
-    const html = items.map(item => {
+    const html = items.map((item, i) => {
       const width = options.width ? options.width(item) : 100 * item.count / (item.total || 1), inside = width > 78;
+      const divider = options.divider && i === options.divider.after ? `<div class="sv-bdivide"><span>${options.divider.text}</span></div>` : '';
       const tip = `<b>${valueText(item)}</b> ${escapeHtml(item.label)}<br><span>${item.count} of ${item.total}</span>`;
-      return `<div class="sv-brow${item.active ? ' sv-active' : ''}${item.action ? ' sv-click' : ''}"${clickable(item.action)}${tipAttribute(tip)}>`
+      return `${divider}<div class="sv-brow${item.active ? ' sv-active' : ''}${item.core ? ' sv-core' : ''}${item.action ? ' sv-click' : ''}"${clickable(item.action)}${tipAttribute(tip)}>`
         + `<div class="sv-blabel">${escapeHtml(item.label)}</div><div class="sv-btrack"><div class="sv-bfill" style="width:${width}%"></div>`
         + `<span class="sv-bval${inside ? ' sv-in' : ''}" style="${inside ? `right:calc(${100 - width}% + 6px)` : `left:calc(${width}% + 6px)`}">${valueText(item)}</span></div></div>`;
     }).join('');
-    return { html: `<div class="sv-bars">${html}</div>`, table: { head: ['', options.valueHead || 'Share', 'Count'], rows: items.map(item => [item.label, valueText(item), `${item.count} of ${item.total}`]) } };
+    return { html: `<div class="sv-bars${options.divider ? ' sv-has-core' : ''}">${html}</div>`, table: { head: ['', options.valueHead || 'Share', 'Count'], rows: items.map(item => [item.label, valueText(item), `${item.count} of ${item.total}`]) } };
   }
 
   function dumbbell(items, first, second) {   // two groups item by item: a dot each, the gap, and whether it holds after Holm
@@ -328,7 +329,8 @@
         };
         let chart, stat, test, takeaway;
         if (settings.compare === 'none') {
-          chart = rankedBars(shares.map(share => ({ label: share.label, count: share.count, total: share.total, active: share.theme === picked, action: ['theme', share.theme] })));
+          chart = rankedBars(shares.map((share, i) => ({ label: share.label, count: share.count, total: share.total, core: i < core.length, active: share.theme === picked, action: ['theme', share.theme] })),
+            { divider: { after: core.length, text: `Above: the shared core, in ${percent(core[core.length - 1].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads. Below: the edges, where jobs differ.` } });
           stat = `${formatCount(withDuties)} ads have a list of duties to read. The four most common kinds appear in ${percent(core[3].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of them, and ${shares.filter(share => 2 * share.count > withDuties).length} of ${THEMES.length} kinds appear in more than half.`;
           test = countLine('one ad can list several kinds of duty, so the shares add up to more than 100%');
           takeaway = `A core of ${joinList(core.map(share => lower(share.label)))} appears in ${percent(core[3].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads. Past that core, each kind of duty appears in fewer ads, and that is where jobs differ.`;

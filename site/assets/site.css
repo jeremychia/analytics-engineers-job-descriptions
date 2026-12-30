@@ -164,6 +164,14 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-btrack { position: relative; height: 20px; background: var(--surface2); border-radius: var(--r-sm); }
 .sv-bfill { height: 100%; background: var(--bar); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
 .sv-active .sv-bfill { background: var(--accent); }
+/* a chart with a marked core: the core in the accent, the rest in a grey that still clears 3:1 on the track */
+.sv-has-core .sv-bfill { background: #80868f; }
+.sv-has-core .sv-core .sv-bfill { background: var(--accent); }
+.sv-has-core .sv-active .sv-bfill { box-shadow: inset 0 0 0 2px var(--text); }
+.sv-story .sv-has-core .sv-active .sv-bfill { box-shadow: none; }
+.sv-story .sv-active .sv-blabel { color: var(--text); }
+.sv-bdivide { position: relative; margin: 0.35rem 0 0.25rem; border-top: 1px dashed var(--control-border); }
+.sv-bdivide span { display: block; padding-top: 0.4rem; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); }
 .sv-active .sv-blabel, .sv-active .sv-dlabel { color: var(--accent); }
 .sv-bval { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; color: var(--text); white-space: nowrap; }
 .sv-bval.sv-in { color: #fff; }
