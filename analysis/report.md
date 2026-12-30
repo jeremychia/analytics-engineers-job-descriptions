@@ -1,7 +1,7 @@
 # Analytics Engineering Job Market, 2026 — JD Analysis
 
 **Prepared:** June 2026. Continuously revised against a growing corpus; last reconciled 1 December 2026. Full collection and revision history in §9.20.
-**Dataset:** 1,526 analytics-engineering/BI/team-lead job descriptions from `data/` (April–November 2026; primarily European, with UK, DACH, Nordics, Benelux and Iberia, a 272-role APAC stratum large enough to compare directly against the European majority, and a 119-role NYC-metro cluster; see §3, §9.5, §9.13). 1,731 ads collected, 1,658 ads analysed: no employer counts for more than 6 ads (§3). The 1,658 include 98 data-engineering and 34 other roles excluded from the analytical cohort. 29 records were added by the batches of 2026-11-27 to 2026-12-01, from LinkedIn sweeps of EMEA, APAC, Seattle and Boston; see §3.
+**Dataset:** 1,526 analytics-engineering/BI/team-lead job descriptions from `data/` (8 April to 1 December 2026; primarily European, with UK, DACH, Nordics, Benelux and Iberia, a 272-role APAC stratum large enough to compare directly against the European majority, and a 119-role NYC-metro cluster; see §3, §9.5, §9.13). 1,731 ads collected, 1,658 ads analysed: no employer counts for more than 6 ads (§3). The 1,658 include 98 data-engineering and 34 other roles excluded from the analytical cohort. 29 records were added by the batches of 2026-11-27 to 2026-12-01, from LinkedIn sweeps of EMEA, APAC, Seattle and Boston; see §3.
 **Responsibility text:** every record carries its responsibilities section captured verbatim from the posting (13,659 bullets across 1,639 of the 1,658 ads analysed), machine-verified against the archived text; see §4.13 and §9.19.
 **Classification:** Layer B codebook applied by one analyst (manual) or by LLM majority vote (3 independent claude-haiku-4-5 runs per JD); full consistency study in `consistency_report.md`.
 **Context source:** dbt Labs "[State of Analytics Engineering](https://www.getdbt.com/resources/state-of-analytics-engineering-2026)" reports, 2023–2026 (2026 edition linked) — used as a foil, not as the primary data.
@@ -11,7 +11,7 @@
 
 **Question.** Analytics-engineering discourse — most visibly the annual dbt Labs *State of Analytics Engineering* survey — describes a field preoccupied with data trust, governance, and rapid AI adoption. That discourse is drawn from practitioners who opt into a vendor's community channels. This document asks a different question of a different population: what do employers actually write down when they are spending money to hire, and where does that diverge from what practitioners report about themselves?
 
-**Data.** 1,731 analytics-engineering, BI, data-engineering and adjacent job descriptions collected April–November 2026, archived verbatim from the original postings. 1,658 ads are analysed, since no employer counts for more than 6. 1,526 of them form the analytical cohort (AE/BI plus team-lead roles); data-engineering and unrelated roles are excluded as a different discourse population. Coverage is opportunistic and primarily European, with an APAC stratum (n=272) and an NYC-metro cluster (n=119) large enough to compare directly rather than merely disclaim.
+**Data.** 1,731 analytics-engineering, BI, data-engineering and adjacent job descriptions collected 8 April to 1 December 2026, archived verbatim from the original postings. 1,658 ads are analysed, since no employer counts for more than 6. 1,526 of them form the analytical cohort (AE/BI plus team-lead roles); data-engineering and unrelated roles are excluded as a different discourse population. Coverage is opportunistic and primarily European, with an APAC stratum (n=272) and an NYC-metro cluster (n=119) large enough to compare directly rather than merely disclaim.
 
 **Method.** Each posting is coded against a ten-dimension behavioural codebook (Layer B) capturing how the role is framed rather than what it is titled — rigour versus velocity orientation, domain risk, team maturity, autonomy, authorship, stakeholder audience, AI expectation, testing framing, and loss-aversion register. Separately, each posting's responsibilities section is captured verbatim and its individual bullets classified against a 16-theme taxonomy, giving a second, independently-derived read on the same corpus (§4.13). Two falsifiable predictions are stated in §4.0 *before* the findings that test them. Relationships are tested with chi-square and reported with effect sizes; every claim is re-tested at each corpus update and significance is not treated as permanent.
 
@@ -58,7 +58,7 @@ These constraints don't make the findings false. They mean the reports should be
 
 ## 3. The dataset
 
-**1,731 job descriptions** collected April–November 2026 across `data/`, deduplicated 2026-07-25 in two passes (§9.6) and again on 2026-10-25 and 2026-10-26 by wording (below), audited and corrected 2026-08-22 (§9.15), and re-founded on responsibility capture 2026-08-30 (§9.19).
+**1,731 job descriptions** collected 8 April to 1 December 2026 across `data/`, deduplicated 2026-07-25 in two passes (§9.6) and again on 2026-10-25 and 2026-10-26 by wording (below), audited and corrected 2026-08-22 (§9.15), and re-founded on responsibility capture 2026-08-30 (§9.19).
 
 **No employer counts for more than 6 ads.** The analysis keeps at most 6 ads from any one employer, so one prolific hirer cannot set the figures. Amazon, Amazon Web Services and Prime Video count as one employer. This leaves out 69 Amazon-group ads, 2 Vinted ads and 2 Accenture ads, which stay in the collection. The 6 ads kept for each employer are spread evenly across its collection dates. So a new ad from a capped employer can change which of its ads are kept. Every figure in this document is computed on the 1,658 ads analysed. The batch entries below count ads as collected.
 
@@ -800,7 +800,7 @@ Salary disclosure is a minority of records and varies by country (German and Nor
 
 ### Longitudinal signal is absent
 
-Every JD was collected within a roughly seven-month window, April to November 2026. Several findings would look different tracked over time: is `ai_role = ai_enabler` growing? Is `testing_framing = responsibility` a recent shift or a stable norm? Is `loss_aversion_framing = high` rising with AI deployment? The corpus structure (dated IDs, archived JD text) supports longitudinal extension; a quarterly re-run against the same codebook would enable trend detection. Without it, every percentage in this document is a snapshot, not a trajectory.
+Every JD was collected within a window of just under eight months, 8 April to 1 December 2026. Several findings would look different tracked over time: is `ai_role = ai_enabler` growing? Is `testing_framing = responsibility` a recent shift or a stable norm? Is `loss_aversion_framing = high` rising with AI deployment? The corpus structure (dated IDs, archived JD text) supports longitudinal extension; a quarterly re-run against the same codebook would enable trend detection. Without it, every percentage in this document is a snapshot, not a trajectory.
 
 ---
 
