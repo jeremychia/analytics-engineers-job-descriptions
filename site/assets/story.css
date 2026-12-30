@@ -46,10 +46,9 @@
 .story .sv-evidence { display: none; }
 
 /* two short lines of advice under a figure */
-.advice { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 1.25rem; }
-.advice p { font-size: var(--t-sm); line-height: 1.65; padding-left: 0.85rem; border-left: 3px solid var(--accent); }
-.advice p + p { border-left-color: var(--amber, #d97706); }
-.advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.2rem; }
+.advice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 2rem; margin-top: 1rem; }
+.advice p { font-size: var(--t-sm); line-height: 1.6; color: var(--muted); }
+.advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--text); margin-bottom: 0.1rem; }
 @media (max-width: 640px) { .advice { grid-template-columns: 1fr; } }
 
 /* more findings in one line each */
