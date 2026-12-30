@@ -185,6 +185,7 @@ window.Site = (function () {
     if (target) { const box = target.getBoundingClientRect(); fromAttribute = true; showTip(target.dataset.tip, box.left + box.width / 2, box.bottom); } else if (fromAttribute) { fromAttribute = false; hideTip(); }
   });
   document.addEventListener('scroll', hideTip, { passive: true });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTip(); });
 
   return {
     COLOUR, EUROPE_REGIONS, REGION_NAME, FIELDS, TIP_LABEL, field, regionGroup,

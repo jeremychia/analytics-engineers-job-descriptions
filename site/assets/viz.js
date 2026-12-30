@@ -94,6 +94,17 @@
   }
   const holds = test => Boolean(test) && test.p < 0.05;
   const strengthWord = effect => (effect >= 0.3 ? 'strong' : effect >= 0.15 ? 'moderate' : effect >= 0.08 ? 'weak' : 'negligible');
+  /* the accent laid over white as a solid colour; a fill too dark for ink and too light for white is deepened until white text reads at 4.5:1 */
+  const luminance = channels => channels.map(channel => channel / 255).map(channel => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)).reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
+  function heatFill(alpha) {
+    let channels;
+    for (let depth = alpha; depth <= 1.0001; depth += 0.01) {
+      channels = [29, 78, 216].map(channel => Math.round(255 - (255 - channel) * depth));
+      const light = luminance(channels);
+      if (light >= 0.235 || light <= 0.18) break;   // ink #1a1d24 clears 4.5:1 above 0.229 and white below 0.183; the margin covers rounding
+    }
+    return '#' + channels.map(channel => channel.toString(16).padStart(2, '0')).join('');
+  }
   const countLine = text => `<span class="sig sig-na">note</span> ${text}`;
   const tallyLine = (held, of, text) => `<span class="sig ${held ? 'sig-ok' : 'sig-none'}">${held} of ${of}</span> ${text}`;
 
@@ -141,17 +152,18 @@
   }
 
   function heatGrid(rowSpecs, columnSpecs, cellFor, options = {}) {   // shares in a grid, darker = higher
-    const head = `<tr><th></th>${columnSpecs.map(column => `<th scope="col"${options.rotate ? ' class="sv-rot"' : ''}><span>${escapeHtml(column.label)}</span></th>`).join('')}`
+    const head = `<tr><td></td>${columnSpecs.map(column => `<th scope="col"${options.rotate ? ' class="sv-rot"' : ''}><span>${escapeHtml(column.label)}</span></th>`).join('')}`
       + `${options.extra ? `<th scope="col">${escapeHtml(options.extra.label)}</th>` : ''}</tr>`;
     const body = rowSpecs.map((row, i) => `<tr><th scope="row">${escapeHtml(row.label)}</th>${columnSpecs.map((column, j) => {
       const cell = cellFor(i, j);
       if (!cell || !cell.total) return '<td class="sv-empty">–</td>';
       const share = 100 * cell.count / cell.total, alpha = Math.min(1, share / 100) * 0.92;
       const tip = cell.tip || `<b>${Math.round(share)}%</b> ${escapeHtml(row.label)} · ${escapeHtml(column.label)}<br><span>${cell.count} of ${cell.total}</span>`;
-      return `<td style="background:rgba(29,78,216,${alpha.toFixed(3)});color:${alpha > 0.45 ? '#fff' : 'var(--text)'}"${cell.self ? ' class="sv-self"' : ''}${tipAttribute(tip)}>${Math.round(share)}</td>`;
+      const fill = heatFill(alpha);
+      return `<td style="background:${fill};color:${Site.textColourOn(fill)}"${cell.self ? ' class="sv-self"' : ''}${tipAttribute(tip)}>${Math.round(share)}</td>`;
     }).join('')}${options.extra ? `<td class="sv-extra">${options.extra.value(i)}</td>` : ''}</tr>`).join('');
     return {
-      html: `<div class="sv-heatwrap"><table class="sv-heat${options.rotate ? ' sv-compact' : ''}">${head}${body}</table></div>${note(options.note || 'Each cell is a share of ads, in percent. Darker means a higher share.')}`,
+      html: `<div class="sv-heatwrap" tabindex="0" role="group" aria-label="Grid of shares, scrolls sideways"><table class="sv-heat${options.rotate ? ' sv-compact' : ''}">${head}${body}</table></div>${note(options.note || 'Each cell is a share of ads, in percent. Darker means a higher share.')}`,
       table: { head: ['', ...columnSpecs.map(column => column.label)], rows: rowSpecs.map((row, i) => [row.label, ...columnSpecs.map((_, j) => {
         const cell = cellFor(i, j);
         return cell && cell.total ? `${percent(cell.count, cell.total)}% (${cell.count}/${cell.total})` : '–';
@@ -740,9 +752,9 @@
   }
   function numbersTable(table) {
     if (!table) return '';
-    const head = table.head.map(cell => `<th>${escapeHtml(cell)}</th>`).join('');
+    const head = table.head.map(cell => (cell ? `<th scope="col">${escapeHtml(cell)}</th>` : '<td></td>')).join('');
     const body = table.rows.map(row => `<tr>${row.map((cell, i) => (i ? `<td>${escapeHtml(cell)}</td>` : `<th scope="row">${escapeHtml(cell)}</th>`)).join('')}</tr>`).join('');
-    return `<div class="sv-tablewrap"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Table of the numbers, scrolls sideways"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
   const numbersHtml = table => (table ? `<details class="rel-details" data-keep="numbers"><summary>Show the numbers</summary><div class="rel-details-body">${numbersTable(table)}</div></details>` : '');
   const settingsFor = card => view.settings[card.id]

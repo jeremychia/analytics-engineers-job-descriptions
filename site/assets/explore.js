@@ -140,7 +140,7 @@ function buildOrientation() {
     `${Site.formatCount(n)} ads. The most common answer is ${labMap[keys[0]]||keys[0]}, at ${Math.round(counts[keys[0]]/n*100)}% (give or take ${moe} points, 95% confidence). Click a wedge or a tab to see the ads.`;
 
   document.getElementById('orientationTabs').innerHTML = keys.map(k => `
-    <button class="drill-toggle" style="text-decoration:none;background:${colMap[k]||'#888'}22;color:${colMap[k]||'#333'};padding:0.3rem 0.7rem;border-radius:var(--r-pill);font-weight:600" data-key="${k}" onclick="selectOrientation('${dataKey}','${k}')">${labMap[k]||k} (${counts[k]})</button>
+    <button class="drill-toggle" style="text-decoration:none;background:${colMap[k]||'#888'}22;color:var(--text);border:1px solid ${colMap[k]||'#888'};padding:0.3rem 0.7rem;border-radius:var(--r-pill);font-weight:600" data-key="${k}" onclick="selectOrientation('${dataKey}','${k}')">${labMap[k]||k} (${counts[k]})</button>
   `).join('');
   if (keys.length) selectOrientation(dataKey, keys[0]);
 }
