@@ -109,6 +109,8 @@
 .close-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .close-card { background: var(--surface); border-radius: var(--r-md); padding: 1.1rem 1.2rem; font-size: var(--t-sm); line-height: 1.7; }
 .close-card b { display: block; font-family: var(--font-ui); margin-bottom: 0.3rem; }
+.close-card { display: flex; flex-direction: column; }
+.close-card a:first-of-type { margin-top: auto; padding-top: 0.75rem; }
 .close-card a { display: block; margin-top: 0.5rem; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
 .about-box { max-width: var(--col); margin: 3rem auto 0; padding: 1.4rem 1.5rem; border-top: 3px solid var(--text); }
 .about-box h2 { font-family: var(--font-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.5rem; }
