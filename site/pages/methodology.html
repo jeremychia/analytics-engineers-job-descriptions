@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head %}
+<link rel="stylesheet" href="{% asset assets/story.css %}">
+</head>
+<body class="page-method">
+{% include masthead %}
+
+<main id="main" tabindex="-1" class="story">
+<header class="story-head story-head-short">
+  <p class="kicker">Methodology</p>
+  <h1>How this was made</h1>
+  <p class="dek">Where the ads come from, how each one was read, how the patterns were tested, and what the numbers cannot tell you.</p>
+  <nav class="jump" aria-label="On this page">
+    <a href="#collected">Collection</a><a href="#coverage">Coverage</a><a href="#reading">Reading</a><a href="#reliability">Reliability</a>
+    <a href="#tests">Tests</a><a href="#salary">Pay</a><a href="#limits">Limits</a><a href="#get-the-data">Data</a>
+  </nav>
+</header>
+
+<section class="chapter chapter-wide" id="at-a-glance">
+  <h2>At a glance</h2>
+  <table class="facts">
+    <tbody>
+      <tr><th scope="row">Ads collected</th><td>{% fact n_collected %}</td></tr>
+      <tr><th scope="row">Ads analysed</th><td>{% fact n_ads %}</td></tr>
+      <tr><th scope="row">Set aside</th><td>{% fact n_set_aside %}, to keep at most {% fact employer_cap %} ads per employer</td></tr>
+      <tr><th scope="row">Employers</th><td>{% fact n_employers %}</td></tr>
+      <tr><th scope="row">Saved</th><td>{% fact first_saved %} to {% fact last_saved %}</td></tr>
+      <tr><th scope="row">Ads with a list of duties read</th><td>{% fact n_with_duties %}</td></tr>
+      <tr><th scope="row">Duty lines read</th><td>{% fact n_bullets %}</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chapter chapter-wide" id="collected">
+  <h2>Where the ads come from</h2>
+  <p>Ads were saved from LinkedIn's public job search and from employers' own careers pages, as they turned up during one person's job search. Each ad's full text is archived next to its record, so every reading can be checked against the words it came from.</p>
+  <p>At most {% fact employer_cap %} ads per employer are kept, spread across the dates they were saved. One large hirer cannot tilt a share on its own. Amazon, AWS and Prime Video count as one employer.</p>
+  <div data-cards="record"></div>
+</section>
+
+<section class="chapter chapter-wide" id="coverage">
+  <h2>Who is in the snapshot, and who isn't</h2>
+  <p>The search followed one person's interests. That shapes the snapshot in four ways.</p>
+  <ul class="plain">
+    <li><b>Senior roles are over-represented.</b> So the ratio of senior to junior ads is this snapshot's, not the market's.</li>
+    <li><b>Most ads are in English.</b> The chart above gives the exact share.</li>
+    <li><b>Europe is the largest share.</b> A region appears once the search reached it, not because hiring is concentrated there.</li>
+    <li><b>The regions are a rough match on the location text.</b> Some ads have a location too vague to place, such as a multi-city remote listing; the table below counts them as "Other / unclear". A remote role that requires German can land in "global remote" instead of Berlin, because the match looks for city names.</li>
+  </ul>
+  <p>The tests that compare regions use three broad groups of similar size: Europe, APAC and NYC metro. Three effects hold there after checking that the mix of risk and the largest employers don't explain them: language requirements, rigour wording and pay stated. Read every other split by region as a description of what the search found.</p>
+  <div class="table-wrap"><table class="data-table" id="coverageTable" aria-label="Ads by region"></table></div>
+</section>
+
+<section class="chapter chapter-wide" id="reading">
+  <h2>How each ad was read</h2>
+  <p>A language model read each ad against a fixed set of questions. Every answer is stored with the quote from the ad that decided it, and each quote is checked against the archived text before the record is saved. The readings and what decides each one:</p>
+  <div class="table-wrap"><table class="data-table">
+    <thead><tr><th scope="col">Reading</th><th scope="col">Values</th><th scope="col">What decides it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Level</th><td>junior, mid, senior, lead, staff, manager</td><td>The level the ad names in its title or text.</td></tr>
+      <tr><th scope="row">Team stage</th><td>early, mid, mature</td><td>Early means the data function is still being set up. Mature means several specialised data teams working at scale.</td></tr>
+      <tr><th scope="row">Who sets direction</th><td>sets direction, mixed, carries out plans</td><td>The verbs. "Define", "own" and "shape" set direction; "support", "assist" and "deliver" carry out plans.</td></tr>
+      <tr><th scope="row">Build or fix</th><td>builds from scratch, mixed, fixes and scales</td><td>The main verb across the infrastructure work: build and establish, or improve, migrate and maintain.</td></tr>
+      <tr><th scope="row">Rigour or velocity</th><td>rigour, mixed, velocity</td><td>Whether the duties stress correctness, testing and governance, or speed and shipping.</td></tr>
+      <tr><th scope="row">Domain risk</th><td>low, moderate, high</td><td>High means errors reach financial reporting, regulation or a public product at scale.</td></tr>
+      <tr><th scope="row">Who the work serves</th><td>finance, internal data, commercial, product, mixed</td><td>Where the duties place the main audience.</td></tr>
+      <tr><th scope="row">Who wrote the ad</th><td>hiring manager, mixed, recruiter</td><td>Whether the duties name tools, scale and methods, or read as boilerplate that fits any data role.</td></tr>
+      <tr><th scope="row">Partner teams named</th><td>a count</td><td>Teams named outright, such as Finance or Product. "Stakeholders" and "the business" don't count.</td></tr>
+      <tr><th scope="row">AI ask</th><td>none, uses AI tools, builds for AI</td><td>What the candidate is expected to do with AI. A company that sells AI doesn't count on its own.</td></tr>
+      <tr><th scope="row">Testing</th><td>owns quality, tool listed, absent</td><td>Whether testing is a duty the candidate owns, a tool in a skills list, or missing.</td></tr>
+      <tr><th scope="row">Fear framing</th><td>none, operational, compliance or trust</td><td>The risk the ad is most worried about, if any.</td></tr>
+      <tr><th scope="row">Where you work</th><td>remote, hybrid, office, not stated</td><td>The work policy the ad states. A city with no policy counts as not stated.</td></tr>
+      <tr><th scope="row">Language</th><td>required, a plus, none named</td><td>Languages other than English only.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Duties are read differently.</b> Each ad's list of responsibilities is copied word for word. Each line is then matched against {% fact n_themes %} kinds of work with fixed phrase lists, not a model. A line can match more than one kind. <b>Tools</b> are read by the classifier, except git, CI/CD, the three clouds, semantic layers and Lightdash, which are a keyword match over the full text. Either way, naming a tool is not the same as requiring it.</p>
+</section>
+
+<section class="chapter chapter-wide" id="reliability">
+  <h2>How reliable the reading is</h2>
+  <p id="consistencyLead">A small check ran the classifier several times on the same ads and compared the answers.</p>
+  <div class="table-wrap"><table class="data-table" id="consistencyTable" aria-label="Agreement between classifier runs"></table></div>
+  <p>Treat the readings with low agreement as rough, especially who wrote the ad and who sets direction. The check is small. A larger one, with people reading a sample by hand and a second model, is the next step. <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/consistency_report.md">The full consistency report</a>.</p>
+</section>
+
+<section class="chapter chapter-wide" id="tests">
+  <h2>How the patterns are tested</h2>
+  <p>Every test reruns in the browser on the ads under the current filters, so a pattern can stop holding under a narrow filter. Under each chart, "The numbers and how they were worked out" gives the test for that chart.</p>
+  <ul class="plain">
+    <li><b>Two readings crossed</b> use a χ² test of independence. "Holds beyond chance" means p is below 0.05, and "marginal" means between 0.05 and 0.10.</li>
+    <li><b>The strength of a link</b> is Cramér's V, from 0 (none) to 1 (total). Links below 0.10 are treated as too weak to report as findings, even when p is small.</li>
+    <li><b>Small groups are not tested</b>: under 30 ads for a χ² test, under 20 for a test on ranks. Where some expected cell counts fall below 5, the result is marked approximate.</li>
+    <li><b>Many comparisons at once</b>, such as 16 kinds of duty, are corrected with the Holm method, because testing many items makes a chance gap more likely somewhere.</li>
+    <li><b>Every share has a likely range</b> (95%, Wilson), shown as a band on the line charts and in the tooltips.</li>
+    <li><b>Counts</b>, such as partner teams named, use a Kruskal–Wallis test on ranks.</li>
+    <li><b>Pairs that travel together</b>, of tools or duties, use lift: how often two appear together, divided by how often they would by chance.</li>
+    <li><b>Confounders.</b> A pattern is checked inside a likely confounding subgroup before it is featured. The data page keeps an example that looked real and failed that check.</li>
+    <li><b>Circular pairings are left out.</b> A duty theme and a classification that look for the same words would only measure one signal twice.</li>
+  </ul>
+</section>
+
+<section class="chapter chapter-wide" id="salary">
+  <h2>How pay is handled</h2>
+  <p>Few ads state the pay, so the pay charts are small. There are two views. The first shows yearly ranges exactly as stated, with nothing converted or guessed. The second puts every stated figure in euros a year. It converts other currencies at fixed rates, not the rate on the day. Where an ad states no pay period, it guesses monthly when the figure is under 12,000 euros. Every guessed figure is marked in that chart.</p>
+</section>
+
+<section class="chapter chapter-wide" id="limits">
+  <h2>What the numbers cannot tell you</h2>
+  <ul class="plain">
+    <li><b>An ad is not a job.</b> Some ads are reposted, some roles are never advertised, and an ad can describe the job the team hopes for.</li>
+    <li><b>A pattern is not a cause.</b> Ads built on dbt asking for different work doesn't mean the tool causes the work.</li>
+    <li><b>One snapshot.</b> The ads cover {% fact saved_span %}. That is too short to claim a trend, and later snapshots are for comparison.</li>
+    <li><b>One searcher.</b> The search shaped which ads exist here. See coverage above.</li>
+    <li><b>Model readings can be wrong.</b> Each answer carries its quote, so any reading can be checked. The data page shows the quotes behind the explorer and the lookup.</li>
+  </ul>
+</section>
+
+<section class="chapter chapter-wide" id="get-the-data">
+  <h2>Get the data</h2>
+  <ul class="plain">
+    <li><a href="data/ads.csv" download>ads.csv</a>: one row per ad, with the main readings. Opens in a spreadsheet.</li>
+    <li><a href="data.json" download>data.json</a>: every record in full, with the quote behind each reading.</li>
+    <li><a href="responsibility_classification.json" download>responsibility_classification.json</a>: every duty line, the kinds of work it matched, and the duty statistics.</li>
+    <li><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions">The source on GitHub</a>: one folder per ad with its archived text, the scripts, and the written <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/report.md">report</a> and <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/paper.md">paper</a>.</li>
+  </ul>
+</section>
+</main>
+
+{% include footer %}
+<script src="{% asset assets/site.js %}"></script>
+<script src="{% asset assets/viz.js %}"></script>
+<script src="{% asset assets/methodology.js %}"></script>
+</body>
+</html>

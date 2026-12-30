@@ -1,0 +1,58 @@
+/* The toolkit page: the basics grid, the checklists and the questions for writing an ad. */
+.hygiene-stat, .hygiene-label, .assess-opt, .check-item-badge { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+/* ── HYGIENE STRIP ── */
+.hygiene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.hygiene-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.1rem 1.25rem; }
+.hygiene-stat { font-size: var(--t-lg); font-weight: 700; color: var(--text); margin-bottom: 0.3rem; line-height: 1; }
+.hygiene-label { font-size: var(--t-xs); font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.hygiene-note { font-size: var(--t-xs); color: var(--muted); line-height: 1.6; }
+
+.sample-text {
+  margin-top: 0.7rem; padding: 0.65rem 0.85rem; background: #fff; border: 1px dashed var(--border);
+  border-radius: var(--r-md); font-size: var(--t-xs); color: var(--text); line-height: 1.6; font-style: italic;
+}
+.sample-text-label { font-size: var(--t-xs); font-weight: 700; color: var(--muted); font-style: normal; display: block; margin-bottom: 0.3rem; }
+
+.why-matters { margin-top: 0.7rem; font-size: var(--t-sm); color: var(--text); line-height: 1.65; }
+.why-matters b { color: var(--text); }
+
+.stat-bar-track { height: 6px; border-radius: var(--r-sm); background: var(--surface2); overflow: hidden; margin-top: 0.55rem; }
+.stat-bar-fill { height: 100%; border-radius: var(--r-sm); background: var(--bar); }
+.stat-bar-fill.warn { background: var(--warn); }
+
+/* ── CHECKLIST CARDS (shared seeker/manager) ── */
+.check-card { border: 1px solid var(--border); border-radius: var(--r-md); margin-bottom: 1.25rem; overflow: hidden; background: #fff; }
+.check-head { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+.check-title { font-size: var(--t-base); font-weight: 700; margin-bottom: 0.3rem; }
+.check-sub { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
+.check-body { padding: 1.1rem 1.5rem 1.3rem; }
+.check-item { display: flex; gap: 0.75rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+.check-item:last-child { border-bottom: none; }
+.check-item-badge {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: var(--r-md); display: flex; align-items: center;
+  justify-content: center; font-size: var(--t-xs); font-weight: 700; margin-top: 0.05rem;
+}
+.badge-look { background: #dcfce7; color: #166534; }
+.badge-caution { background: #fef3c7; color: #92400e; }
+.badge-flag { background: #fee2e2; color: #991b1b; }
+.badge-do { background: #dbeafe; color: #1e40af; }
+.check-item-text { max-width: var(--measure); font-size: var(--t-sm); color: var(--text); line-height: 1.65; }
+.check-item-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; font-size: var(--t-xs); white-space: nowrap; }
+
+/* ── MANAGER SELF-ASSESS ── */
+.assess-card { border: 1px solid var(--border); border-radius: var(--r-md); margin-bottom: 1.25rem; padding: 1.4rem 1.5rem; background: #fff; }
+.assess-title { font-size: var(--t-base); font-weight: 700; margin-bottom: 0.25rem; }
+.assess-question { font-size: var(--t-sm); color: var(--muted); margin-bottom: 1rem; line-height: 1.6; }
+.assess-options { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.assess-opt {
+  padding: 0.45rem 0.9rem; border-radius: var(--r-pill); border: 1.5px solid var(--control-border);
+  background: var(--surface); cursor: pointer; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600;
+  color: var(--text); transition: border-color 0.15s, background-color 0.15s;
+}
+.assess-opt:hover { border-color: var(--accent); }
+.assess-opt.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.assess-result { max-width: var(--measure); display: none; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--r-md); border-left: 3px solid var(--text); font-size: var(--t-sm); color: var(--text); line-height: 1.7; }
+.assess-result.visible { display: block; }
+.assess-result b { color: var(--text); }
+.assess-result .find { display: block; font-size: var(--t-xs); color: var(--muted); margin-top: 0.6rem; }
+.assess-result .find a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

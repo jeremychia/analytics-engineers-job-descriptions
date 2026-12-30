@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head %}
+<link rel="stylesheet" href="{% asset assets/story.css %}">
+<link rel="stylesheet" href="{% asset assets/toolkit.css %}">
+</head>
+<body class="page-toolkit">
+{% include masthead %}
+
+<main id="main" tabindex="-1" class="story">
+<header class="story-head story-head-short">
+  <p class="kicker">Put it to use</p>
+  <h1>Check an ad, write an ad</h1>
+  <p class="dek">What the {% fact n_ads %} ads say, turned into a checklist for reading one and questions for writing one.</p>
+  <nav class="jump" aria-label="On this page"><a href="#check">I'm looking for a role</a><a href="#write">I'm hiring</a></nav>
+</header>
+
+<section class="chapter chapter-wide" id="check">
+  <p class="kicker">For job seekers</p>
+  <h2>Check an ad</h2>
+  <p>Start with the basics an ad should state. A posting can state all six and still be a poor job, but one that skips several at once is telling you something. The figures follow the region you pick.</p>
+  <label class="region-pick">Region <select id="toolkitRegion"><option value="all">All regions</option></select></label>
+  <p class="small-note" id="hygieneSmallN" role="status" style="display:none"></p>
+  <div class="hygiene-grid" id="hygieneGrid"></div>
+
+  <h3 class="part-head">Then read the wording</h3>
+  <p>Wording to look for, and wording to distrust. Each point links to the evidence behind it.</p>
+  <div class="checklist" data-key="building"></div>
+  <div class="checklist" data-key="quality"></div>
+  <div class="checklist" data-key="tooling"></div>
+  <div class="checklist" data-key="stakes"></div>
+  <div class="checklist" data-key="autonomy"></div>
+  <div class="checklist" data-key="growth"></div>
+</section>
+
+<section class="chapter chapter-wide" id="write">
+  <p class="kicker">For hiring managers</p>
+  <h2>Write an ad</h2>
+  <p>A posting that skips these reads as unfinished, and candidates screen for that before they ask whether the role is good. Each comes with sample text.</p>
+  <div id="managerHygieneList"></div>
+
+  <h3 class="part-head">Then answer these about your role</h3>
+  <p>Pick an answer to see what candidates will read into it, and the cheapest fix.</p>
+  <div class="assess" data-key="building"></div>
+  <div class="assess" data-key="quality"></div>
+  <div class="assess" data-key="tooling"></div>
+  <div class="assess" data-key="stakes"></div>
+  <div class="assess" data-key="autonomy"></div>
+  <div class="assess" data-key="growth"></div>
+</section>
+</main>
+
+{% include footer %}
+<script src="{% asset assets/site.js %}"></script>
+<script src="{% asset assets/toolkit.js %}"></script>
+</body>
+</html>
