@@ -596,8 +596,8 @@
           const at = value => `${(100 * value / ceiling).toFixed(2)}%`;
           const ticks = Array.from({ length: ceiling / step + 1 }, (_, i) => i * step);
           const groupsHtml = panel.groups.map(group => `<div class="sv-prow${few(group) ? ' sv-pfew' : ''}"><div class="sv-plabel"><b>${escapeHtml(group.label)}</b><span>${plural(group.items.length, 'ad')} · median ${money(panel.symbol, group.median)}${few(group) ? '<em>too few ads to compare</em>' : ''}</span></div>`
-            + `<div class="sv-ptrack" style="height:${group.items.length * 5 + 4}px">${ticks.map(tick => `<i class="sv-pgrid" style="left:${at(tick)}"></i>`).join('')}`
-            + group.items.map((ad, i) => `<i class="sv-prange" style="left:${at(ad.salary_min)};width:calc(${at(ad.salary_max - ad.salary_min)} + 2px);top:${i * 5 + 2}px"></i>`).join('')
+            + `<div class="sv-ptrack" style="--rows:${group.items.length}">${ticks.map(tick => `<i class="sv-pgrid" style="left:${at(tick)}"></i>`).join('')}`
+            + group.items.map((ad, i) => `<i class="sv-prange" style="left:${at(ad.salary_min)};width:calc(${at(ad.salary_max - ad.salary_min)} + 2px);--row:${i}"></i>`).join('')
             + `<i class="sv-pmedian" style="left:${at(group.median)}"></i></div></div>`).join('');
           const axis = `<div class="sv-prow sv-paxis"><div></div><div class="sv-ptrack">${ticks.map(tick => `<span style="left:${at(tick)}">${money(panel.symbol, tick)}</span>`).join('')}</div></div>`;
           return `<div class="sv-ppanel">${subheading(`${panel.currency} a year · ${panel.ads.length} ads`)}${groupsHtml}${axis}</div>`;

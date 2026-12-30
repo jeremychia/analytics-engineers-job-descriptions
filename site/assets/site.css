@@ -200,13 +200,17 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-plabel span { color: var(--muted); }
 .sv-ptrack { position: relative; }
 .sv-pgrid { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--border); }
-.sv-prange { position: absolute; height: 3px; border-radius: 2px; background: #80868f; }
+.sv-pay { --step: 5px; --line: 3px; }
+.sv-pay .sv-ptrack[style*="--rows"] { height: calc(var(--rows) * var(--step) + 4px); }
+.sv-prange { position: absolute; top: calc(var(--row) * var(--step) + 2px); height: var(--line); border-radius: 2px; background: #80868f; }
+@media (max-width: 600px) { .sv-pay { --step: 3px; --line: 2px; } }
 .sv-pmedian { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
 .sv-pfew .sv-prange { background: #c9ccd2; }
 .sv-pfew .sv-pmedian { background: none; border-left: 2px dashed var(--accent); width: 0; }
 .sv-plabel em { display: block; font-style: italic; color: var(--muted); }
 .sv-paxis .sv-ptrack { height: 14px; }
 .sv-paxis span { position: absolute; transform: translateX(-50%); font-family: var(--font-ui); font-size: 11px; color: var(--muted); }
+.sv-paxis span:last-child { transform: translateX(-100%); }
 .sv-dgap { font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); text-align: right; }
 .sv-dplot .sv-dot { background: var(--control-border); }
 .sv-dplot .sv-dleftover { border-top: 1px solid var(--border); padding-top: 0.4rem; margin-top: 0.3rem; }
