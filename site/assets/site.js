@@ -139,9 +139,9 @@ window.Site = (function () {
     return { ...split, colour: Object.fromEntries(split.order.map(value => [value, value === focus ? COLOUR.accent : STORY_GREYS[others.indexOf(value)] || STORY_GREYS[STORY_GREYS.length - 1]])) };
   }
   const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
-  function panelContent(parts) {   // the inside of a .rel-panel: question, finding and test above; reading on the left, chart on the right
-    return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3><div class="rel-stat">${parts.stat}</div><div class="rel-test">${parts.test}</div></div>`
-      + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-read">${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}`
+  function panelContent(parts) {   // the inside of a .rel-panel: question, the claim, then the numbers and test above; advice on the left, chart on the right
+    return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}<div class="rel-stat">${parts.stat}</div><div class="rel-test">${parts.test}</div></div>`
+      + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-read">`
       + tipsHtml(parts.tips)
       + (parts.method ? `<details class="rel-details" data-keep="method"><summary>How this was worked out</summary><div class="rel-details-body">${parts.method}</div></details>` : '')
       + `</div><div class="rel-viz">${parts.viz}</div></div>`;

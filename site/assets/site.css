@@ -75,7 +75,7 @@ main:focus { outline: none; }
 .rel-head { padding: 1.5rem 1.75rem 1.25rem; border-bottom: 1px solid var(--border); }
 .rel-tag { font-size: var(--t-xs); color: var(--muted); font-weight: 600; margin-bottom: 0.5rem; }
 .rel-question { font-size: var(--t-md); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.5rem; line-height: 1.35; }
-.rel-stat { font-size: var(--t-sm); color: var(--text); line-height: 1.6; }
+.rel-stat { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
 .rel-stat .n { color: var(--muted); font-weight: 500; }
 .rel-test { margin-top: 0.65rem; font-size: var(--t-xs); color: var(--muted); line-height: 1.8; }
 .sig { display: inline-block; font-weight: 700; font-size: var(--t-xs); padding: 0.12rem 0.55rem; border-radius: var(--r-pill); margin-right: 0.45rem; vertical-align: 1px; }
@@ -90,8 +90,7 @@ main:focus { outline: none; }
 /* a wide card puts the chart under the reading, and the reading in two columns */
 .rel-wide { grid-template-columns: 1fr; }
 .rel-wide .rel-viz { border-left: none; border-top: 1px solid var(--border); }
-.rel-wide .rel-read { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-items: start; }
-.rel-wide .rel-read .advice { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.rel-wide .rel-read .advice { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; margin-top: 0; }
 /* the two lines of advice on a card: one for job seekers, one for hiring managers */
 .rel-read .advice { display: grid; gap: 0.75rem; margin: 0.25rem 0 1rem; }
 .rel-read .advice p { padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-sm); color: var(--text); line-height: 1.65; }
@@ -104,10 +103,8 @@ main:focus { outline: none; }
 @media (max-width: 900px) {
   .rel-body { grid-template-columns: 1fr; }
   .rel-viz { border-left: none; border-top: 1px solid var(--border); }
-  .rel-wide .rel-read { grid-template-columns: 1fr; }
-  .rel-wide .rel-read .advice { grid-column: 1; grid-row: auto; margin-top: 1rem; }
 }
-.rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 0.9rem; }
+.rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 0.6rem; max-width: 46em; }
 .rel-takeaway strong { color: var(--text); }
 details.rel-details summary {
   cursor: pointer; font-size: var(--t-xs); font-weight: 600; color: var(--accent);
