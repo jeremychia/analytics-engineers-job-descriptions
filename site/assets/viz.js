@@ -1,6 +1,7 @@
-/* Story cards for index.html and full-analysis.html: live charts from data.json, drawn as house cards (site.js, site.css).
-   A page lists cards in order with data-cards="id id …" and the four answers with data-answers, then calls
-   JDViz.init({ rows, mode, themes | themesUrl }) once and JDViz.refresh() whenever its filter or reader changes. */
+/* Live chart cards for every page, drawn from the build's data files in the house look (site.js, site.css).
+   A page lists cards with data-cards="id id …" (data-variant="story" draws the short story figure) and the
+   headline figures with data-figures, then calls JDViz.init({ rows, themes }) once, JDViz.setQuotes() when
+   the quoted duty lines arrive, and JDViz.refresh() whenever its filter changes. */
 (function () {
   'use strict';
   const { COLOUR, REGION_NAME, FIELDS, field, isTrue, percent, formatCount, chiSquare, chiSquareTail, wilsonRange, formatP, significanceLine, escapeHtml, tipAttribute, legend, panelContent } = Site;
@@ -64,7 +65,7 @@
   const METRIC_BY_KEY = Object.fromEntries(METRICS.map(metric => [metric.key, metric]));
 
   /* ── state ── */
-  const view = { rows: () => [], mode: () => 'seeker', themeSets: null, bulletsByTheme: {}, settings: {}, ready: false };
+  const view = { rows: () => [], themeSets: null, bulletsByTheme: null, settings: {}, ready: false };
   const hasDuties = ad => Boolean(view.themeSets && view.themeSets[ad.jd_id]);
   const listsTheme = (ad, theme) => view.themeSets[ad.jd_id].includes(theme);
   const measure = (ads, metric) => {
@@ -289,6 +290,7 @@
           stat: `${formatCount(rows.length)} ads use ${formatCount(rawTitles)} different titles. With level words and team names removed, ${formatCount(ranked.length)} remain, and "Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads.${difference}`,
           test: view.themeSets ? tallyLine(profile.held, THEMES.length, `kinds of duty differ beyond chance between "${escapeHtml(picked)}" ads and all other ads (two-proportion tests, Holm-corrected)`) : countLine('loading the duties…'),
           takeaway: `Titles bunch on a few names: the top three cover ${percent(topThree, rows.length)}% of ads. But one name covers many jobs${view.themeSets ? `: "${escapeHtml(picked)}" ads differ from the rest on ${plural(profile.held, 'kind')} of duty` : ''}. Pick a title on the left to compare it.`,
+          headline: `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
           method: `Titles are cleaned before counting: anything after a dash, comma, bracket or bar is dropped (team names, places, "m/f/d"), and level words such as senior, junior, lead, staff and principal are removed. The comparison uses the duties read from each ad's list of responsibilities, sorted into ${THEMES.length} kinds of work; each dot is the share of ads that list at least one duty of that kind. Ads without a list of responsibilities are left out of the comparison.`,
           tips: { seeker: 'Search by title to find ads, then read the duties to decide. If the duties lean to dashboards, it is a reporting job whatever the title says.', manager: 'Your title will be read as one of a dozen names. The duties tell a candidate which job it is, so put the defining ones first.' },
           chart: { html: `<div class="sv-two"><div>${subheading('Most common titles, after cleaning. Click one to compare.')}${titleBars.html}</div><div>${subheading('Duties in those ads, against all other ads')}${profile.html}</div></div>`, table: profile.table || titleBars.table },
@@ -330,16 +332,16 @@
           takeaway = chart.held ? `The two kinds of ad share the core but part ways on ${plural(chart.held, 'kind')} of duty. The widest gaps are ${lower(most.label)} and ${lower(least.label)}.` : 'Under this filter, the two kinds of ad list much the same duties. No gap holds once chance is allowed for.';
         }
         const byId = Object.fromEntries(rows.map(ad => [ad.jd_id, ad]));
-        const lines = (view.bulletsByTheme[picked] || []).filter(line => byId[line.jd_id]);
+        const lines = ((view.bulletsByTheme || {})[picked] || []).filter(line => byId[line.jd_id]);
         const spread = Math.max(1, Math.floor(lines.length / 24)), sample = lines.filter((_, i) => i % spread === 0).slice(0, settings.shown);
-        const evidence = `<div class="sv-evidence">${subheading(`Real lines from these ads: ${escapeHtml(lower(THEME_NAME[picked]))}, ${formatCount(lines.length)} lines in all. The highlighted words are what matched. Click another kind of duty to change.`)}`
+        const evidence = !view.bulletsByTheme ? `<div class="sv-evidence">${note('Loading the lines quoted from each ad…')}</div>` : `<div class="sv-evidence">${subheading(`Real lines from these ads: ${escapeHtml(lower(THEME_NAME[picked]))}, ${formatCount(lines.length)} lines in all. The highlighted words are what matched. Click another kind of duty to change.`)}`
           + (sample.map(line => `<blockquote>${highlight(line.bullet, line.matched_text)}<cite>${escapeHtml(byId[line.jd_id].company)} · ${escapeHtml(byId[line.jd_id].role)}</cite></blockquote>`).join('') || note('No lines under this filter.'))
           + (sample.length < Math.min(lines.length, 24) ? '<button type="button" class="sv-opt sv-more" data-act="more" data-v="6">Show more lines</button>' : '') + '</div>';
         return {
           stat, test, takeaway,
           method: `Each ad's list of responsibilities is split into single lines, and each line is matched against ${THEMES.length} kinds of work using fixed phrase lists. A line can match more than one kind. A share is the percentage of ads with at least one matching line. Comparisons use a two-proportion test for each kind of duty, then a Holm correction, because testing ${THEMES.length} kinds at once makes a chance gap more likely somewhere. The quoted lines are spread evenly across the matching lines in the current filter.`,
           tips: { seeker: 'Read an ad\'s duties against this core. If an ad lists only the core, the role is broad. If it leans hard on one edge, such as pipelines or dashboards, that edge is the job.', manager: 'Start from the shared core, then name the edge that makes your role different. Candidates compare your list against every other ad they read.' },
-          chart: { html: chart.html + evidence, table: chart.table },
+          chart: { html: chart.html, extra: evidence, table: chart.table },
         };
       },
       act(settings, action, value) {
@@ -558,7 +560,7 @@
     {
       id: 'ladder', tag: 'Level × any ask · pick what to follow up the ladder', wide: true,
       question: 'What changes from one level to the next, and what stays the same?',
-      bridge: 'The same silence covers moving up. Each ad describes one level, never the path. Read across the levels, and the path appears.',
+      bridge: 'Each ad describes one level, never the path between them. Read across the levels, and the path appears.',
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
       build(rows, settings) {
         const levels = DIMENSION.level.order.map(level => ({ label: DIMENSION.level.name[level], items: rows.filter(ad => DERIVED.level(ad) === level) }));
@@ -575,6 +577,11 @@
           stat: series.map(line => `${escapeHtml(line.name)}: ${shareOf(line.points[0])}% of junior ads, ${shareOf(line.points[line.points.length - 1])}% of lead ads`).join('. ') + '.',
           test: verdicts.map(item => significanceLine(item.test, escapeHtml(item.name))).join('<br>'),
           takeaway: parts.length ? `Of what you picked, ${parts.join('; ')} from junior to lead. Pick other asks to see which climb.` : 'Pick something to follow up the ladder.',
+          headline: series.length ? series.map((line, i) => {
+            const shares = line.points.map(shareOf);
+            return verdicts[i].kind === 'flat' ? `${line.name} stays between ${Math.min(...shares)}% and ${Math.max(...shares)}% at every level.`
+              : `${line.name} ${verdicts[i].kind === 'climbs' ? 'climbs' : 'falls'} from ${shares[0]}% of junior ads to ${shares[shares.length - 1]}% of lead ads.`;
+          }).join(' ') : '',
           method: 'Each line is the share of ads at each level that ask for the chosen thing, with its 95% range. Duty lines count only ads whose list of responsibilities was read. Each test asks whether the share differs across the four levels more than chance allows. A line counts as climbing or falling when it moves 10 points or more from junior to lead and the test holds. These are ads for outside hires, not a company\'s promotion rules, so read the climb as what employers ask a new person at each level.',
           tips: { seeker: 'Practise the next level\'s verb on the work you already do: own something, then define something, then lead it. The core skills will not set you apart.', manager: 'If you expect a senior hire to set direction or mentor, write it in the ad. Candidates read the verbs to judge the level, more than the title.' },
           chart: levelLines(levels.map(level => ({ label: level.label, total: level.items.length })), series),
@@ -705,26 +712,21 @@
   ];
   const CARD_BY_ID = Object.fromEntries(CARDS.map(card => [card.id, card]));
 
-  /* ── the four answers: one live line per chapter, so the summary always agrees with the cards below it ── */
-  function answers(rows) {
-    const atLevel = level => rows.filter(ad => DERIVED.level(ad) === level);
-    const juniors = atLevel('junior'), leads = atLevel('lead'), seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
-    const titles = Object.keys(tally(rows, ad => cleanTitle(ad.role))).length;
-    const users = rows.filter(ad => ad.ai_role === 'ai_user').length, builders = rows.filter(ad => ad.ai_role === 'ai_enabler').length;
-    const semanticShare = ads => percent(ads.filter(ad => isTrue(ad.has_semantic_layer)).length, ads.length);
-    const sqlByLevel = DIMENSION.level.order.map(level => shareOf(measure(atLevel(level), METRIC_BY_KEY.sql)));
-    const withDuties = rows.filter(hasDuties).length, core = view.themeSets ? themeShares(rows).sort((a, b) => b.count - a.count).slice(0, 4) : null;
-    const direction = METRIC_BY_KEY.direction, mentor = METRIC_BY_KEY.mentor;
+  /* ── the headline figures: one live number per finding the story leads with ── */
+  function figures(rows) {
+    const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior').length, seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
     return [
-      { question: 'What is an analytics engineer?',
-        answer: `The ads don't agree where the job stops: ${formatCount(titles)} titles remain after cleaning, and one title covers many jobs.${core ? ` They do share a core: four kinds of duty appear in ${percent(core[3].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads.` : ''}` },
-      { question: 'Do ads keep up with the work?',
-        answer: `${percent(users + builders, rows.length)}% ask for AI: ${percent(builders, rows.length)}% to get data ready for it, ${percent(users, rows.length)}% to use AI tools. Much of it is older work under a new name: ads that build for AI name a semantic layer ${semanticShare(rows.filter(ad => ad.ai_role === 'ai_enabler'))}% of the time, against ${semanticShare(rows.filter(ad => !asksForAi(ad)))}% of ads with no AI ask.` },
-      { question: 'What do ads leave unsaid?',
-        answer: `Most of what a candidate needs: ${percent(rows.filter(statesPay).length, rows.length)}% state the pay and ${percent(rows.filter(ad => ad.interview_stages != null).length, rows.length)}% describe the interview. The path up is unwritten too: setting direction climbs from ${shareOf(measure(juniors, direction))}% of junior ads to ${shareOf(measure(leads, direction))}% of lead ads, while SQL stays between ${Math.min(...sqlByLevel)}% and ${Math.max(...sqlByLevel)}% at every level.` },
-      { question: 'Who will be senior next?',
-        answer: `${juniors.length ? `For every junior ad there are ${Math.round(seniorPlus / juniors.length)} at senior level or above.` : 'There are no junior ads under this filter.'}${view.themeSets ? ` Mentoring climbs from ${shareOf(measure(juniors, mentor))}% of junior ads to ${shareOf(measure(leads, mentor))}% of lead ads. Who will they mentor?` : ''}` },
+      { value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words are removed', link: '#job' },
+      { value: `${percent(rows.filter(asksForAi).length, rows.length)}%`, label: 'of ads ask for AI in some form', link: '#ai' },
+      { value: `${percent(rows.filter(statesPay).length, rows.length)}%`, label: 'of ads state the pay', link: '#unsaid' },
+      { value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', label: 'senior ads for every junior ad', link: '#door' },
     ];
+  }
+  function savedSpan(rows) {   // "April to November 2026", from the dates the ads were saved
+    const months = rows.map(DERIVED.month).filter(month => /^\d{4}-\d{2}$/.test(month)).sort();
+    if (!months.length) return '';
+    const [first, last] = [months[0], months[months.length - 1]], name = month => MONTH_NAME[Number(month.slice(5)) - 1];
+    return first.slice(0, 4) === last.slice(0, 4) ? `${name(first)} to ${name(last)} ${last.slice(0, 4)}` : `${name(first)} ${first.slice(0, 4)} to ${name(last)} ${last.slice(0, 4)}`;
   }
 
   /* ── rendering ── */
@@ -736,30 +738,36 @@
         + control.options.map(([value, label]) => `<button type="button" class="sv-opt" data-ctl="${control.key}" data-v="${escapeHtml(value)}" aria-pressed="${pressed(value)}">${escapeHtml(label)}</button>`).join('') + '</div>';
     }).join('');
   }
-  function numbersHtml(table) {
+  function numbersTable(table) {
     if (!table) return '';
     const head = table.head.map(cell => `<th>${escapeHtml(cell)}</th>`).join('');
     const body = table.rows.map(row => `<tr>${row.map((cell, i) => (i ? `<td>${escapeHtml(cell)}</td>` : `<th scope="row">${escapeHtml(cell)}</th>`)).join('')}</tr>`).join('');
-    return `<details class="rel-details" data-keep="numbers"><summary>Show the numbers</summary><div class="rel-details-body"><div class="sv-tablewrap"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div></div></details>`;
+    return `<div class="sv-tablewrap"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
   }
+  const numbersHtml = table => (table ? `<details class="rel-details" data-keep="numbers"><summary>Show the numbers</summary><div class="rel-details-body">${numbersTable(table)}</div></details>` : '');
   const settingsFor = card => view.settings[card.id]
     || (view.settings[card.id] = Object.fromEntries((card.controls || []).map(control => [control.key, Array.isArray(control.initial) ? control.initial.slice() : control.initial])));
-  function renderCard(step, card) {
-    const panel = step.querySelector('.rel-panel'), settings = settingsFor(card), reader = view.mode() === 'manager' ? 'manager' : 'seeker';
+  function renderCard(step, card, story) {
+    const panel = step.querySelector('.rel-panel'), settings = settingsFor(card);
     const opened = new Set([...panel.querySelectorAll('details[data-keep]')].filter(details => details.open).map(details => details.dataset.keep));
     const focused = panel.contains(document.activeElement) ? { control: document.activeElement.dataset.ctl, value: document.activeElement.dataset.v, caret: document.activeElement.selectionStart } : null;
-    const out = card.build(view.rows(), settings);
-    const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
-    panel.innerHTML = panelContent({ tag: escapeHtml(card.tag), question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
-      reader, tip: out.tips && out.tips[reader], wide: card.wide, viz: controls + out.chart.html + numbersHtml(out.chart.table) });
+    const rows = view.rows(), out = card.build(rows, settings);
+    if (story) {
+      panel.innerHTML = Site.storyFigure({ headline: out.headline || out.takeaway, chart: out.chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(out.chart.table),
+        source: `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });
+    } else {
+      const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
+      panel.innerHTML = panelContent({ tag: escapeHtml(card.tag), question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
+        tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || '') + numbersHtml(out.chart.table) });
+    }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });
     if (focused && focused.control) {
       const again = [...panel.querySelectorAll(`[data-ctl="${focused.control}"]`)].find(element => element.tagName === 'INPUT' || element.dataset.v === focused.value);
       if (again) { again.focus(); if (again.tagName === 'INPUT' && focused.caret != null) again.setSelectionRange(focused.caret, focused.caret); }
     }
   }
-  function bindCard(step, card) {
-    const panel = step.querySelector('.rel-panel'), redraw = () => renderCard(step, card);
+  function bindCard(step, card, story) {
+    const panel = step.querySelector('.rel-panel'), redraw = () => renderCard(step, card, story);
     const act = target => { const element = target.closest('[data-act]'); if (element && card.act) { card.act(settingsFor(card), element.dataset.act, element.dataset.v); redraw(); } };
     panel.addEventListener('click', event => {
       const button = event.target.closest('button[data-ctl]');
@@ -777,42 +785,37 @@
     panel.addEventListener('input', event => { const input = event.target.closest('input[data-ctl]'); if (input) { settingsFor(card)[input.dataset.ctl] = input.value; redraw(); } });
   }
   function renderSlot(slot) {
+    const story = slot.dataset.variant === 'story';
     slot.dataset.cards.split(/\s+/).filter(id => CARD_BY_ID[id]).forEach(id => {
       const card = CARD_BY_ID[id];
       let step = slot.querySelector(`:scope > [data-step="${id}"]`);
       if (!step) {
-        step = Object.assign(document.createElement('div'), { className: 'sv-step' });
+        step = Object.assign(document.createElement('div'), { className: story ? 'sv-step sv-story' : 'sv-step' });
         step.dataset.step = id;
-        step.innerHTML = `${card.bridge ? `<p class="sv-bridge">${card.bridge}</p>` : ''}<div class="rel-panel" id="sv-${id}"></div>`;
+        step.innerHTML = `${card.bridge && !story ? `<p class="sv-bridge">${card.bridge}</p>` : ''}<div class="rel-panel" id="${story ? 'story' : 'sv'}-${id}"></div>`;
         slot.append(step);
-        bindCard(step, card);
+        bindCard(step, card, story);
       }
-      renderCard(step, card);
+      renderCard(step, card, story);
     });
   }
-  function renderAnswers(slot) {
-    const links = (slot.dataset.links || '').split(/\s+/);
-    slot.innerHTML = `<ol class="sv-answers">${answers(view.rows()).map((item, i) => `<li><a href="${escapeHtml(links[i] || '#')}">`
-      + `<b>${escapeHtml(item.question)}</b><span>${item.answer}</span><em>Read chapter ${i + 1} →</em></a></li>`).join('')}</ol>`;
+  function renderFigures(slot) {
+    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span></a></li>`).join('')}</ol>`;
   }
 
   /* ── page API ── */
   window.JDViz = {
     init(options) {
       view.rows = options.rows;
-      if (options.mode) view.mode = options.mode;
+      if (options.themes) view.themeSets = options.themes;
       view.ready = true;
-      const useThemes = classification => {
-        if (classification && classification.jd_theme_sets) { view.themeSets = classification.jd_theme_sets; view.bulletsByTheme = classification.bullets_by_theme || {}; }
-        JDViz.refresh();
-      };
-      if (options.themes) useThemes(options.themes);
-      else if (options.themesUrl) { JDViz.refresh(); fetch(options.themesUrl).then(response => response.json()).then(useThemes).catch(() => {}); }
-      else JDViz.refresh();
+      JDViz.refresh();
     },
+    setQuotes(quotes) { view.bulletsByTheme = quotes || {}; JDViz.refresh(); },
+    savedSpan: rows => savedSpan(rows),
     refresh() {
       if (!view.ready) return;
-      document.querySelectorAll('[data-answers]').forEach(renderAnswers);
+      document.querySelectorAll('[data-figures]').forEach(renderFigures);
       document.querySelectorAll('[data-cards]').forEach(renderSlot);
     },
   };

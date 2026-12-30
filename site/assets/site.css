@@ -1,4 +1,4 @@
-/* Shared by index.html and full-analysis.html: tokens and base, the house relationship card and its charts, the story cards drawn by viz.js, and the tooltip. */
+/* Shared by every page: tokens and base, the masthead and footer, the house card and its charts, the cards drawn by viz.js, and the tooltip. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -26,6 +26,8 @@
   --control-border: #80868f;
   --accent: #1d4ed8;
   --warn: #b45309;
+  --amber: #d97706;
+  --w-wide: 1120px;
 }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -55,6 +57,19 @@ button, select, input, label, nav, .section-kicker, .skip-link { font-family: va
 .chart-lead { font-size: var(--t-base); color: var(--muted); max-width: var(--measure); line-height: 1.75; margin-top: 2rem; }
 .chart-lead strong { color: var(--text); }
 
+/* ── MASTHEAD AND FOOTER: the same on every page ── */
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding: 0.8rem 1.5rem; border-bottom: 1px solid var(--border); font-family: var(--font-ui); }
+.masthead-name { font-weight: 700; font-size: var(--t-sm); color: var(--text); text-decoration: none; }
+.masthead nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+.masthead nav a { font-size: var(--t-sm); color: var(--muted); text-decoration: none; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+.masthead nav a:hover { color: var(--text); }
+.masthead nav a[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+.site-footer { max-width: var(--w-wide); margin: 4rem auto 0; padding: 1.5rem 1.5rem 3rem; border-top: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.7; }
+.site-footer p + p { margin-top: 0.4rem; }
+.site-footer a { color: var(--accent); }
+.load-failed { max-width: 640px; margin: 2rem auto; padding: 1rem 1.25rem; border-radius: var(--r-md); background: #fee2e2; color: #991b1b; font-family: var(--font-ui); font-size: var(--t-sm); text-align: center; }
+main:focus { outline: none; }
+
 /* ── THE HOUSE CARD: question, finding and test on top; the reading on the left, the chart on the right ── */
 .rel-panel { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: #fff; scroll-margin-top: 4rem; }
 .rel-head { padding: 1.5rem 1.75rem 1.25rem; border-bottom: 1px solid var(--border); }
@@ -76,12 +91,21 @@ button, select, input, label, nav, .section-kicker, .skip-link { font-family: va
 .rel-wide { grid-template-columns: 1fr; }
 .rel-wide .rel-viz { border-left: none; border-top: 1px solid var(--border); }
 .rel-wide .rel-read { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-items: start; }
-.rel-wide .resume-tip { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.rel-wide .rel-read .advice { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+/* the two lines of advice on a card: one for job seekers, one for hiring managers */
+.rel-read .advice { display: grid; gap: 0.75rem; margin: 0.25rem 0 1rem; }
+.rel-read .advice p { padding: 0.7rem 0.9rem; background: var(--surface); border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-sm); color: var(--text); line-height: 1.65; }
+.rel-read .advice p + p { border-left-color: var(--amber); }
+.rel-read .advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); margin-bottom: 0.15rem; }
+.null-card .advice { display: grid; gap: 0.6rem; margin-top: 0.85rem; }
+.null-card .advice p { padding: 0.6rem 0.8rem; background: #fff; border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-xs); line-height: 1.6; }
+.null-card .advice p + p { border-left-color: var(--amber); }
+.null-card .advice b { display: block; font-family: var(--font-ui); }
 @media (max-width: 900px) {
   .rel-body { grid-template-columns: 1fr; }
   .rel-viz { border-left: none; border-top: 1px solid var(--border); }
   .rel-wide .rel-read { grid-template-columns: 1fr; }
-  .rel-wide .resume-tip { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+  .rel-wide .rel-read .advice { grid-column: 1; grid-row: auto; margin-top: 1rem; }
 }
 .rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 0.9rem; }
 .rel-takeaway strong { color: var(--text); }
@@ -210,19 +234,6 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-table th, .sv-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
 .sv-table th:first-child { text-align: left; }
 .sv-table thead th { color: var(--muted); font-weight: 600; }
-/* the four answers, one link per chapter */
-.sv-answers { list-style: none; display: grid; gap: 0.75rem; margin: 2rem 0 0; padding: 0; counter-reset: answer; }
-.sv-answers li { counter-increment: answer; }
-.sv-answers a {
-  display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.3rem 0.9rem; padding: 1.1rem 1.25rem; background: #fff;
-  border: 1px solid var(--border); border-radius: var(--r-md); color: var(--text); text-decoration: none; transition: border-color 0.15s;
-}
-.sv-answers a:hover { border-color: var(--accent); }
-.sv-answers a::before { content: counter(answer); grid-row: span 3; font-family: var(--font-ui); font-size: 1.75rem; font-weight: 700; color: var(--accent); line-height: 1; }
-.sv-answers b { font-family: var(--font-ui); font-size: var(--t-base); }
-.sv-answers span { font-size: var(--t-sm); color: var(--text); line-height: 1.7; }
-.sv-answers em { font-style: normal; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
-
 /* ── TOOLTIP (Site.showTip and every [data-tip]) ── */
 #tooltip {
   position: fixed; background: #1c2030; border: 1px solid #2e364f; color: #e8eaf0;

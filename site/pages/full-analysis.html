@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head %}
+<link rel="stylesheet" href="{% asset assets/explore.css %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="page-data">
+{% include masthead %}
+
+<main id="main" tabindex="-1">
+<header class="page-head">
+  <h1>The data behind the story</h1>
+  <p>Every chart, test and pattern from {% fact n_ads %} job ads, one theme per tab. Each chart is worked out live from the ads under the filters, and each one has its test, its method and its numbers a click away. <a href="methodology.html">How the ads were read and tested</a>.</p>
+</header>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="theme-tabs" id="themeTabs" role="tablist" aria-label="Themes">
+      <button type="button" class="theme-tab" role="tab" data-theme="job" id="tab-job" aria-controls="theme-job" aria-selected="true">The job</button>
+      <button type="button" class="theme-tab" role="tab" data-theme="tools" id="tab-tools" aria-controls="theme-tools" aria-selected="false" tabindex="-1">The tools</button>
+      <button type="button" class="theme-tab" role="tab" data-theme="signals" id="tab-signals" aria-controls="theme-signals" aria-selected="false" tabindex="-1">Scope and stakes</button>
+      <button type="button" class="theme-tab" role="tab" data-theme="ai" id="tab-ai" aria-controls="theme-ai" aria-selected="false" tabindex="-1">AI</button>
+      <button type="button" class="theme-tab" role="tab" data-theme="unsaid" id="tab-unsaid" aria-controls="theme-unsaid" aria-selected="false" tabindex="-1">Left unsaid</button>
+      <button type="button" class="theme-tab" role="tab" data-theme="ladder" id="tab-ladder" aria-controls="theme-ladder" aria-selected="false" tabindex="-1">Levels and juniors</button>
+      <button type="button" class="theme-tab" role="tab" data-theme="explore" id="tab-explore" aria-controls="theme-explore" aria-selected="false" tabindex="-1">Dig in</button>
+    </div>
+    <div class="filters">
+      <label>Roles
+        <select id="filterRoleType">
+          <option value="all">All roles</option>
+          <option value="analytics_engineering_bi">AE / BI only</option>
+          <option value="data_engineering">Data engineering</option>
+          <option value="team_lead">Team lead</option>
+        </select>
+      </label>
+      <label>Region <select id="filterRegion"><option value="all">All regions</option></select></label>
+      <span class="count-pill" id="countBadge" aria-live="polite" aria-atomic="true"></span>
+    </div>
+  </div>
+</div>
+<p class="small-filter" id="smallFilter" role="status" hidden>Fewer than 30 ads match these filters, so one ad can swing a share a lot, and most tests are not run.</p>
+
+<!-- 1 · THE JOB -->
+<section class="theme-panel" id="theme-job" role="tabpanel" aria-labelledby="tab-job">
+  <h2>What is an analytics engineer?</h2>
+  <p class="theme-intro">Two ads with the same title can describe different jobs. These charts go from the title to the duties, then to the duties that come in pairs.</p>
+  <div data-cards="titles duties"></div>
+  <div class="theme-part" id="responsibility-taxonomy">
+    <h3>Which duties travel together</h3>
+    <p>Each line of an ad's list of responsibilities is matched against {% fact n_themes %} kinds of work. <span id="rtN">—</span> ads under the filters have a list to read. A pair's lift is how often the two appear together, divided by how often they would if ads chose them independently.</p>
+    <div class="card"><div class="company-list" id="rtCoocList" style="max-height:420px"></div></div>
+  </div>
+</section>
+
+<!-- 2 · THE TOOLS -->
+<section class="theme-panel" id="theme-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+  <h2>The tools</h2>
+  <p class="theme-intro" id="stackBody">Loading…</p>
+  <div class="theme-part" id="stack">
+    <div class="card">
+      <div class="card-title">How many ads name each tool</div>
+      <p class="card-sub">Share of ads under the filters that name each tool, grouped by kind. Click a bar for the employers.</p>
+      <div class="tool-groups" id="toolGroups"></div>
+      <div id="toolCompanyPanel" tabindex="-1" role="region" aria-labelledby="toolPanelTitle" style="margin-top:1.5rem;display:none">
+        <div style="display:flex;align-items:baseline;gap:0.6rem;margin-bottom:0.75rem">
+          <span id="toolPanelTitle" style="font-weight:700;font-size:var(--t-base)"></span>
+          <span id="toolPanelCount" style="font-size:var(--t-xs);color:var(--muted)"></span>
+        </div>
+        <div class="company-list" id="toolCompanyList" style="max-height:260px"></div>
+      </div>
+    </div>
+  </div>
+  <div data-cards="stack tools mix"></div>
+  <div data-panels="tools"></div>
+</section>
+
+<!-- 3 · SCOPE AND STAKES -->
+<section class="theme-panel" id="theme-signals" role="tabpanel" aria-labelledby="tab-signals" hidden>
+  <h2>Reading between the lines</h2>
+  <p class="theme-intro">Each panel crosses two things read from every ad, to ask which roles have a trait rather than how many do. Company stage, the risk an ad describes and who wrote it all go with the real job.</p>
+  <div data-panels="signals"></div>
+  <div class="theme-part" id="nulls">
+    <h3>What we expected, and the data did not support</h3>
+    <p>These are patterns we went looking for, because the usual advice predicts them or they seemed likely. They are reported with the same tests as the ones that held.</p>
+    <div class="null-grid" data-nulls="signals"></div>
+    <details class="rel-details" style="margin-top:1.5rem"><summary>Why some pairings are left out</summary><div class="rel-details-body" data-overlap-note style="font-size:var(--t-sm)"></div></details>
+  </div>
+</section>
+
+<!-- 4 · AI -->
+<section class="theme-panel" id="theme-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
+  <h2>Do ads keep up with the work?</h2>
+  <p class="theme-intro">An ad is written from the team that exists today. New work turns up in ads late, and often under an older name. AI is the clearest case: who asks for it, what they mean, and whether the ask is growing.</p>
+  <div data-cards="ai semantic trend"></div>
+  <div data-panels="ai"></div>
+  <div class="theme-part">
+    <h3>What we expected, and the data did not support</h3>
+    <div class="null-grid" data-nulls="ai"></div>
+  </div>
+</section>
+
+<!-- 5 · LEFT UNSAID -->
+<section class="theme-panel" id="theme-unsaid" role="tabpanel" aria-labelledby="tab-unsaid" hidden>
+  <h2>What do ads leave unsaid?</h2>
+  <p class="theme-intro">The employer knows the pay, the team and the interview. The candidate knows what the ad says. These charts show what ads state at all, then the pay in the ads that give it, then how a region changes what an ad says.</p>
+  <div data-cards="disclose arrangement language"></div>
+  <div class="theme-part" id="salary">
+    <h3>What the ads that state a salary say</h3>
+    <p id="salaryBody">Loading…</p>
+    <div class="card">
+      <div class="card-title-row">
+        <div class="card-title">Middle of the pay range by level, in euros a year</div>
+        <span class="rt-click-badge" style="background:rgba(217,119,6,0.1);border-color:rgba(217,119,6,0.3);color:#92400e">estimated, not read directly</span>
+      </div>
+      <p class="card-sub" id="salaryEstSub">Every stated figure, with other currencies converted at a fixed rate. Where an ad states no pay period, monthly or yearly is guessed from the size of the number. The bar spans the lowest to highest midpoint at that level; the tick marks the median.</p>
+      <div id="salaryEstCaveat" class="salary-caveat"></div>
+      <p class="card-sub" id="salaryEstSenioritySub" style="margin-bottom:0.85rem"></p>
+      <div id="salaryEstSeniority"></div>
+    </div>
+    <details class="rel-details" style="margin-top:1.25rem">
+      <summary>Each ad's yearly range, as stated</summary>
+      <div class="rel-details-body">
+        <div class="card">
+          <div class="card-title">Yearly salary ranges, ad by ad</div>
+          <p class="card-sub" id="salarySub">Each line is one ad's stated range, grouped by currency and sorted by midpoint. Nothing is converted or guessed.</p>
+          <div id="salaryCaveat" class="salary-caveat"></div>
+          <div id="salaryChart"></div>
+        </div>
+      </div>
+    </details>
+    <details class="rel-details" style="margin-top:0.75rem">
+      <summary>Each ad behind the estimated view</summary>
+      <div class="rel-details-body"><div id="salaryEstChart"></div></div>
+    </details>
+  </div>
+  <div data-panels="unsaid"></div>
+</section>
+
+<!-- 6 · LEVELS AND JUNIORS -->
+<section class="theme-panel" id="theme-ladder" role="tabpanel" aria-labelledby="tab-ladder" hidden>
+  <h2>How you move up, and who gets in</h2>
+  <p class="theme-intro">Each ad describes one level, never the path between them. Read across the levels and the path appears. Then the door itself: how many junior ads there are, what they ask for, and each one in full.</p>
+  <div data-cards="ladder levelduties"></div>
+  <div data-panels="ladder"></div>
+  <h3 class="theme-sub" id="juniors">Who will be senior next?</h3>
+  <div data-cards="levels juniorask juniorlist"></div>
+</section>
+
+<!-- 7 · DIG IN -->
+<section class="theme-panel" id="theme-explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+  <h2>Dig in yourself</h2>
+  <p class="theme-intro">The single shares behind everything above, an explorer to plot any reading against the risk an ad describes, and a lookup of the ads behind any value. The raw data is on the <a href="methodology.html#get-the-data">methodology page</a>.</p>
+
+  <div class="theme-part" id="summary">
+    <h3>The headline numbers</h3>
+    <p>A single share can't tell you which roles to aim for, because most ads give the most common answer on every reading. They are here for reference.</p>
+    <div class="stats-row" id="statsRow"></div>
+  </div>
+
+  <div class="theme-part" id="explorer">
+    <h3>Build your own cross-tab</h3>
+    <div class="card">
+      <div class="card-title" id="scatterTitle">Partner teams named, against domain risk</div>
+      <p class="card-sub">One dot per ad. Top right means many partner teams and high stakes. Hover a dot for the words that placed it.</p>
+      <div class="scatter-controls">
+        <div class="ctrl-group">
+          <label for="xAxis">Across</label>
+          <select id="xAxis">
+            <option value="collaboration_width">Partner teams named</option>
+            <option value="salary_mid">Salary midpoint (euros, yearly ranges only)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="colourBy">Colour by</label>
+          <select id="colourBy">
+            <option value="autonomy_level">Who sets direction</option>
+            <option value="velocity_vs_rigour">Rigour or velocity</option>
+            <option value="jd_authorship">Who wrote the ad</option>
+            <option value="greenfield_vs_fix">Build or fix</option>
+            <option value="data_team_maturity">Team stage</option>
+            <option value="stakeholder_orientation">Who the work serves</option>
+            <option value="ai_role">AI ask</option>
+            <option value="testing_framing">Testing</option>
+            <option value="loss_aversion_framing">Fear framing</option>
+            <option value="seniority">Seniority</option>
+            <option value="work_arrangement">Where you work</option>
+          </select>
+        </div>
+      </div>
+      <div class="scatter-wrap"><canvas id="scatterChart" role="img" aria-label="Scatter chart: one dot per ad, domain risk against the chosen axis." aria-describedby="scatterSummary"></canvas>
+        <p class="sr-only" id="scatterSummary"></p></div>
+      <div id="scatterLegend"></div>
+    </div>
+  </div>
+
+  <div class="theme-part" id="orientation">
+    <h3>Look up one reading</h3>
+    <p>How the ads split on one reading. Pick a value to see the ads behind it, with the words that placed each one.</p>
+    <div class="card">
+      <div class="scatter-controls">
+        <div class="ctrl-group">
+          <label for="orientationDim">Reading</label>
+          <select id="orientationDim">
+            <option value="velocity_vs_rigour">Rigour or velocity</option>
+            <option value="jd_authorship">Who wrote the ad</option>
+            <option value="greenfield_vs_fix">Build or fix</option>
+            <option value="data_team_maturity">Team stage</option>
+            <option value="stakeholder_orientation">Who the work serves</option>
+            <option value="autonomy_level">Who sets direction</option>
+            <option value="ai_role">AI ask</option>
+            <option value="testing_framing">Testing</option>
+            <option value="loss_aversion_framing">Fear framing</option>
+            <option value="work_arrangement">Where you work</option>
+          </select>
+        </div>
+      </div>
+      <div class="orientation-grid">
+        <div>
+          <div style="position:relative;height:220px"><canvas id="orientationChart" role="img" aria-label="Doughnut chart of the chosen reading." aria-describedby="orientationHeadline"></canvas></div>
+          <p id="orientationHeadline" style="font-size:var(--t-sm);color:var(--muted);margin-top:1rem;line-height:1.6"></p>
+        </div>
+        <div>
+          <div class="scatter-controls" id="orientationTabs" style="margin-bottom:0.75rem"></div>
+          <div class="company-list" id="orientationList" style="max-height:280px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="theme-part">
+    <h3>Views from the talk</h3>
+    <p>An earlier explorer looked at the same ads in other ways. <strong>It uses an earlier snapshot</strong>, so its counts differ slightly from this page.</p>
+    <div class="more-views">
+      <a class="card" href="data_conference_2026/jd_views_v1.html#heat"><span class="card-title">Stack by duty grid</span><span class="card-sub">The average duty mix for each stack family, side by side.</span></a>
+      <a class="card" href="data_conference_2026/jd_views_v1.html#sc"><span class="card-title">Duty-mix scatter</span><span class="card-sub">Every ad placed by what it asks you to do, coloured by its stack.</span></a>
+      <a class="card" href="data_conference_2026/jd_views_v1.html#net"><span class="card-title">Similarity network</span><span class="card-sub">Ads joined when they are close on tools, duties and wording.</span></a>
+      <a class="card" href="data_conference_2026/jd_views_v1.html#fam"><span class="card-title">Look-alike families</span><span class="card-sub">The few ads that share whole sentences, and who wrote them.</span></a>
+      <a class="card" href="data_conference_2026/jd_views_v1.html#ai"><span class="card-title">AI-written score over time</span><span class="card-sub">Whether ads read as more machine-written month by month.</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+{% include footer %}
+<script src="{% asset assets/site.js %}"></script>
+<script src="{% asset assets/panels.js %}"></script>
+<script src="{% asset assets/viz.js %}"></script>
+<script src="{% asset assets/explore.js %}"></script>
+</body>
+</html>

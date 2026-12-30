@@ -1,4 +1,4 @@
-/* Shared by index.html, full-analysis.html and viz.js: one name and colour for every value a chart shows, the tests behind every test line, and the house card. */
+/* Shared by every page: one name and colour for every value a chart shows, the tests behind every test line, the house card and the story figure, and the data loader. */
 window.Site = (function () {
   'use strict';
 
@@ -33,7 +33,7 @@ window.Site = (function () {
     rt_mentorship: yesNo('Mentoring', 'Lists mentoring'),
     rt_infra: yesNo('Running the warehouse', 'Lists warehouse work'),
   };
-  const TIP_LABEL = { seeker: 'Apply this', manager: 'For your ad' };
+  const TIP_LABEL = { seeker: "If you're looking", manager: "If you're hiring" };
 
   /* ── numbers ── */
   const isTrue = value => value === true || String(value).toLowerCase() === 'true';
@@ -133,12 +133,35 @@ window.Site = (function () {
         rows: counted.map(({ group, counts }) => [group.label, ...shown.map(i => `${percent(counts[i], group.items.length)}% (${counts[i]})`), group.items.length]) },
     };
   }
+  const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
   function panelContent(parts) {   // the inside of a .rel-panel: question, finding and test above; reading on the left, chart on the right
     return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3><div class="rel-stat">${parts.stat}</div><div class="rel-test">${parts.test}</div></div>`
       + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-read">${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}`
-      + (parts.method ? `<details class="rel-details" data-keep="method"><summary>Full analysis &amp; methodology</summary><div class="rel-details-body">${parts.method}</div></details>` : '')
-      + (parts.tip ? `<div class="resume-tip"><b>${TIP_LABEL[parts.reader]}:</b> ${parts.tip}</div>` : '')
+      + tipsHtml(parts.tips)
+      + (parts.method ? `<details class="rel-details" data-keep="method"><summary>How this was worked out</summary><div class="rel-details-body">${parts.method}</div></details>` : '')
       + `</div><div class="rel-viz">${parts.viz}</div></div>`;
+  }
+  function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away
+    const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');
+    return `<figure class="story-fig"><h3 class="story-fig-head">${parts.headline}</h3><div class="story-fig-chart">${parts.chart}</div>`
+      + `<figcaption class="story-fig-source">${parts.source}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}</figcaption></figure>`
+      + tipsHtml(parts.tips);
+  }
+
+  /* ── data: the build writes each file as a script, so a page works over http and straight from disk ── */
+  const loading = {};
+  function load(names) {
+    const build = (document.querySelector('meta[name="build"]') || {}).content || '';
+    return Promise.all(names.map(name => loading[name] || (loading[name] = new Promise((resolve, reject) => {
+      const script = Object.assign(document.createElement('script'), { src: `data/${name}.js?v=${build}` });
+      script.onload = () => resolve(window.SITE_DATA[name]);
+      script.onerror = () => reject(new Error(`data/${name}.js did not load`));
+      document.head.append(script);
+    }))));
+  }
+  function loadFailed(where, error) {
+    console.error(error);   // scripts/check_site.py fails the build on a console error
+    where.insertAdjacentHTML('afterbegin', '<div role="alert" class="load-failed">The data did not load. Check your connection and reload the page.</div>');
   }
 
   /* ── one tooltip per page: any element with data-tip shows it on hover or keyboard focus, and charts drawn on a canvas call showTip ── */
@@ -167,7 +190,7 @@ window.Site = (function () {
     COLOUR, EUROPE_REGIONS, REGION_NAME, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
-    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, panelContent,
+    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, panelContent, storyFigure, tipsHtml, load, loadFailed,
     showTip: (html, x, y) => { fromAttribute = false; showTip(html, x, y); }, hideTip,
   };
 })();

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Regenerate report.md statistics and index.html data from source JDs.
+Regenerate report.md statistics and analysis/data.json from source JDs.
 
 This is the single source of truth for updating the analysis when new JDs are added.
 It runs the full pipeline:
@@ -253,7 +253,7 @@ The following files have been regenerated:
 
 Manual updates still needed:
   → Report statistics (report.md) — copy tables from above into the report
-  → Test the interactive dashboard at analysis/full-analysis.html
+  → Rebuild and check the site: python3 scripts/build_site.py && ./.venv/bin/python scripts/check_site.py
   → Commit changes with appropriate message
 """)
 

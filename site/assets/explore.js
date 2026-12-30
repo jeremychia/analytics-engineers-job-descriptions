@@ -1,0 +1,606 @@
+/* The data page: every chart and test, one theme per tab, under a role and a region filter.
+   Cards come from viz.js and panels from panels.js; this file draws the tool, salary, duty-pair, explorer and lookup charts, and runs the tabs. */
+if (window.Chart) {
+  Chart.defaults.font.family = getComputedStyle(document.documentElement).getPropertyValue('--font-ui');
+  Chart.defaults.color = '#586070';
+  Chart.defaults.borderColor = '#e5e5e1';
+}
+const CHART_ANIM = matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 250 };
+let ALL_DATA = [], activeData = [];
+let charts = {}, sortedTools = [];
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+const KEYWORDS = {
+  velocity_vs_rigour: { rigour: ['TDD','CI/CD','production-grade','mocking','performance profiling','compliance','audit','meticulous','controlled','test coverage','regression','quality gate'], velocity: ['move fast','bias for action','agile','iterate','pragmatic','ship','fast-paced','rapid'] },
+  jd_authorship: { hiring_manager: ['StarRocks','SparkSQL','PySpark','incremental models','Data Mesh','medallion','1B rows','multi-terabyte','dbt','Airflow','Spark','Kafka'], recruiter: ['collaborate','communication skills','team player','stakeholder','passionate','motivated','dynamic'] },
+  greenfield_vs_fix: { greenfield: ['build','establish','define','create from scratch','first analytics hire','design','from the ground up','greenfield','new'], fix_scale: ['improve','scale','maintain','modernise','modernize','optimise','optimize','inherited','migrate','refactor','technical debt','stabilise'] },
+  data_team_maturity: { early: ['first','solo','only data','from scratch','from zero','no existing','build out'], mid: ['mentor','junior','lead a team','small team','growing team'], mature: ['Staff','Principal','cross-squad','cross-functional','engineering ladder','multiple teams','architecture'] },
+  stakeholder_orientation: { commercial: ['sales','GTM','go-to-market','revenue','customer success','commercial','partnerships','pipeline','win rate','churn'], product: ['product','experiment','A/B','funnel','feature','user behaviour','growth','activation'], internal_data: ['data platform','self-serve','data consumers','analytics infrastructure','modelling layer','data team'], finance: ['FP&A','P&L','financial reporting','forecast','budget','audit','controllership','board'] },
+  autonomy_level: { strategic: ['define','establish','own','shape','lead','drive','determine','architect','you will define','set the strategy','build the roadmap'], execution: ['support','assist','deliver','help','contribute to','work alongside','deliver against'] },
+};
+
+function highlightKeywords(text, dataKey, segmentKey) {
+  const kws = (KEYWORDS[dataKey] || {})[segmentKey] || [];
+  if (!kws.length) return text;
+  const sorted = [...kws].sort((a, b) => b.length - a.length);
+  const regex = new RegExp(`(${sorted.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  return text.replace(regex, '<mark class="kw-highlight">$1</mark>');
+}
+
+Chart.defaults.color = '#586070';
+Chart.defaults.borderColor = '#e5e5e1';
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+// ── Stats strip ──
+function buildStats(data) {
+  const share = test => Site.percentWhere(data, test);
+  const rigourPct = share(d => d.velocity_vs_rigour === 'rigour');
+  const hmPct     = share(d => d.jd_authorship === 'hiring_manager');
+  const highPct   = share(d => d.domain_risk === 'high');
+  const dbtPct    = share(d => Site.isTrue(d.has_dbt));
+  const midPct    = share(d => d.data_team_maturity === 'mid');
+  const internalPct = share(d => d.stakeholder_orientation === 'internal_data');
+  const langGatePct = share(d => d.language_gate_type === 'hard');
+  document.getElementById('statsRow').innerHTML = [
+    { num: rigourPct+'%',   label: 'Stress rigour over speed' },
+    { num: hmPct+'%',       label: 'Written by the hiring manager' },
+    { num: midPct+'%',      label: 'Mid-stage teams' },
+    { num: internalPct+'%', label: 'Serve the data team' },
+    { num: highPct+'%',     label: 'High-risk domain' },
+    { num: dbtPct+'%',      label: 'Name dbt' },
+    { num: langGatePct+'%', label: 'Require another language' },
+  ].map(s => `<div class="stat-cell"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join('');
+}
+
+// ── Scatter (explorer) ──
+function buildScatter(data) {
+  const xKey   = document.getElementById('xAxis').value;
+  const colKey = document.getElementById('colourBy').value;
+  const { colour: colMap, name: labMap } = Site.FIELDS[colKey];
+  const riskY  = { high: 3, moderate: 2, low: 1 };
+  const groups = {};
+  data.forEach(d => {
+    const xVal = xKey === 'salary_mid'
+      ? (d.salary_min && d.salary_max && d.salary_currency === 'EUR' && d.salary_period === 'annual' ? (parseFloat(d.salary_min)+parseFloat(d.salary_max))/2 : null)
+      : parseFloat(d.collaboration_width) || null;
+    if (xVal === null || !riskY[d.domain_risk]) return;
+    const cat = d[colKey] || 'unknown';
+    if (!groups[cat]) groups[cat] = [];
+    groups[cat].push({ x: xVal, y: riskY[d.domain_risk]+(Math.random()-0.5)*0.16, record: d });
+  });
+  const datasets = Object.entries(groups).map(([cat, pts]) => ({
+    label: labMap[cat]||cat, data: pts,
+    backgroundColor: (colMap[cat]||'#aaa')+'bb',
+    borderColor: colMap[cat]||'#888',
+    borderWidth: 1.5, pointRadius: 8, pointHoverRadius: 11,
+  }));
+  const tierName = { 3: 'high risk', 2: 'moderate risk', 1: 'low risk' };
+  const tierCounts = {};
+  Object.entries(groups).forEach(([cat, pts]) => pts.forEach(pt => {
+    const tier = Math.round(pt.y);
+    tierCounts[tier] = tierCounts[tier] || {};
+    tierCounts[tier][labMap[cat] || cat] = (tierCounts[tier][labMap[cat] || cat] || 0) + 1;
+  }));
+  document.getElementById('scatterSummary').textContent = `${Object.values(groups).reduce((a, b) => a + b.length, 0)} roles plotted. ` +
+    [3, 2, 1].filter(t => tierCounts[t]).map(t => `${tierName[t]}: ${Object.entries(tierCounts[t]).map(([k, v]) => `${v} ${k}`).join(', ')}`).join('. ') + '.';
+  destroyChart('scatter');
+  charts.scatter = new Chart(document.getElementById('scatterChart').getContext('2d'), {
+    type: 'scatter', data: { datasets },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: CHART_ANIM,
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        x: { title: { display: true, text: xKey==='salary_mid' ? 'Salary midpoint (EUR, annual only)' : 'Partner teams named', font:{size:11} }, grid:{color:'#f0f0ed'}, ticks:{font:{size:10}} },
+        y: { min:0.5, max:3.5, ticks:{stepSize:1, callback:v=>({1:'Low risk',2:'Moderate',3:'High risk'}[v]||''), font:{size:10}}, grid:{color:'#f0f0ed'} },
+      },
+      onHover: (e,els) => { e.native.target.style.cursor = els.length?'pointer':'default'; },
+    },
+  });
+  const canvas = document.getElementById('scatterChart');
+  canvas.onmousemove = e => {
+    const pts = charts.scatter.getElementsAtEventForMode(e,'nearest',{intersect:true},false);
+    if (!pts.length) { Site.hideTip(); return; }
+    const rec = charts.scatter.data.datasets[pts[0].datasetIndex].data[pts[0].index].record;
+    const ev  = rec.evidence || {};
+    Site.showTip(`
+      <div class="tt-company">${Site.escapeHtml(rec.company)}</div>
+      <div class="tt-role">${Site.escapeHtml(rec.role)}</div>
+      <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.FIELDS.seniority.name[rec.seniority]||rec.seniority||'—'}</div></div>
+      <div class="tt-field"><div class="tt-label">Autonomy</div><div class="tt-quote">${Site.FIELDS.autonomy_level.name[rec.autonomy_level]||rec.autonomy_level||'—'}</div></div>
+      <div class="tt-field"><div class="tt-label">Domain risk</div><div class="tt-quote">${Site.escapeHtml(ev.domain_risk||'—')}</div></div>
+      <div class="tt-field"><div class="tt-label">Rigour signal</div><div class="tt-quote">${Site.escapeHtml(ev.velocity_vs_rigour||'—')}</div></div>`, e.clientX, e.clientY);
+  };
+  canvas.onmouseleave = Site.hideTip;
+  document.getElementById('scatterLegend').innerHTML = Site.legend(datasets.map(ds => [ds.label, ds.backgroundColor]));
+}
+
+// ── Orientation (compact single-dim reference) ──
+function buildOrientation() {
+  const dataKey = document.getElementById('orientationDim').value;
+  const data = activeData;
+  const { name: labMap, colour: colMap, order } = Site.FIELDS[dataKey];
+  const counts = {};
+  data.forEach(d => { const k = d[dataKey]; if (k) counts[k] = (counts[k]||0)+1; });
+  const keys = order.filter(k => counts[k]);
+  const n = keys.reduce((a,k)=>a+counts[k],0);
+
+  destroyChart('orientation');
+  charts.orientation = new Chart(document.getElementById('orientationChart').getContext('2d'), {
+    type: 'doughnut',
+    data: { labels: keys.map(k=>labMap[k]||k), datasets: [{ data: keys.map(k=>counts[k]), backgroundColor: keys.map(k=>(colMap[k]||'#ccc')+'cc'), borderColor: keys.map(k=>colMap[k]||'#ccc'), borderWidth: 2 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '58%', animation: CHART_ANIM,
+      plugins: { legend: { position:'bottom', labels:{font:{size:10},boxWidth:10,padding:8} }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/n*100)}%)` } } },
+      onClick: (evt, els) => { if (!els.length) return; selectOrientation(dataKey, keys[els[0].index]); },
+    },
+  });
+
+  const [low, high] = keys.length ? Site.wilsonRange(counts[keys[0]], n) : [0, 0], moe = Math.round((high - low) / 2);
+  document.getElementById('orientationHeadline').textContent =
+    `n=${n}. Modal category: ${labMap[keys[0]]||keys[0]} at ${Math.round(counts[keys[0]]/n*100)}% (±${moe}pp, 95% CI). Click a wedge or a tab to see the JDs.`;
+
+  document.getElementById('orientationTabs').innerHTML = keys.map(k => `
+    <button class="drill-toggle" style="text-decoration:none;background:${colMap[k]||'#888'}22;color:${colMap[k]||'#333'};padding:0.3rem 0.7rem;border-radius:var(--r-pill);font-weight:600" data-key="${k}" onclick="selectOrientation('${dataKey}','${k}')">${labMap[k]||k} (${counts[k]})</button>
+  `).join('');
+  if (keys.length) selectOrientation(dataKey, keys[0]);
+}
+
+function selectOrientation(dataKey, key) {
+  document.querySelectorAll('#orientationTabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
+  const data = activeData.filter(d => d[dataKey] === key);
+  const container = document.getElementById('orientationList');
+  if (!data.length) { container.innerHTML = '<div class="empty-state">No roles in this segment.</div>'; return; }
+  container.innerHTML = data.map(d => {
+    const ev = d.evidence || {};
+    const rawQuote = ev[dataKey] || '';
+    const quote = rawQuote ? highlightKeywords(Site.escapeHtml(rawQuote), dataKey, key) : '';
+    return `<div class="company-card">
+      <div class="cc-header"><span class="cc-company">${Site.escapeHtml(d.company)}</span><span class="cc-role">${Site.escapeHtml(d.role)}</span></div>
+      ${quote ? `<div class="cc-quote">${quote}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Tool chart ──
+const TOOLS = [
+  {key:'has_sql',label:'SQL',group:'Core'},{key:'has_dbt',label:'dbt',group:'Core'},{key:'has_python',label:'Python',group:'Core'},{key:'has_dbt_cloud',label:'dbt Cloud',group:'Core'},
+  {key:'has_snowflake',label:'Snowflake',group:'Warehouse'},{key:'has_databricks',label:'Databricks',group:'Warehouse'},
+  {key:'has_bigquery',label:'BigQuery',group:'Warehouse'},{key:'has_redshift',label:'Redshift',group:'Warehouse'},
+  {key:'has_fabric_synapse',label:'Fabric / Synapse',group:'Warehouse'},{key:'has_postgres',label:'Postgres',group:'Warehouse'},
+  {key:'has_looker',label:'Looker',group:'BI'},{key:'has_tableau',label:'Tableau',group:'BI'},{key:'has_power_bi',label:'Power BI',group:'BI'},{key:'has_metabase',label:'Metabase',group:'BI'},
+  {key:'has_airflow',label:'Airflow',group:'Orchestration'},{key:'has_dagster',label:'Dagster',group:'Orchestration'},{key:'has_prefect',label:'Prefect',group:'Orchestration'},
+  {key:'has_spark',label:'Spark',group:'Compute'},{key:'has_glue',label:'AWS Glue',group:'Compute'},
+  {key:'has_fivetran',label:'Fivetran',group:'Ingestion'},{key:'has_airbyte',label:'Airbyte',group:'Ingestion'},
+  {key:'has_kafka',label:'Kafka',group:'Streaming'},{key:'has_terraform',label:'Terraform',group:'Infra'},
+  {key:'has_great_expectations',label:'Great Expectations',group:'Quality'},{key:'has_soda',label:'Soda',group:'Quality'},
+  // keyword-derived at compile time (scripts/tool_mentions.py), not classifier-coded
+  {key:'has_version_control',label:'Version control',group:'Practice'},{key:'has_ci_cd',label:'CI/CD',group:'Practice'},{key:'has_semantic_layer',label:'Semantic layer',group:'Practice'},
+  {key:'has_lightdash',label:'Lightdash',group:'BI'},
+  {key:'has_aws',label:'AWS',group:'Cloud'},{key:'has_azure',label:'Azure',group:'Cloud'},{key:'has_gcp',label:'GCP',group:'Cloud'},
+];
+const GC = { Core:'#3d4452', Warehouse:'#16a34a', BI:'#d97706', Orchestration:'#7c3aed', Compute:'#ea580c', Ingestion:'#0d9488', Streaming:'#c0392b', Infra:'#6b7280', Quality:'#0891b2', Practice:'#be185d', Cloud:'#4338ca' };
+
+function buildToolCompanyList(tool) {
+  const yes = activeData.filter(d => Site.isTrue(d[tool.key]));
+  document.getElementById('toolPanelTitle').textContent = tool.label;
+  document.getElementById('toolPanelCount').textContent = `${yes.length} of ${activeData.length} roles (${tool.pct}%)`;
+  document.getElementById('toolCompanyList').innerHTML = yes.length
+    ? yes.map(d => `<div class="company-card"><div class="cc-header"><span class="cc-company">${Site.escapeHtml(d.company)}</span><span class="cc-role">${Site.escapeHtml(d.role)}</span></div></div>`).join('')
+    : '<div class="empty-state">None in current filter.</div>';
+  const panel = document.getElementById('toolCompanyPanel');
+  panel.style.display = 'block';
+  panel.focus();
+}
+
+const TOOL_GROUP_ORDER = ['Core','Warehouse','Cloud','BI','Ingestion','Orchestration','Compute','Streaming','Quality','Practice','Infra'];
+
+function buildToolChart(data) {
+  const n = data.length||1;
+  sortedTools = TOOLS.map(t=>({...t,pct:Math.round(data.filter(d=>String(d[t.key]).toLowerCase()==='true').length/n*100)}));
+  document.getElementById('toolCompanyPanel').style.display = 'none';
+  const dbtPct = sortedTools.find(t=>t.key==='has_dbt')?.pct ?? 0;
+  document.getElementById('stackBody').innerHTML =
+    `SQL and dbt are the baseline. Not knowing either rules you out of most roles. After the core stack, there's a real cliff to niche tools. <strong>${dbtPct}% require dbt — real, but not universal.</strong> A meaningful share of this market runs on Databricks SQL, BigQuery-native pipelines, or Spark-first stacks instead.`;
+
+  const byGroup = {};
+  sortedTools.forEach(t => { (byGroup[t.group] = byGroup[t.group] || []).push(t); });
+  Object.values(byGroup).forEach(list => list.sort((a,b) => b.pct - a.pct));
+
+  const groupsHtml = TOOL_GROUP_ORDER.filter(g => byGroup[g]).map(g => {
+    const rows = byGroup[g].map(t => `
+      <button type="button" class="tool-row" data-key="${t.key}">
+        <span class="tool-row-label">${t.label}</span>
+        <span class="tool-row-track"><span class="tool-row-fill" style="width:${Math.max(t.pct,2)}%;background:${GC[g]}"></span></span>
+        <span class="tool-row-n">${t.pct}%<span class="sr-only"> of roles. Show the companies</span></span>
+      </button>`).join('');
+    return `<div class="tool-group"><div class="tool-group-title">${g}</div>${rows}</div>`;
+  }).join('');
+  const wrap = document.getElementById('toolGroups');
+  wrap.innerHTML = groupsHtml;
+  wrap.querySelectorAll('.tool-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const tool = sortedTools.find(t => t.key === row.dataset.key);
+      if (tool) buildToolCompanyList(tool);
+    });
+  });
+}
+
+// ── Salary: dumbbell of annual ranges, grouped by currency ──
+// Restricted to salary_period === 'annual' — the corpus also has monthly-quoted
+// figures (Dutch/German market convention) and figures with no period stated at all;
+// mixing either into this chart would silently distort the scale (see 2026-08-01 audit,
+// which also removed 4 salary values found to have no basis in their own JD's archived
+// text — this chart only ever reflects extracted, not estimated, figures).
+const SALARY_CUR_COLOR = { EUR: '#3d4452', GBP: '#eb6834', USD: '#16a34a', JPY: '#9ca3af' };
+const SALARY_CUR_SYM   = { EUR: '€', GBP: '£', USD: '$', JPY: '¥' };
+function salaryFmt(n) { return Math.round(n/1000) + 'k'; }
+
+function buildSalary(data) {
+  const annual = data.filter(d => d.salary_period === 'annual' && d.salary_min && d.salary_max);
+  const n = annual.length;
+  const nAll = data.filter(d => d.salary_min && d.salary_max).length;
+  document.getElementById('salaryBody').innerHTML =
+    `${nAll} of ${data.length} filtered postings named a salary at all — most in this market state none. Sample skews EU/UK; companies willing to disclose are not necessarily representative of the market overall. The summary below uses all ${nAll}; the sections beneath it show the individual postings, extracted-only or converted/estimated.`;
+  document.getElementById('salaryCaveat').innerHTML = n < 5
+    ? `Too few filtered postings (n=${n}) with an explicitly stated annual range to chart meaningfully — widen the role filter above.`
+    : `n=${n} postings stated an explicit annual range (${nAll - n} more stated a monthly figure or a number with no period at all, excluded here to avoid mixing scales). Each line is one posting's own stated min–max; nothing in this chart is inferred or averaged.`;
+
+  const wrap = document.getElementById('salaryChart');
+  if (n < 5) { wrap.innerHTML = ''; return; }
+
+  const byCurrency = {};
+  annual.forEach(d => { (byCurrency[d.salary_currency] = byCurrency[d.salary_currency] || []).push(d); });
+  const currencies = Object.keys(byCurrency).sort((a,b) => byCurrency[b].length - byCurrency[a].length);
+
+  const legendHtml = currencies.map(cur => `
+    <div class="legend-item"><div class="legend-dot" style="background:${SALARY_CUR_COLOR[cur]||'#9ca3af'}"></div>${cur} (n=${byCurrency[cur].length})</div>`).join('');
+
+  const groupsHtml = currencies.map(cur => {
+    const rows = byCurrency[cur].slice().sort((a,b) => (parseFloat(a.salary_min)+parseFloat(a.salary_max)) - (parseFloat(b.salary_min)+parseFloat(b.salary_max)));
+    const vals = rows.flatMap(d => [parseFloat(d.salary_min), parseFloat(d.salary_max)]);
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    const pad = (hi - lo) * 0.08 || 1;
+    const axisMin = Math.max(0, lo - pad), axisMax = hi + pad;
+    const pct = v => ((v - axisMin) / (axisMax - axisMin)) * 100;
+    const color = SALARY_CUR_COLOR[cur] || '#9ca3af';
+    const sym = SALARY_CUR_SYM[cur] || '';
+
+    const rowsHtml = rows.map(d => {
+      const x1 = pct(parseFloat(d.salary_min)), x2 = pct(parseFloat(d.salary_max));
+      return `
+      <div class="salary-row" data-jd="${d.jd_id}">
+        <div class="salary-row-label"><b>${Site.escapeHtml(d.company)}</b>${Site.FIELDS.seniority.name[d.seniority]||d.seniority||''}</div>
+        <div class="salary-row-track">
+          <div class="salary-range-line" style="left:${x1}%;width:${Math.max(x2-x1,0.5)}%;background:${color}"></div>
+          <div class="salary-range-dot" style="left:${x1}%;background:${color}"></div>
+          <div class="salary-range-dot" style="left:${x2}%;background:${color}"></div>
+          <div class="salary-range-value" style="left:${x2}%">${sym}${salaryFmt(d.salary_min)}–${sym}${salaryFmt(d.salary_max)}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    return `
+      <div class="salary-group">
+        <div class="salary-group-title">${cur} — annual (n=${rows.length})</div>
+        ${rowsHtml}
+        <div class="salary-axis-ticks">
+          <div class="salary-axis-spacer"></div>
+          <div class="salary-axis-inner">
+            <span class="salary-tick" style="left:0%">${sym}${salaryFmt(axisMin)}</span>
+            <span class="salary-tick" style="left:50%;transform:translateX(-50%)">${sym}${salaryFmt((axisMin+axisMax)/2)}</span>
+            <span class="salary-tick" style="left:100%;transform:translateX(-100%)">${sym}${salaryFmt(axisMax)}</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  wrap.innerHTML = `<div class="salary-legend">${legendHtml}</div>${groupsHtml}`;
+
+  wrap.querySelectorAll('.salary-row').forEach(row => {
+    const rec = annual.find(d => d.jd_id === row.dataset.jd);
+    if (!rec) return;
+    row.addEventListener('mousemove', e => {
+      const sym = SALARY_CUR_SYM[rec.salary_currency] || '';
+      Site.showTip(`
+        <div class="tt-company">${Site.escapeHtml(rec.company)}</div>
+        <div class="tt-role">${Site.escapeHtml(rec.role)}</div>
+        <div class="tt-field"><div class="tt-label">Range</div><div class="tt-quote">${sym}${Number(rec.salary_min).toLocaleString()}–${sym}${Number(rec.salary_max).toLocaleString()} ${rec.salary_currency} / year</div></div>
+        <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.FIELDS.seniority.name[rec.seniority]||rec.seniority||'—'}</div></div>`, e.clientX, e.clientY);
+    });
+    row.addEventListener('mouseleave', Site.hideTip);
+  });
+}
+
+// ── Salary (estimated): normalizes every disclosed figure to EUR/annual ──
+// This is a DIFFERENT, deliberately separate view from buildSalary() above.
+// buildSalary() only ever plots extracted figures (salary_period === 'annual',
+// stated explicitly in the source JD) — that discipline exists because a prior
+// audit found fabricated/cross-contaminated salary values and inferred-from-
+// magnitude periods had silently corrupted an earlier version of this chart
+// (see analysis git history, "fix(data): correct fabricated/mislabeled salary
+// data"). This view knowingly reintroduces estimation — fixed FX rates, and a
+// magnitude+region heuristic for the ~40% of records with no stated period —
+// to answer "what's the market actually paying" at a usable sample size. Every
+// inferred cell is flagged inline (row marker + tooltip breakdown) precisely
+// so this estimated view is never mistaken for the extraction-only one above it.
+const SALARY_FX_TO_EUR = { EUR: 1.0, GBP: 1.17, USD: 0.92, PLN: 0.23, JPY: 0.0061, VND: 0.000038 };
+// Below this EUR-equivalent monthly-scale threshold, a no-period figure reads as
+// a monthly wage (matches this corpus's real monthly range, e.g. Dutch/German
+// listings quoting €2,000–€8,000/month); above it, annual. Applied per-currency
+// after FX conversion so it isn't distorted by any single currency's raw scale.
+const SALARY_INFERENCE_THRESHOLD_EUR = 12000;
+
+function estimateSalaryEUR(d) {
+  const cur = d.salary_currency;
+  const fx = SALARY_FX_TO_EUR[cur];
+  if (!fx || !d.salary_min) return null;
+  let period = d.salary_period;
+  let periodInferred = false;
+  if (period !== 'annual' && period !== 'monthly') {
+    const loEur = parseFloat(d.salary_min) * fx;
+    period = loEur < SALARY_INFERENCE_THRESHOLD_EUR ? 'monthly' : 'annual';
+    periodInferred = true;
+  }
+  const mult = period === 'monthly' ? 12 : 1;
+  const lo = Math.round(parseFloat(d.salary_min) * fx * mult);
+  const hi = Math.round((parseFloat(d.salary_max) || parseFloat(d.salary_min)) * fx * mult);
+  return { lo, hi, mid: (lo + hi) / 2, period, periodInferred, currencyConverted: cur !== 'EUR' };
+}
+
+function buildSalaryEstimated(data) {
+  const withSalary = data.filter(d => d.salary_min && d.salary_currency && SALARY_FX_TO_EUR[d.salary_currency]);
+  const est = withSalary.map(d => ({ d, e: estimateSalaryEUR(d) })).filter(x => x.e);
+  const n = est.length;
+  const nExcluded = data.filter(d => d.salary_min).length - n;
+
+  document.getElementById('salaryEstCaveat').innerHTML = n < 5
+    ? `Too few filtered postings (n=${n}) to chart — widen the role filter above.`
+    : `n=${n} postings normalized to EUR/annual${nExcluded ? ` (${nExcluded} more disclosed a figure in a currency without a conversion rate here and are excluded)` : ''}. <b style="color:#92400e">${est.filter(x=>x.e.periodInferred).length} of ${n}</b> had no stated pay period — for those, monthly vs. annual was inferred from the figure's EUR-equivalent scale (below ${(SALARY_INFERENCE_THRESHOLD_EUR/1000)}k ≈ monthly, matching this corpus's real monthly-quoted range), not read from the JD text. FX rates are fixed, illustrative spot rates, not the rate at time of posting. Treat this chart as directional market shape, not individual-posting accuracy.`;
+
+  const wrap = document.getElementById('salaryEstChart');
+  if (n < 5) { wrap.innerHTML = ''; return; }
+
+  const rows = est.slice().sort((a, b) => a.e.mid - b.e.mid);
+  const vals = rows.flatMap(x => [x.e.lo, x.e.hi]);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.05 || 1;
+  const axisMin = Math.max(0, lo - pad), axisMax = hi + pad;
+  const pct = v => ((v - axisMin) / (axisMax - axisMin)) * 100;
+
+  const inferredCount = rows.filter(x => x.e.periodInferred).length;
+  const legendHtml = `
+    <div class="legend-item"><div class="legend-dot" style="background:#3d4452"></div>Stated period (n=${n - inferredCount})</div>
+    <div class="legend-item"><div class="legend-dot inferred"></div>Inferred period * (n=${inferredCount})</div>`;
+
+  const rowsHtml = rows.map(({ d, e }) => {
+    const x1 = pct(e.lo), x2 = pct(e.hi);
+    const color = e.periodInferred ? '#d97706' : '#3d4452';
+    return `
+      <div class="salary-row${e.periodInferred ? ' inferred' : ''}" data-jd="${d.jd_id}">
+        <div class="salary-row-label"><b>${Site.escapeHtml(d.company)}</b>${Site.FIELDS.seniority.name[d.seniority]||d.seniority||''}</div>
+        <div class="salary-row-track">
+          <div class="salary-range-line" style="left:${x1}%;width:${Math.max(x2-x1,0.5)}%;background:${color}${e.periodInferred?';opacity:0.75':''}"></div>
+          <div class="salary-range-dot" style="left:${x1}%;background:${color}"></div>
+          <div class="salary-range-dot" style="left:${x2}%;background:${color}"></div>
+          <div class="salary-range-value" style="left:${x2}%">€${salaryFmt(e.lo)}–€${salaryFmt(e.hi)}</div>
+        </div>
+      </div>`;
+  }).join('');
+
+  wrap.innerHTML = `<div class="salary-est-legend">${legendHtml}</div>
+    <div class="salary-group">
+      ${rowsHtml}
+      <div class="salary-axis-ticks">
+        <div class="salary-axis-spacer"></div>
+        <div class="salary-axis-inner">
+          <span class="salary-tick" style="left:0%">€${salaryFmt(axisMin)}</span>
+          <span class="salary-tick" style="left:50%;transform:translateX(-50%)">€${salaryFmt((axisMin+axisMax)/2)}</span>
+          <span class="salary-tick" style="left:100%;transform:translateX(-100%)">€${salaryFmt(axisMax)}</span>
+        </div>
+      </div>
+    </div>`;
+
+  wrap.querySelectorAll('.salary-row').forEach(row => {
+    const rec = rows.find(x => x.d.jd_id === row.dataset.jd);
+    if (!rec) return;
+    const { d, e } = rec;
+    row.addEventListener('mousemove', ev => {
+      const assumptions = [];
+      if (e.currencyConverted) assumptions.push(`Converted ${d.salary_currency} → EUR at a fixed illustrative rate`);
+      if (e.periodInferred) assumptions.push(`No period stated — inferred <b>${e.period}</b> from magnitude`);
+      else assumptions.push(`Period stated as <b>${e.period}</b> in the JD`);
+      Site.showTip(`
+        <div class="tt-company">${Site.escapeHtml(d.company)}</div>
+        <div class="tt-role">${Site.escapeHtml(d.role)}</div>
+        <div class="tt-field"><div class="tt-label">Original</div><div class="tt-quote">${Number(d.salary_min).toLocaleString()}–${Number(d.salary_max||d.salary_min).toLocaleString()} ${d.salary_currency}${d.salary_period ? ' / '+d.salary_period : ''}</div></div>
+        <div class="tt-field"><div class="tt-label">Estimated EUR/annual</div><div class="tt-quote">€${e.lo.toLocaleString()}–€${e.hi.toLocaleString()}</div></div>
+        <div class="tt-field"><div class="tt-label">Assumptions</div><div class="tt-quote">${assumptions.join('<br>')}</div></div>
+        <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.FIELDS.seniority.name[d.seniority]||d.seniority||'—'}</div></div>`, ev.clientX, ev.clientY);
+    });
+    row.addEventListener('mouseleave', Site.hideTip);
+  });
+
+  buildSalaryEstSeniority(est);
+}
+
+const SENIORITY_ORDER = ['junior', 'mid', 'senior', 'staff', 'lead', 'manager'];
+function buildSalaryEstSeniority(est) {
+  document.getElementById('salaryEstSenioritySub').textContent =
+    `Median of each posting's EUR/annual-equivalent midpoint, grouped by title band. The bar spans the observed min–max within that band, and n is shown per band`;
+  const bySen = {};
+  est.forEach(({ d, e }) => { (bySen[d.seniority] = bySen[d.seniority] || []).push(e.mid); });
+  const allMids = est.map(x => x.e.mid);
+  const axisMin = 0, axisMax = Math.max(...allMids) * 1.05;
+  const pct = v => (v / axisMax) * 100;
+
+  const rowsHtml = SENIORITY_ORDER.filter(s => bySen[s] && bySen[s].length).map(s => {
+    const vals = bySen[s].slice().sort((a,b) => a-b);
+    const m = vals.length;
+    const median = m % 2 ? vals[(m-1)/2] : (vals[m/2-1]+vals[m/2])/2;
+    const lo = vals[0], hi = vals[m-1];
+    return `
+      <div class="senior-sal-row">
+        <div class="senior-sal-label">${Site.FIELDS.seniority.name[s]||s} <span style="color:var(--muted);font-weight:500">n=${m}</span></div>
+        <div class="senior-sal-track">
+          <div class="senior-sal-range" style="left:${pct(lo)}%;width:${Math.max(pct(hi)-pct(lo),0.5)}%"></div>
+          <div class="senior-sal-median" style="left:${pct(median)}%"></div>
+        </div>
+        <div class="senior-sal-value">€${salaryFmt(median)}</div>
+      </div>`;
+  }).join('');
+  document.getElementById('salaryEstSeniority').innerHTML = rowsHtml || `<p style="font-size:var(--t-sm);color:var(--muted)">Not enough records per band to summarize.</p>`;
+}
+
+// ── Responsibility taxonomy: theme prevalence + co-occurrence (lift) ──
+// Lift(A,B) = P(A and B) / (P(A) * P(B)) — how much more (or less) often two themes
+// co-occur than you'd expect if a JD's responsibilities were assembled from each theme
+// independently. Lift alone rewards rare-pair coincidences with tiny support, so pairs
+// are also required to clear a minimum joint count (RT_COOC_MIN_N) before ranking.
+const RT_COOC_MIN_N = 8;
+
+function buildResponsibilityTaxonomy(data) {
+  const withTheme = data.filter(d => Panels.RT_THEME_ORDER.some(t => d[Panels.RT_THEME_FIELDS[t]] !== undefined));
+  document.getElementById('rtN').textContent = withTheme.length;
+
+  // Co-occurrence: for every theme pair, P(A), P(B), P(A&B), lift.
+  const pairs = [];
+  for (let i = 0; i < Panels.RT_THEME_ORDER.length; i++) {
+    for (let j = i + 1; j < Panels.RT_THEME_ORDER.length; j++) {
+      const [tA, tB] = [Panels.RT_THEME_ORDER[i], Panels.RT_THEME_ORDER[j]];
+      const [fA, fB] = [Panels.RT_THEME_FIELDS[tA], Panels.RT_THEME_FIELDS[tB]];
+      const both = withTheme.filter(d => d[fA] !== undefined && d[fB] !== undefined);
+      const nb = both.length;
+      if (nb < 20) continue; // too few JDs coded on both themes' underlying dims to trust a rate
+      const pA = both.filter(d => d[fA] === 'yes').length / nb;
+      const pB = both.filter(d => d[fB] === 'yes').length / nb;
+      const nAB = both.filter(d => d[fA] === 'yes' && d[fB] === 'yes').length;
+      const pAB = nAB / nb;
+      if (nAB < RT_COOC_MIN_N || pA === 0 || pB === 0) continue;
+      const lift = pAB / (pA * pB);
+      pairs.push({ tA, tB, lift, nAB, nb, pAB: Math.round(pAB * 100) });
+    }
+  }
+  pairs.sort((a, b) => b.lift - a.lift || b.nAB - a.nAB);
+
+  const list = document.getElementById('rtCoocList');
+  if (!pairs.length) {
+    list.innerHTML = `<p style="font-size:var(--t-sm);color:var(--muted)">Not enough co-coded pairs under this filter to compute co-occurrence.</p>`;
+    return;
+  }
+  const top = pairs.slice(0, 12);
+  list.innerHTML = top.map(p => `
+    <div class="rt-cooc-row">
+      <div class="rt-cooc-pair">${p.tA}<br><span style="color:var(--muted)">+ ${p.tB}</span></div>
+      <div class="rt-cooc-stat"><span class="rt-cooc-lift">${p.lift.toFixed(2)}×</span> lift<br>${p.pAB}% together (n=${p.nAB})</div>
+    </div>
+  `).join('');
+}
+
+// ── Panels and null results, grouped under their theme's sub-headings ──
+function buildPanels(data) {
+  const panels = Panels.relationships(data), cards = Panels.nulls(data);
+  document.querySelectorAll('[data-panels]').forEach(slot => {
+    const mine = panels.filter(panel => panel.theme === slot.dataset.panels);
+    const groups = [...new Set(mine.map(panel => panel.group))];
+    slot.innerHTML = groups.map(group => `<h3 class="theme-sub">${group}</h3><div class="rel-grid">${mine.filter(panel => panel.group === group).map(panel => Panels.renderFull(panel, data)).join('')}</div>`).join('');
+  });
+  document.querySelectorAll('[data-nulls]').forEach(slot => {
+    slot.innerHTML = cards.filter(card => card.theme === slot.dataset.nulls).map(Panels.renderNull).join('');
+  });
+  document.querySelectorAll('[data-overlap-note]').forEach(slot => { slot.innerHTML = Panels.overlapNote(data); });
+}
+
+// ── Filters: role and region, shared by every tab ──
+function inRegion(d, region) {
+  if (region === 'all') return true;
+  if (region === 'europe') return Site.EUROPE_REGIONS.has(d.geo_region);
+  return (d.geo_region || 'other') === region;
+}
+function buildRegionOptions() {
+  const counts = {};
+  ALL_DATA.forEach(d => { const r = d.geo_region || 'other'; counts[r] = (counts[r] || 0) + 1; });
+  const europe = ALL_DATA.filter(d => Site.EUROPE_REGIONS.has(d.geo_region)).length;
+  document.getElementById('filterRegion').innerHTML = [['all', `All regions (${ALL_DATA.length})`], ['europe', `Europe, all (${europe})`],
+    ...Object.keys(counts).sort((a, b) => counts[b] - counts[a]).map(r => [r, `${Site.REGION_NAME[r] || r} (${counts[r]})`])]
+    .map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+}
+function render() {
+  const role = document.getElementById('filterRoleType').value, region = document.getElementById('filterRegion').value;
+  activeData = ALL_DATA.filter(d => (role === 'all' || d.role_type === role) && inRegion(d, region));
+  document.getElementById('countBadge').innerHTML = `<strong>${Site.formatCount(activeData.length)}</strong> of ${Site.formatCount(ALL_DATA.length)} ads`;
+  document.getElementById('smallFilter').hidden = activeData.length >= 30;
+  buildStats(activeData);
+  buildPanels(activeData);
+  buildResponsibilityTaxonomy(activeData);
+  buildScatter(activeData);
+  buildOrientation();
+  buildToolChart(activeData);
+  buildSalary(activeData);
+  buildSalaryEstimated(activeData);
+  if (window.JDViz) JDViz.refresh();
+}
+
+// ── Tabs: one theme at a time; the address remembers it, and links to anything inside a theme open that theme ──
+const THEMES = ['job', 'tools', 'signals', 'ai', 'unsaid', 'ladder', 'explore'];
+// section ids from the earlier layout of this page, so old links still land somewhere sensible
+const OLD_ANCHORS = { summary: 'explore', tested: 'job', relationships: 'signals', 'responsibility-taxonomy': 'job', nulls: 'signals', explorer: 'explore',
+  orientation: 'explore', stack: 'tools', lag: 'ai', unsaid: 'unsaid', salary: 'unsaid', juniors: 'ladder', 'moving-up': 'ladder' };
+function themeOf(id) {
+  if (THEMES.includes(id.replace(/^theme-/, ''))) return id.replace(/^theme-/, '');
+  if (OLD_ANCHORS[id]) return OLD_ANCHORS[id];
+  const element = document.getElementById(id), panel = element && element.closest('.theme-panel');
+  return panel ? panel.id.replace(/^theme-/, '') : null;
+}
+function showTheme(theme, { focus = false, remember = true } = {}) {
+  document.querySelectorAll('.theme-tab').forEach(tab => {
+    const on = tab.dataset.theme === theme;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    if (on && focus) tab.focus();
+  });
+  document.querySelectorAll('.theme-panel').forEach(panel => { panel.hidden = panel.id !== `theme-${theme}`; });
+  if (remember) history.replaceState(null, '', `#theme-${theme}`);
+}
+function followHash() {
+  const id = decodeURIComponent((location.hash || '').slice(1));
+  const theme = id ? themeOf(id) : null;
+  showTheme(theme || 'job', { remember: false });
+  const target = id && !id.startsWith('theme-') && document.getElementById(id);
+  if (target) {
+    target.scrollIntoView({ block: 'start' });
+    target.classList.add('flash');
+    setTimeout(() => target.classList.remove('flash'), 2000);
+  }
+}
+function bindTabs() {
+  const list = document.getElementById('themeTabs');
+  list.addEventListener('click', event => { const tab = event.target.closest('.theme-tab'); if (tab) showTheme(tab.dataset.theme); });
+  list.addEventListener('keydown', event => {
+    const tabs = [...list.querySelectorAll('.theme-tab')], i = tabs.indexOf(document.activeElement);
+    const to = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+    if (i < 0 || to === undefined) return;
+    event.preventDefault();
+    showTheme(tabs[to].dataset.theme, { focus: true });
+  });
+  window.addEventListener('hashchange', followHash);
+}
+
+// ── Load: the ads and their duties first, then the quoted lines and evidence, which only some charts show ──
+bindTabs();
+Site.load(['ads', 'themes']).then(([ads, themes]) => {
+  ALL_DATA = Panels.prepare(ads, themes);
+  buildRegionOptions();
+  document.getElementById('filterRoleType').addEventListener('change', render);
+  document.getElementById('filterRegion').addEventListener('change', render);
+  document.getElementById('xAxis').addEventListener('change', () => buildScatter(activeData));
+  document.getElementById('colourBy').addEventListener('change', () => buildScatter(activeData));
+  document.getElementById('orientationDim').addEventListener('change', buildOrientation);
+  render();
+  JDViz.init({ rows: () => activeData, themes });
+  followHash();
+  return Site.load(['quotes', 'evidence']).then(([quotes, evidence]) => {
+    ALL_DATA.forEach(d => { d.evidence = evidence[d.jd_id] || {}; });
+    JDViz.setQuotes(quotes);
+    buildOrientation();
+  });
+}).catch(error => Site.loadFailed(document.getElementById('main'), error));

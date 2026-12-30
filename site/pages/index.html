@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head %}
+<link rel="stylesheet" href="{% asset assets/story.css %}">
+<link rel="stylesheet" href="{% asset assets/hero-quote.css %}">
+</head>
+<body class="page-story">
+{% include masthead %}
+
+<main id="main" tabindex="-1" class="story">
+<header class="story-head">
+  <p class="kicker">Snapshot one · {% fact saved_span %}</p>
+  <h1>A job ad is a record of what we expect from each other</h1>
+  <p class="dek">We read {% fact n_ads %} analytics-engineering job ads to see what they ask for, and what they leave out.</p>
+  <div id="heroQuote"></div>
+</header>
+
+<div class="story-figures" data-figures aria-label="Headline figures"></div>
+
+<section class="chapter chapter-intro">
+  <p>One study read millions of newspaper job ads from 1940 to 2000. The job titles stayed the same, while the work inside them changed. These ads are a first snapshot of analytics engineering, to compare with later ones.</p>
+  <p>They come from one person's job search, mostly in English, so they lean senior and European. Read every number as this snapshot's habit, not the size of the market.</p>
+</section>
+
+<section class="chapter" id="job">
+  <p class="kicker"><span class="chapter-num">1</span>What is an analytics engineer?</p>
+  <h2>Same title, different jobs</h2>
+  <p>Ads use hundreds of titles, and one title can cover several jobs. Underneath, most ads ask for the same few duties. The differences sit at the edges.</p>
+  <div data-cards="duties" data-variant="story"></div>
+  <a class="chapter-more" href="full-analysis.html#theme-job">Titles, duties and the duties that travel together</a>
+</section>
+
+<section class="chapter" id="tools">
+  <p class="kicker"><span class="chapter-num">2</span>What the tools say</p>
+  <h2>The stack tells you more than the title</h2>
+  <p>Hold the level fixed, and the tools an ad names still go with a different kind of job. Ads built on dbt and ads built on Power BI describe different work.</p>
+  <div data-cards="stack" data-variant="story"></div>
+  <a class="chapter-more" href="full-analysis.html#theme-tools">Every tool, the tools that come in families, and where your own set lands</a>
+</section>
+
+<section class="chapter" id="signals">
+  <p class="kicker"><span class="chapter-num">3</span>Reading between the lines</p>
+  <h2>The ad gives away more than it says</h2>
+  <p>Company stage, the risks an ad names and who wrote it all go with the real job. The strongest pattern in the data is about stage: building from scratch is an early-stage job.</p>
+  <div data-panel="rel-maturity-mission"></div>
+  <div class="also">
+    <h3>Two more patterns</h3>
+    <ul>
+      <li><a href="full-analysis.html#rel-domain-stakeholder" data-takeaway="rel-domain-stakeholder"></a></li>
+      <li><a href="full-analysis.html#rel-authorship-autonomy" data-takeaway="rel-authorship-autonomy"></a></li>
+    </ul>
+  </div>
+  <a class="chapter-more" href="full-analysis.html#theme-signals">Every pattern on scope and stakes, and the ones that did not hold</a>
+</section>
+
+<section class="chapter" id="ai">
+  <p class="kicker"><span class="chapter-num">4</span>Do ads keep up with the work?</p>
+  <h2>Ads ask for AI, often for older work under a new name</h2>
+  <p>An ad is written from the team that exists today, so new work turns up late. Many ads ask for AI, but vaguely. One concrete thing behind the ask is a semantic layer: one place that defines each metric, so people and AI agents get the same answer.</p>
+  <div data-cards="semantic" data-variant="story"></div>
+  <a class="chapter-more" href="full-analysis.html#theme-ai">Who asks for AI, what they mean, and whether the ask is growing</a>
+</section>
+
+<section class="chapter" id="unsaid">
+  <p class="kicker"><span class="chapter-num">5</span>What do ads leave unsaid?</p>
+  <h2>The ad asks a lot and tells little</h2>
+  <p>The employer knows the pay, the team and the interview. The candidate knows what the ad says. Where a law asks for the pay, ads give it.</p>
+  <div data-cards="disclose" data-variant="story"></div>
+  <a class="chapter-more" href="full-analysis.html#theme-unsaid">Pay, where you work, languages, and how region changes an ad</a>
+</section>
+
+<section class="chapter" id="ladder">
+  <p class="kicker"><span class="chapter-num">6</span>How you move up</p>
+  <h2>The path up is unwritten, but the verbs climb</h2>
+  <p>Each ad describes one level, never the path between them. Read across the levels and the path appears. The core skills stay flat, while setting direction and mentoring climb.</p>
+  <div data-cards="ladder" data-variant="story"></div>
+  <a class="chapter-more" href="full-analysis.html#theme-ladder">What each level adds, and what a senior title promises</a>
+</section>
+
+<section class="chapter" id="door">
+  <p class="kicker"><span class="chapter-num">7</span>Who will be senior next?</p>
+  <h2>Few ways in today means few seniors tomorrow</h2>
+  <p>Senior ads ask people to teach. But today's juniors are the seniors teams will need in five years. If few of them get in, who will today's seniors mentor?</p>
+  <div data-cards="levels" data-variant="story"></div>
+  <a class="chapter-more" href="full-analysis.html#juniors">What junior ads ask for, and every junior ad one by one</a>
+</section>
+
+<section class="chapter chapter-close" id="close">
+  <h2>No one knows exactly. The job description is still ours to write.</h2>
+  <p>There is no shared template for the job, so each ad is a choice. Write down what you expect, what it pays, what it takes to move up, and who will teach.</p>
+  <div class="close-cards">
+    <div class="close-card"><b>If you're hiring</b>Start from the shared core, then name what is yours. State the pay, the interview and who will teach the new hire. <a href="toolkit.html#write">Questions for writing an ad</a></div>
+    <div class="close-card"><b>If you're moving up</b>Practise the next verb on the work you already do, and move closer to the business. If you mentor, say so in your team's junior ad.</div>
+    <div class="close-card"><b>If you're starting out</b>The core is the same everywhere, and no two ads are alike. Apply to the doors that exist, and pitch your own mix. <a href="toolkit.html#check">A checklist for reading an ad</a></div>
+  </div>
+</section>
+
+<aside class="about-box">
+  <h2>About these numbers</h2>
+  <p>{% fact n_ads %} ads from {% fact n_employers %} employers, saved {% fact saved_span %}. Each ad was read against a fixed set of questions, and each chart is worked out from those readings. Open "The numbers and how they were worked out" under any chart for its test and method.</p>
+  <p><a href="methodology.html">How this was made</a> · <a href="full-analysis.html">Every chart, with filters</a> · <a href="methodology.html#get-the-data">Download the data</a></p>
+</aside>
+</main>
+
+{% include footer %}
+<script src="{% asset assets/hero-quote.js %}"></script>
+<script src="{% asset assets/site.js %}"></script>
+<script src="{% asset assets/panels.js %}"></script>
+<script src="{% asset assets/viz.js %}"></script>
+<script src="{% asset assets/story.js %}"></script>
+</body>
+</html>
