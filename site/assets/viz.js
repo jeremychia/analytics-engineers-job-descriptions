@@ -131,9 +131,9 @@
     const valueText = item => (options.value ? options.value(item) : `${percent(item.count, item.total)}%`);
     const html = items.map((item, i) => {
       const width = options.width ? options.width(item) : 100 * item.count / (item.total || 1), inside = width > 78;
-      const divider = options.divider && i === options.divider.after ? `<div class="sv-bdivide"><span>${options.divider.text}</span></div>` : '';
+      const divider = options.divider && i === options.divider.after ? `<div class="sv-bdivide">${options.divider.text ? `<span>${options.divider.text}</span>` : ''}</div>` : '';
       const tip = `<b>${valueText(item)}</b> ${escapeHtml(item.label)}<br><span>${item.count} of ${item.total}</span>`;
-      return `${divider}<div class="sv-brow${item.active ? ' sv-active' : ''}${item.core ? ' sv-core' : ''}${item.action ? ' sv-click' : ''}"${clickable(item.action)}${tipAttribute(tip)}>`
+      return `${divider}<div class="sv-brow${item.active ? ' sv-active' : ''}${item.core ? ' sv-core' : ''}${item.rest ? ' sv-rest' : ''}${item.action ? ' sv-click' : ''}"${clickable(item.action)}${tipAttribute(tip)}>`
         + `<div class="sv-blabel">${escapeHtml(item.label)}</div><div class="sv-btrack"><div class="sv-bfill" style="width:${width}%"></div>`
         + `<span class="sv-bval${inside ? ' sv-in' : ''}" style="${inside ? `right:calc(${100 - width}% + 6px)` : `left:calc(${width}% + 6px)`}">${valueText(item)}</span></div></div>`;
     }).join('');
@@ -215,8 +215,10 @@
       const last = coordinates[coordinates.length - 1];
       endLabels.push({ x: last[0], y: last[1], text: `${line.name} ${shareOf(line.points[line.points.length - 1])}%`, colour: line.colour });
     });
-    endLabels.sort((a, b) => a.y - b.y).forEach((label, i, all) => { label.labelY = i ? Math.max(label.y, all[i - 1].labelY + 16) : label.y; });
-    endLabels.forEach(label => { svg += `<line x1="${label.x + 8}" x2="${label.x + 20}" y1="${label.y}" y2="${label.labelY}" stroke="${label.colour}" stroke-width="1.5"/><text x="${label.x + 24}" y="${label.labelY + 4}" class="sv-end">${escapeHtml(label.text)}</text>`; });
+    const wrap = text => text.split(' ').reduce((lines, word) => { const last = lines[lines.length - 1]; if (last && (last + ' ' + word).length <= 22) lines[lines.length - 1] = last + ' ' + word; else lines.push(word); return lines; }, []);
+    endLabels.forEach(label => { label.lines = wrap(label.text); });   // the right margin holds about 22 characters, so a longer label takes a second line
+    endLabels.sort((a, b) => a.y - b.y).forEach((label, i, all) => { label.labelY = i ? Math.max(label.y, all[i - 1].labelY + 15 * all[i - 1].lines.length + 2) : label.y; });
+    endLabels.forEach(label => { svg += `<line x1="${label.x + 8}" x2="${label.x + 20}" y1="${label.y}" y2="${label.labelY}" stroke="${label.colour}" stroke-width="1.5"/><text x="${label.x + 24}" y="${label.labelY + 4}" class="sv-end">${label.lines.map((line, i) => `<tspan x="${label.x + 24}" dy="${i ? 15 : 0}">${escapeHtml(line)}</tspan>`).join('')}</text>`; });
     points.forEach((point, i) => {
       const band = points.length > 1 ? plotWidth / (points.length - 1) : plotWidth;
       const tip = `<b>${escapeHtml(point.label)}</b>` + series.map(line => {
@@ -320,12 +322,16 @@
           profile = dumbbell(items, { name: `"${picked}" ads (${inTitle.length})`, colour: COLOUR.accent }, { name: `All other ads (${others.length})`, colour: COLOUR.grey });
           difference = ` The biggest difference is ${lower(items[0].label)}: ${shareOf(items[0].first)}% of "${escapeHtml(picked)}" ads against ${shareOf(items[0].second)}% of the rest.`;
         }
-        const engineer = byTitle['Analytics Engineer'] || 0;
+        const engineer = byTitle['Analytics Engineer'] || 0, shownTop = ranked.slice(0, 6), rest = rows.length - shownTop.reduce((sum, [, count]) => sum + count, 0);
+        const storyBars = rankedBars([...shownTop.map(([title, count]) => ({ label: title, count, total: rows.length, core: title === 'Analytics Engineer' })),
+          { label: `The other ${formatCount(ranked.length - shownTop.length)} titles`, count: rest, total: rows.length, rest: true }], { divider: { after: shownTop.length, text: '' } });
         return {
+          storyChart: storyBars, storyTips: null,   // the duties figure below it carries the chapter's advice
+          title: engineer ? `One title leads, but ${formatCount(ranked.length)} names are in use` : undefined,
           stat: `${formatCount(rows.length)} ads use ${formatCount(rawTitles)} different titles. With level words and team names removed, ${formatCount(ranked.length)} remain, and "Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads.${difference}`,
           test: view.themeSets ? tallyLine(profile.held, THEMES.length, `kinds of duty differ beyond chance between "${escapeHtml(picked)}" ads and all other ads (two-proportion tests, Holm-corrected)`) : countLine('loading the duties…'),
           takeaway: `Titles bunch on a few names: the top three cover ${percent(topThree, rows.length)}% of ads. But one name covers many jobs${view.themeSets ? `: "${escapeHtml(picked)}" ads differ from the rest on ${plural(profile.held, 'kind')} of duty` : ''}. Pick a title on the left to compare it.`,
-          headline: `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
+          headline: engineer ? `"Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads. The next five titles cover ${percent(shownTop.slice(1).reduce((sum, [, count]) => sum + count, 0), rows.length)}%, and the other ${formatCount(ranked.length - shownTop.length)} share the remaining ${percent(rest, rows.length)}%.` : `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
           method: `Titles are cleaned before counting: anything after a dash, comma, bracket or bar is dropped (team names, places, "m/f/d"), and level words such as senior, junior, lead, staff and principal are removed. The comparison uses the duties read from each ad's list of responsibilities, sorted into ${THEMES.length} kinds of work; each dot is the share of ads that list at least one duty of that kind. Ads without a list of responsibilities are left out of the comparison.`,
           tips: { seeker: 'Search by title to find ads, then read the duties to decide. If the duties lean to dashboards, it is a reporting job whatever the title says.', manager: 'Your title will be read as one of a dozen names. The duties tell a candidate which job it is, so put the defining ones first.' },
           chart: { html: `<div class="sv-two"><div>${subheading('Most common titles, after cleaning. Click one to compare.')}${titleBars.html}</div><div>${subheading('Duties in those ads, against all other ads')}${profile.html}</div></div>`, table: profile.table || titleBars.table },
@@ -374,6 +380,8 @@
           + (sample.map(line => `<blockquote>${highlight(line.bullet, line.matched_text)}<cite>${escapeHtml(byId[line.jd_id].company)} · ${escapeHtml(byId[line.jd_id].role)}</cite></blockquote>`).join('') || note('No lines under this filter.'))
           + (sample.length < Math.min(lines.length, 24) ? '<button type="button" class="sv-opt sv-more" data-act="more" data-v="6">Show more lines</button>' : '') + '</div>';
         return {
+          title: settings.compare === 'none' ? `${core.length} duties make up the shared core of the job` : undefined,
+          headline: settings.compare === 'none' ? `Each appears in ${percent(core[core.length - 1].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads: ${core.slice(0, -1).map(share => lower(share.label)).join(', ')}, and ${lower(core[core.length - 1].label)}.` : undefined,   // the comma before "and" keeps labels that contain "and" apart
           stat, test, takeaway,
           method: `Each ad's list of responsibilities is split into single lines, and each line is matched against ${THEMES.length} kinds of work using fixed phrase lists. A line can match more than one kind. A share is the percentage of ads with at least one matching line. Comparisons use a two-proportion test for each kind of duty, then a Holm correction, because testing ${THEMES.length} kinds at once makes a chance gap more likely somewhere. The quoted lines are spread evenly across the matching lines in the current filter.`,
           tips: { seeker: 'Read an ad\'s duties against this core. If an ad lists only the core, the role is broad. If it leans hard on one edge, such as pipelines or dashboards, that edge is the job.', manager: 'Start from the shared core, then name the edge that makes your role different. Candidates compare your list against every other ad they read.' },
@@ -400,6 +408,7 @@
         return {
           stat: `${dimension.name[lead]}: ${shareOf(dbt)}% of dbt ads (n=${dbt[1]}) against ${shareOf(powerBi)}% of Power BI or Fabric ads (n=${powerBi[1]})${atLevel}.${test ? ` The link between stack and ${lower(dimension.label)} is ${strengthWord(test.effect)}.` : ''}`,
           test: significanceLine(test),
+          title: settings.field === 'autonomy_level' && holds(test) && shareOf(dbt) > shareOf(powerBi) ? 'dbt ads ask you to set direction more often than Power BI ads' : undefined,
           takeaway: `${dimension.name[lead]} appears in ${shareOf(dbt)}% of dbt ads and ${shareOf(powerBi)}% of Power BI ads${atLevel}. ${holds(test) ? 'The stacks go with different jobs, beyond chance.' : 'Under this filter, the gap could be chance.'} It is a pattern in ads, not proof that a tool causes the work.`,
           method: 'Ads are grouped by the modelling and BI tools they name: dbt without Power BI or Fabric, Power BI or Fabric without dbt, both, or neither. Each bar shows how the chosen reading splits inside a group. The test is a χ² test of independence across all four groups; V (Cramér\'s V) measures how strong the link is, from 0 (none) to 1 (total). Picking a level holds seniority fixed, because Power BI ads include more junior and mid roles.',
           tips: { seeker: 'Pick the job by what fills the ad. If you want to set direction and build models, look at the dbt ads first. If you like building reports, the Power BI ads are your market.', manager: 'Name the stack. It tells candidates more about the job than the title does, and it is the first thing they check.' },
@@ -499,6 +508,8 @@
         return {
           stat: `${shareOf(builders)}% of ads that ask you to build for AI name a semantic layer, against ${shareOf(users)}% of ads that ask you to use AI tools and ${shareOf(none)}% of ads with no AI ask${settings.level === 'all' ? '' : ` (${settings.level} level only)`}.`,
           test: significanceLine(test),
+          title: shareOf(builders) > shareOf(none) && holds(test) ? 'Some of the AI ask is the old metrics work' : undefined,
+          headline: shareOf(builders) > shareOf(none) && holds(test) ? `${shareOf(builders)}% of ads that ask you to build for AI name a semantic layer, the place that defines each metric. Only ${shareOf(none)}% of ads with no AI ask do.` : undefined,
           takeaway: shareOf(builders) > shareOf(none) && holds(test) ? 'Ads that ask for AI name a semantic layer more often, beyond chance. Some of the AI work is the old metrics work under a new name.' : 'Under this filter, ads that ask for AI do not name a semantic layer more often beyond chance.',
           method: 'A semantic layer is one place that defines each business metric, such as revenue or active users, so every dashboard and tool returns the same number. The match counts phrases such as "semantic layer" and "metrics layer". Power BI\'s "semantic model" is counted too, because ads use it for the same job. Picking a level rules out the idea that senior ads simply mention more of everything.',
           tips: { seeker: 'If an ad asks for AI, ask how the team defines its metrics. A good answer usually involves a semantic layer, and it is a skill you can show.', manager: 'If your AI plans rely on trusted metrics, say so and name the semantic layer. It is the concrete version of a vague AI line.' },
@@ -547,6 +558,7 @@
         return {
           stat: `Of all ads, ${joinList(told.map(item => `${item.share}% ${item.label}`))}.${payByRegion.length > 1 ? ` Among regions with at least 30 ads, pay is stated most in ${escapeHtml(payByRegion[0][0])} (${payByRegion[0][1]}%) and least in ${escapeHtml(payByRegion[payByRegion.length - 1][0])} (${payByRegion[payByRegion.length - 1][1]}%).` : ''}`,
           test: significanceLine(test, 'pay stated, by region'),
+          title: nycPay != null ? 'Most ads leave out the pay, unless the law requires it' : undefined,
           headline: nycPay != null ? `Only ${allPay}% of ads say what the job pays. In NYC metro, where the law asks for a range, ${nycPay}% do.` : undefined,
           storyChart: { html: payDots.html + note('Regions with fewer than 30 ads are left out.'), table: payDots.table },
           takeaway: `An ad asks a lot and tells little. Ads most often ${told[0].label} and ${told[1].label}; few ${told[told.length - 1].label} or ${told[told.length - 2].label}.${lawLine}`,
@@ -617,6 +629,7 @@
         return {
           stat: series.map(line => `${escapeHtml(line.name)}: ${shareOf(line.points[0])}% of junior ads, ${shareOf(line.points[line.points.length - 1])}% of lead ads`).join('. ') + '.',
           test: verdicts.map(item => significanceLine(item.test, escapeHtml(item.name))).join('<br>'),
+          title: verdicts.some(item => item.kind === 'climbs') && verdicts.some(item => item.kind === 'flat') ? `The asks to lead climb with level, while ${verdicts.find(item => item.kind === 'flat').name} stays flat` : undefined,
           takeaway: parts.length ? `Of what you picked, ${parts.join('; ')} from junior to lead. Pick other asks to see which climb.` : 'Pick something to follow up the ladder.',
           headline: series.length ? series.map((line, i) => {
             const shares = line.points.map(shareOf);
@@ -669,6 +682,7 @@
         return {
           stat: `${ratio ? `There is 1 junior ad for every ${ratio} at senior level or above (${juniors} against ${formatCount(seniorPlus)}).` : 'No junior ads under this filter.'} Junior ads are ${percent(juniors, rows.length)}% of all ads.${highest ? (test && test.p < 0.05 ? ` The junior share is highest among ${escapeHtml(highest[0])} ads (${highest[1]}% of ${formatCount(highest[2])}).` : ` The junior share is about the same in every group; the highest, ${escapeHtml(highest[0])} at ${highest[1]}% of ${formatCount(highest[2])} ads, is within chance.`) : ''}`,
           test: significanceLine(test, 'junior share differs'),
+          title: ratio && ratio >= 3 ? 'Few ads open the door to juniors' : undefined,
           takeaway: ratio ? `For every junior ad there are ${ratio} at senior level or above. Today's juniors are the seniors teams will need in five years, and these ads open few doors for them.` : 'No junior ads under this filter.',
           method: 'Level is read from each ad: junior, mid, senior, and lead and above (lead, staff and manager together). The ads come from one person\'s job search, which leans senior, so read the ratio as this snapshot\'s, not the market\'s. The test asks whether the junior share differs between the groups more than chance allows.',
           tips: { seeker: 'The doors are fewer, not shut. Apply to the junior ads that exist, and to the mid-level ads that ask for little experience.', manager: 'Opening a junior role is the cheapest way to have seniors in five years. If you do, say who will teach the new hire.' },
@@ -808,7 +822,7 @@
     const rows = view.rows(), out = card.build(rows, settings, story);
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ headline: out.headline || out.takeaway, chart: chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
+      panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, tips: 'storyTips' in out ? out.storyTips : out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
         source: `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
@@ -855,7 +869,9 @@
     });
   }
   function renderFigures(slot) {
-    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span></a></li>`).join('')}</ol>`;
+    const chapterOf = link => { const number = document.querySelector(`${link} .chapter-num`); return number ? number.textContent.trim() : ''; };
+    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>`
+      + `${chapterOf(item.link) ? `<em class="figures-go">Read chapter ${chapterOf(item.link)}<i aria-hidden="true"> →</i></em>` : ''}</a></li>`).join('')}</ol>`;
   }
 
   /* ── page API ── */
