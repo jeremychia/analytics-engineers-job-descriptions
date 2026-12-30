@@ -156,7 +156,7 @@ details.rel-details summary:hover { color: var(--text); }
 @media (max-width: 900px) { .sv-two { grid-template-columns: 1fr; } }
 /* ranked bars on one baseline */
 .sv-bars { display: flex; flex-direction: column; gap: 0.45rem; }
-.sv-brow { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; align-items: center; gap: 0.6rem; border-radius: var(--r-sm); padding: 0.1rem 0.2rem; }
+.sv-brow { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; align-items: center; gap: 0.6rem; border-radius: var(--r-sm); padding: 0.1rem 0.2rem; min-height: 24px; }
 .sv-click { cursor: pointer; }
 .sv-click:hover { background: var(--surface); }
 .sv-click:focus-visible { outline: 2px solid var(--accent); }
