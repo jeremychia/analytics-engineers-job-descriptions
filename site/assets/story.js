@@ -1,5 +1,29 @@
 /* The story page: the headline figures, one figure per chapter from viz.js, and the stage chapter's panels from panels.js. */
 renderHeroQuote(document.getElementById('heroQuote'));
+(function chapterBar() {   // a reading aid only: the chapter you are in and how far through the story you are
+  const chapters = [...document.querySelectorAll('.chapter[id]')].filter(section => section.querySelector('.chapter-num'));
+  const start = document.querySelector('.story-figures'), end = document.getElementById('close');
+  if (!chapters.length || !start || !end) return;
+  const bar = Object.assign(document.createElement('div'), { className: 'chapter-bar' });
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = '<div class="chapter-bar-text"></div><div class="chapter-bar-track"><div class="chapter-bar-fill"></div></div>';
+  document.body.append(bar);
+  const text = bar.querySelector('.chapter-bar-text'), fill = bar.querySelector('.chapter-bar-fill');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = window.innerHeight * 0.3, top = start.getBoundingClientRect().bottom, bottom = end.getBoundingClientRect().top;
+    bar.classList.toggle('chapter-bar-on', top < 0 && bottom > line);
+    const current = chapters.filter(section => section.getBoundingClientRect().top < line).pop();
+    if (current) text.textContent = current.querySelector('.kicker').textContent.replace(/^(\d+)/, '$1 · ') + ` (of ${chapters.length})`;
+    const through = (window.scrollY + line - (start.offsetTop + start.offsetHeight)) / Math.max(1, end.offsetTop - (start.offsetTop + start.offsetHeight));
+    fill.style.width = `${Math.max(0, Math.min(1, through)) * 100}%`;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();
 Site.load(['ads', 'themes']).then(([ads, themes]) => {
   Panels.prepare(ads, themes);
   JDViz.init({ rows: () => ads, themes });
