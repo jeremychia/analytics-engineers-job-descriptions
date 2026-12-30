@@ -7,7 +7,7 @@ When you add job descriptions to the corpus, regenerate the derived artifacts.
 Read it there rather than following a summary here. This file used to carry its own
 copy of the steps and silently went stale: it still described a 248-record corpus
 and a two-step pipeline, omitting the responsibility-taxonomy stage, the virtualenv
-it requires, and the hardcoded corpus-size strings in `index.html`.
+it requires, and the site build.
 
 ## Quick start
 
@@ -20,12 +20,18 @@ python3 scripts/regenerate_report.py
 ./.venv/bin/python analysis/responsibility_taxonomy.py
 ```
 
-Both are idempotent — re-running against an unchanged corpus produces no diff.
+```bash
+# 3. rebuild the site and check every page renders
+python3 scripts/build_site.py
+./.venv/bin/python scripts/check_site.py
+```
+
+Steps 1 and 2 are idempotent — re-running against an unchanged corpus produces no diff.
 
 Everything after that is judgment work the skill walks through: updating the
 statistics tables in `analysis/report.md`, re-testing every relationship panel
-against the new n (significance is not permanent), and refreshing the hardcoded
-corpus-size strings in `analysis/index.html`.
+against the new n (significance is not permanent), and checking the site shows the
+new corpus size.
 
 ## The pipeline
 
@@ -37,11 +43,10 @@ scripts/regenerate_report.py
            ↓
 analysis/data.json (compiled, disposable)
            ↓                              ↘
-index.html, full-analysis.html               analysis/responsibility_taxonomy.py
-(auto-fetch on page load)                    ↓
-                                             responsibility_classification.json
-                                             (fetched + merged client-side by
-                                              full-analysis.html)
+scripts/build_site.py  ←─────────────────  analysis/responsibility_taxonomy.py
+(site/ → site/dist, data split into        ↓
+ ads.js, themes.js, quotes.js,             responsibility_classification.json
+ evidence.js, consistency.js)
 ```
 
 **The architectural rule:** anything requiring comprehension of a JD is captured
