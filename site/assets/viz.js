@@ -194,8 +194,10 @@
     };
   }
 
+  const PHONE = window.matchMedia ? window.matchMedia('(max-width: 600px)') : { matches: false };
   function levelLines(points, series) {   // lines across ordered points, each point with its 95% range, one hover band per point
-    const width = 680, height = 300, left = 44, right = 190, top = 14, bottom = 52, plotWidth = width - left - right, plotHeight = height - top - bottom;
+    const narrow = PHONE.matches, width = narrow ? 360 : 680, height = narrow ? 280 : 300, left = narrow ? 34 : 44, right = narrow ? 112 : 190, top = 14, bottom = 60, plotWidth = width - left - right, plotHeight = height - top - bottom;   // a phone gets its own drawing so the text stays near its CSS size
+    const wrapAt = (text, limit) => text.split(' ').reduce((lines, word) => { const last = lines[lines.length - 1]; if (last && (last + ' ' + word).length <= limit) lines[lines.length - 1] = last + ' ' + word; else lines.push(word); return lines; }, []);
     const ceiling = Math.min(100, Math.ceil(Math.max(10, ...series.flatMap(line => line.points.map(pair => wilsonRange(...pair)[1]))) / 25) * 25);
     const x = i => left + (points.length === 1 ? plotWidth / 2 : i * plotWidth / (points.length - 1));
     const y = value => top + plotHeight - value / ceiling * plotHeight;
@@ -203,8 +205,9 @@
     let svg = `<svg viewBox="0 0 ${width} ${height}" class="sv-svg" role="img" aria-label="${escapeHtml(spoken)}">`;
     for (let tick = 0; tick <= ceiling; tick += 25) svg += `<line x1="${left}" x2="${left + plotWidth}" y1="${y(tick)}" y2="${y(tick)}" class="sv-grid"/><text x="${left - 8}" y="${y(tick) + 4}" text-anchor="end" class="sv-tick">${tick}%</text>`;
     points.forEach((point, i) => {
-      svg += `<text x="${x(i)}" y="${height - bottom + 20}" text-anchor="middle" class="sv-xtick">${escapeHtml(point.label)}</text>`;
-      if (point.total != null) svg += `<text x="${x(i)}" y="${height - bottom + 36}" text-anchor="middle" class="sv-tick">n=${formatCount(point.total)}</text>`;
+      const lines = wrapAt(point.label, narrow ? 9 : 40);
+      svg += `<text x="${x(i)}" y="${height - bottom + 20}" text-anchor="middle" class="sv-xtick">${lines.map((line, j) => `<tspan x="${x(i)}" dy="${j ? 13 : 0}">${escapeHtml(line)}</tspan>`).join('')}</text>`;
+      if (point.total != null) svg += `<text x="${x(i)}" y="${height - bottom + 36 + 13 * (lines.length - 1)}" text-anchor="middle" class="sv-tick">n=${formatCount(point.total)}</text>`;
     });
     const endLabels = [];
     series.forEach(line => {
@@ -215,8 +218,7 @@
       const last = coordinates[coordinates.length - 1];
       endLabels.push({ x: last[0], y: last[1], text: `${line.name} ${shareOf(line.points[line.points.length - 1])}%`, colour: line.colour });
     });
-    const wrap = text => text.split(' ').reduce((lines, word) => { const last = lines[lines.length - 1]; if (last && (last + ' ' + word).length <= 22) lines[lines.length - 1] = last + ' ' + word; else lines.push(word); return lines; }, []);
-    endLabels.forEach(label => { label.lines = wrap(label.text); });   // the right margin holds about 22 characters, so a longer label takes a second line
+    endLabels.forEach(label => { label.lines = wrapAt(label.text, narrow ? 13 : 22); });   // the right margin holds about 22 characters, 13 on a phone, so a longer label takes more lines
     endLabels.sort((a, b) => a.y - b.y).forEach((label, i, all) => { label.labelY = i ? Math.max(label.y, all[i - 1].labelY + 15 * all[i - 1].lines.length + 2) : label.y; });
     endLabels.forEach(label => { svg += `<line x1="${label.x + 8}" x2="${label.x + 20}" y1="${label.y}" y2="${label.labelY}" stroke="${label.colour}" stroke-width="1.5"/><text x="${label.x + 24}" y="${label.labelY + 4}" class="sv-end">${label.lines.map((line, i) => `<tspan x="${label.x + 24}" dy="${i ? 15 : 0}">${escapeHtml(line)}</tspan>`).join('')}</text>`; });
     points.forEach((point, i) => {
@@ -937,6 +939,7 @@
   /* ── page API ── */
   window.JDViz = {
     init(options) {
+      if (PHONE.addEventListener) PHONE.addEventListener('change', () => JDViz.refresh());   // redraw the line charts when the screen crosses the phone width
       view.rows = options.rows;
       if (options.themes) view.themeSets = options.themes;
       view.ready = true;
