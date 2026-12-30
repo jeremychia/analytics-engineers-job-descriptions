@@ -205,7 +205,7 @@
     let svg = `<svg viewBox="0 0 ${width} ${height}" class="sv-svg" role="img" aria-label="${escapeHtml(spoken)}">`;
     for (let tick = 0; tick <= ceiling; tick += 25) svg += `<line x1="${left}" x2="${left + plotWidth}" y1="${y(tick)}" y2="${y(tick)}" class="sv-grid"/><text x="${left - 8}" y="${y(tick) + 4}" text-anchor="end" class="sv-tick">${tick}%</text>`;
     points.forEach((point, i) => {
-      const lines = wrapAt(point.label, narrow ? 9 : 40);
+      const lines = wrapAt(point.label, narrow ? (points.length > 4 ? 3 : 9) : 40);   // with more than four points on a phone, each word gets its own line
       svg += `<text x="${x(i)}" y="${height - bottom + 20}" text-anchor="middle" class="sv-xtick">${lines.map((line, j) => `<tspan x="${x(i)}" dy="${j ? 13 : 0}">${escapeHtml(line)}</tspan>`).join('')}</text>`;
       if (point.total != null) svg += `<text x="${x(i)}" y="${height - bottom + 36 + 13 * (lines.length - 1)}" text-anchor="middle" class="sv-tick">n=${formatCount(point.total)}</text>`;
     });
