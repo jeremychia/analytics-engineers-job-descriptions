@@ -913,6 +913,21 @@
       renderCard(step, card, story);
     });
   }
+  function renderSample(slot) {   // who is in the snapshot: one bar for where the ads are and one for their level, in greys because it frames the numbers rather than making a point
+    const rows = view.rows(), GREYS = ['#3d4452', '#6b7280', '#a3a8b1', '#d5d8dd'];
+    const bars = [['Where', 'geo_macro'], ['Level', 'level']].map(([name, key]) => {
+      const split = DIMENSION[key], counts = split.order.map(value => rows.filter(ad => valueOf(ad, key) === value).length);
+      const segments = split.order.map((value, i) => {
+        const share = 100 * counts[i] / rows.length, colour = GREYS[i];
+        if (!counts[i]) return '';
+        return `<div class="sample-seg" style="width:${share}%;background:${colour};color:${Site.textColourOn(colour)}"${tipAttribute(`<b>${Math.round(share)}%</b> ${escapeHtml(split.name[value])}<br><span>${counts[i]} of ${rows.length} ads</span>`)}>${share >= 25 ? `${escapeHtml(split.name[value])} ${Math.round(share)}%` : ''}</div>`;
+      }).join('');
+      const spoken = split.order.map((value, i) => `${split.name[value]} ${percent(counts[i], rows.length)}%`).join(', ');
+      const small = split.order.map((value, i) => [value, i]).filter(([, i]) => counts[i] && 100 * counts[i] / rows.length < 25).map(([value, i]) => `<span><i style="background:${GREYS[i]}"></i>${escapeHtml(split.name[value])} ${percent(counts[i], rows.length)}%</span>`).join('');
+      return `<div class="sample-row"><div class="sample-name">${name}</div><div class="sample-bar" role="img" aria-label="${escapeHtml(`${name}: ${spoken}`)}">${segments}</div>${small ? `<div class="sample-small">${small}</div>` : ''}</div>`;
+    }).join('');
+    slot.innerHTML = `<figure class="sample"><figcaption>Who is in the snapshot: ${formatCount(rows.length)} ads</figcaption>${bars}</figure>`;
+  }
   function renderFigures(slot) {
     const chapterOf = link => { const number = document.querySelector(`${link} .chapter-num`); return number ? number.textContent.trim() : ''; };
     slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>`
@@ -932,6 +947,7 @@
     refresh() {
       if (!view.ready) return;
       document.querySelectorAll('[data-figures]').forEach(renderFigures);
+      document.querySelectorAll('[data-sample]').forEach(renderSample);
       document.querySelectorAll('[data-cards]').forEach(renderSlot);
     },
   };

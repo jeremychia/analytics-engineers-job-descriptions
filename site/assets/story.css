@@ -17,6 +17,14 @@
 .chapter-bar-track { height: 3px; background: var(--surface2); }
 .chapter-bar-fill { height: 100%; width: 0; background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .chapter-bar { transition: none; } }
+.sample { margin: 0.5rem 0 1rem; font-family: var(--font-ui); }
+.sample figcaption { font-size: var(--t-xs); font-weight: 700; color: var(--muted); margin-bottom: 0.5rem; }
+.sample-row { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.25rem 0.75rem; align-items: center; margin-bottom: 0.4rem; }
+.sample-name { font-size: var(--t-xs); color: var(--text); font-weight: 600; }
+.sample-bar { display: flex; gap: 2px; height: 26px; border-radius: var(--r-sm); overflow: hidden; }
+.sample-seg { display: flex; align-items: center; padding: 0 0.4rem; font-size: var(--t-xs); font-weight: 600; white-space: nowrap; overflow: hidden; }
+.sample-small { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: var(--t-xs); color: var(--muted); }
+.sample-small i { display: inline-block; width: 10px; height: 10px; margin-right: 0.3rem; border-radius: 2px; vertical-align: -1px; }
 .story-figures { max-width: var(--fig); margin: 1.5rem auto 0; padding: 0 1.5rem; }
 .figures { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--text); border-bottom: 1px solid var(--border); }
 .figures li + li { border-left: 1px solid var(--border); }
