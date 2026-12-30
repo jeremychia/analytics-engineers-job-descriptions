@@ -569,6 +569,51 @@
       },
     },
     {
+      id: 'payranges', tag: 'Pay × level · what the ads that state pay offer', wide: true,
+      question: 'Where an ad states the pay, what range does it give at each level?',
+      bridge: 'Few ads state the pay. The ones that do show what each level is worth.',
+      build(rows) {
+        const LEVELS = [['mid', 'Mid'], ['senior', 'Senior'], ['lead', 'Lead and above']];
+        const yearly = currency => rows.filter(ad => statesPay(ad) && ad.salary_currency === currency && ad.salary_period === 'annual');
+        const panels = [['USD', '$'], ['EUR', '€']].map(([currency, symbol]) => {
+          const ads = yearly(currency), groups = LEVELS.map(([level, label]) => {
+            const items = ads.filter(ad => DERIVED.level(ad) === level).sort((a, b) => (a.salary_min + a.salary_max) - (b.salary_min + b.salary_max));
+            return { level, label, items, median: items.length ? Site.median(items.map(ad => (ad.salary_min + ad.salary_max) / 2)) : null };
+          });
+          return { currency, symbol, ads, groups: groups.filter(group => group.items.length) };
+        }).filter(panel => panel.ads.length && panel.groups.length);
+        if (!panels.length) return { stat: 'No ad under this filter states a yearly range in USD or EUR.', test: countLine('nothing to compare'), takeaway: 'No ad under this filter states a yearly range in USD or EUR.', chart: { html: note('No ad under this filter states a yearly range in USD or EUR.'), table: null } };
+        const money = (symbol, value) => (value ? `${symbol}${Math.round(value / 1000)}k` : `${symbol}0`);
+        const rising = panels.length === 2 && panels.every(panel => panel.groups.length === LEVELS.length && panel.groups.every((group, i) => !i || group.median > panel.groups[i - 1].median));
+        const strips = panel => {
+          const top = Math.max(...panel.ads.map(ad => ad.salary_max)), step = top > 300000 ? 100000 : top > 150000 ? 50000 : 25000, ceiling = Math.ceil(top / step) * step;
+          const at = value => `${(100 * value / ceiling).toFixed(2)}%`;
+          const ticks = Array.from({ length: ceiling / step + 1 }, (_, i) => i * step);
+          const groupsHtml = panel.groups.map(group => `<div class="sv-prow"><div class="sv-plabel"><b>${escapeHtml(group.label)}</b><span>${group.items.length} ads · median ${money(panel.symbol, group.median)}</span></div>`
+            + `<div class="sv-ptrack" style="height:${group.items.length * 5 + 4}px">${ticks.map(tick => `<i class="sv-pgrid" style="left:${at(tick)}"></i>`).join('')}`
+            + group.items.map((ad, i) => `<i class="sv-prange" style="left:${at(ad.salary_min)};width:calc(${at(ad.salary_max - ad.salary_min)} + 2px);top:${i * 5 + 2}px"></i>`).join('')
+            + `<i class="sv-pmedian" style="left:${at(group.median)}"></i></div></div>`).join('');
+          const axis = `<div class="sv-prow sv-paxis"><div></div><div class="sv-ptrack">${ticks.map(tick => `<span style="left:${at(tick)}">${money(panel.symbol, tick)}</span>`).join('')}</div></div>`;
+          return `<div class="sv-ppanel">${subheading(`${panel.currency} a year · ${panel.ads.length} ads`)}${groupsHtml}${axis}</div>`;
+        };
+        const junior = [...yearly('USD'), ...yearly('EUR')].filter(ad => DERIVED.level(ad) === 'junior').length, nyc = yearly('USD').filter(ad => ad.geo_region === 'nyc_metro').length;
+        const medians = panel => panel.groups.map(group => `${lower(group.label)} ${money(panel.symbol, group.median)}`).join(', ');
+        const inEach = panels.map(panel => `${panel.ads.length} ${panel.currency} ads`).join(' and ');
+        return {
+          title: rising ? 'Where ads state the pay, each level up pays more' : undefined,
+          headline: panels.map(panel => `In the ${panel.ads.length} ${panel.currency} ads that give a yearly range, the median midpoint is ${medians(panel)}.`).join(' '),
+          stat: `${inEach} give a yearly range${nyc ? `; ${nyc} of the USD ads are in NYC metro` : ''}. Junior ads are left out: only ${junior} state a yearly range in these currencies.`,
+          test: countLine('these are the few ads that state pay, so read them as examples, not as the market rate'),
+          takeaway: `Where ads state the pay, the median midpoint is ${panels.map(panel => `${medians(panel)} in ${panel.currency}`).join(', and ')}.`,
+          method: 'Each line is one ad, drawn from the lowest to the highest figure it states. The blue line marks the median of the midpoints in each level. Only yearly ranges in USD and EUR are shown; ranges that do not say whether they are yearly or monthly are left out, and no currency is converted. Most USD ads are in NYC metro, where the law requires a range, so they show New York pay.',
+          tips: { seeker: 'Use the ranges here as a first marker, not a market rate. Ask for the range early when an ad leaves it out.', manager: 'If you state a range, state the period and the currency too. A range without them is hard to compare.' },
+          storyTips: null,
+          chart: { html: `<div class="sv-pay">${panels.map(strips).join('')}</div>` + note('Each grey line is one ad, from its lowest to its highest figure. The blue line is the median midpoint for the level.'),
+            table: { head: ['Currency', 'Level', 'Ads', 'Median midpoint', 'Lowest figure', 'Highest figure'], rows: panels.flatMap(panel => panel.groups.map(group => [panel.currency, group.label, group.items.length, money(panel.symbol, group.median), money(panel.symbol, Math.min(...group.items.map(ad => ad.salary_min))), money(panel.symbol, Math.max(...group.items.map(ad => ad.salary_max)))])) } },
+        };
+      },
+    },
+    {
       id: 'arrangement', tag: 'Where you work × who is hiring',
       question: 'Remote, hybrid or office: what do ads say, and who says nothing?',
       bridge: 'Where you will work is one of the first things a candidate asks. Here is how often ads answer it, and how.',
