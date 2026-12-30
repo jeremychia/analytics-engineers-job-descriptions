@@ -291,8 +291,11 @@
   const toolsNamed = ad => TOOLS.filter(([, field]) => isTrue(ad[field])).map(([tool]) => tool);
   const themeShares = rows => { const pool = rows.filter(hasDuties); return THEMES.map(([theme, label]) => ({ theme, label, count: pool.filter(ad => listsTheme(ad, theme)).length, total: pool.length })); };
   const LEVEL_WORDS = /\b(senior|sr\.?|junior|jr\.?|lead|staff|principal|mid[- ]?level|associate|graduate|entry[- ]level|intern|head of|i{1,3}|iv)\b/gi;
-  function cleanTitle(role) {   // drop team names, places and "(m/f/d)" after a dash, bracket or comma, then the level words
-    const title = String(role || '').split(/\s[-–—|:]\s|[(,|]/)[0].replace(LEVEL_WORDS, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  const cleanPart = part => part.replace(/\[[^\]]*\]/g, ' ').replace(LEVEL_WORDS, ' ').toLowerCase()
+    .replace(/\bbusiness intelligence\b/g, 'bi').replace(/\s+and\s+/g, ' & ').replace(/\s*\/\s*/g, ' / ').replace(/\s+[1-9]$/, '')
+    .replace(/\s+/g, ' ').replace(/^[\s./&)-]+|[\s./&(-]+$/g, '').trim();
+  function cleanTitle(role) {   // drop team names, places and "(m/f/d)" after a dash, bracket or comma, then the level words, then spell one title one way; "(Senior) Analytics Engineer" keeps the part after the bracket
+    const title = String(role || '').split(/\s[-–—|:]\s|[(,|]/).map(cleanPart).find(Boolean) || '';
     return title ? title.replace(/(^|\s)\S/g, letter => letter.toUpperCase()).replace(/\bBi\b/g, 'BI') : '(no title)';
   }
   function highlight(bullet, matched) {   // a pattern may match only a word stem ("collaborat"), so the mark runs to the end of that word
@@ -334,7 +337,7 @@
           test: view.themeSets ? tallyLine(profile.held, THEMES.length, `kinds of duty differ beyond chance between "${escapeHtml(picked)}" ads and all other ads (two-proportion tests, Holm-corrected)`) : countLine('loading the duties…'),
           takeaway: `Titles bunch on a few names: the top three cover ${percent(topThree, rows.length)}% of ads. But one name covers many jobs${view.themeSets ? `: "${escapeHtml(picked)}" ads differ from the rest on ${plural(profile.held, 'kind')} of duty` : ''}. Pick a title on the left to compare it.`,
           headline: engineer ? `"Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads. The next five titles cover ${percent(shownTop.slice(1).reduce((sum, [, count]) => sum + count, 0), rows.length)}%, and the other ${formatCount(ranked.length - shownTop.length)} share the remaining ${percent(rest, rows.length)}%.` : `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
-          method: `Titles are cleaned before counting: anything after a dash, comma, bracket or bar is dropped (team names, places, "m/f/d"), and level words such as senior, junior, lead, staff and principal are removed. The comparison uses the duties read from each ad's list of responsibilities, sorted into ${THEMES.length} kinds of work; each dot is the share of ads that list at least one duty of that kind. Ads without a list of responsibilities are left out of the comparison.`,
+          method: `Titles are cleaned before counting: anything after a dash, comma, bracket or bar is dropped (team names, places, "m/f/d"), and level words such as senior, junior, lead, staff and principal are removed. If that leaves nothing, as in "(Senior) Analytics Engineer", the next part is used. One title is then spelled one way: "Business Intelligence" becomes BI, "and" becomes "&", and a level number at the end is dropped. The comparison uses the duties read from each ad's list of responsibilities, sorted into ${THEMES.length} kinds of work; each dot is the share of ads that list at least one duty of that kind. Ads without a list of responsibilities are left out of the comparison.`,
           tips: { seeker: 'Search by title to find ads, then read the duties to decide. If the duties lean to dashboards, it is a reporting job whatever the title says.', manager: 'Your title will be read as one of a dozen names. The duties tell a candidate which job it is, so put the defining ones first.' },
           chart: { html: `<div class="sv-two"><div>${subheading('Most common titles, after cleaning. Click one to compare.')}${titleBars.html}</div><div>${subheading('Duties in those ads, against all other ads')}${profile.html}</div></div>`, table: profile.table || titleBars.table },
         };
@@ -820,7 +823,7 @@
   function figures(rows) {
     const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior').length, seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
     return [
-      { value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words are removed', link: '#job' },
+      { value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words and spellings are tidied', link: '#job' },
       { value: `${percent(rows.filter(asksForAi).length, rows.length)}%`, label: 'of ads ask for AI in some form', link: '#ai' },
       { value: `${percent(rows.filter(statesPay).length, rows.length)}%`, label: 'of ads state the pay', link: '#unsaid' },
       { value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', label: 'senior ads for every junior ad', link: '#door' },
