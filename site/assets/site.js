@@ -133,6 +133,11 @@ window.Site = (function () {
         rows: counted.map(({ group, counts }) => [group.label, ...shown.map(i => `${percent(counts[i], group.items.length)}% (${counts[i]})`), group.items.length]) },
     };
   }
+  const STORY_GREYS = ['#6b7280', '#a3a8b1', '#c9ccd2', '#e1e3e6'];
+  function focusSplit(split, focus) {   // the story page's colour rule: the value the headline names in the accent, the value furthest from it the darkest grey
+    const others = split.order.filter(value => value !== focus).reverse();
+    return { ...split, colour: Object.fromEntries(split.order.map(value => [value, value === focus ? COLOUR.accent : STORY_GREYS[others.indexOf(value)] || STORY_GREYS[STORY_GREYS.length - 1]])) };
+  }
   const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
   function panelContent(parts) {   // the inside of a .rel-panel: question, finding and test above; reading on the left, chart on the right
     return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3><div class="rel-stat">${parts.stat}</div><div class="rel-test">${parts.test}</div></div>`
@@ -192,7 +197,7 @@ window.Site = (function () {
     COLOUR, EUROPE_REGIONS, REGION_NAME, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
-    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, panelContent, storyFigure, tipsHtml, load, loadFailed,
+    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, focusSplit, panelContent, storyFigure, tipsHtml, load, loadFailed,
     showTip: (html, x, y) => { fromAttribute = false; showTip(html, x, y); }, hideTip,
   };
 })();
