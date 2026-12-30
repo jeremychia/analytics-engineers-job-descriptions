@@ -845,7 +845,9 @@
     });
   }
   function renderFigures(slot) {
-    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span></a></li>`).join('')}</ol>`;
+    const chapterOf = link => { const number = document.querySelector(`${link} .chapter-num`); return number ? number.textContent.trim() : ''; };
+    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>`
+      + `${chapterOf(item.link) ? `<em class="figures-go">Read chapter ${chapterOf(item.link)}<i aria-hidden="true"> →</i></em>` : ''}</a></li>`).join('')}</ol>`;
   }
 
   /* ── page API ── */
