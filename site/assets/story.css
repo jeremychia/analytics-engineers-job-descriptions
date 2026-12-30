@@ -13,8 +13,11 @@
 .story-figures { max-width: var(--fig); margin: 1.5rem auto 0; padding: 0 1.5rem; }
 .figures { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--text); border-bottom: 1px solid var(--border); }
 .figures li + li { border-left: 1px solid var(--border); }
-.figures a { display: block; padding: 1.1rem 1rem 1.2rem; color: var(--text); text-decoration: none; height: 100%; }
+.figures a { display: flex; flex-direction: column; padding: 1.1rem 1rem 1.2rem; color: var(--text); text-decoration: none; height: 100%; }
 .figures a:hover { background: var(--surface); }
+.figures a:hover .figures-go { text-decoration: underline; }
+.figures-go { display: block; margin-top: auto; padding-top: 0.6rem; font-family: var(--font-ui); font-size: var(--t-xs); font-style: normal; font-weight: 600; color: var(--accent); }
+.figures-go i { font-style: normal; }
 .figures b { display: block; font-family: var(--font-ui); font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .figures span { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.45; margin-top: 0.45rem; }
 @media (max-width: 680px) { .figures { grid-template-columns: 1fr 1fr; } .figures li:nth-child(3) { border-left: none; } .figures li:nth-child(n+3) { border-top: 1px solid var(--border); } }
@@ -25,6 +28,13 @@
 .chapter-intro { padding-top: 2.5rem; }
 .chapter > h2 { font-size: clamp(1.5rem, 3.4vw, 2.05rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 0.85rem; }
 .chapter > p { font-size: 1.0625rem; line-height: 1.75; margin-bottom: 1rem; }
+.ad-quote { margin: 1.5rem 0 1.75rem; padding-left: 1rem; border-left: 2px solid var(--text); }
+.ad-quote p { font-family: var(--font-text); font-size: var(--t-lg); line-height: 1.4; color: var(--text); }
+.ad-quote cite { display: block; margin-top: 0.4rem; font-family: var(--font-ui); font-size: var(--t-xs); font-style: normal; color: var(--muted); }
+.chapter > .ad-quote-label { margin: 1.5rem 0 0.5rem; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+.ad-quote-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0 1.5rem; margin: 0 0 1.75rem; }
+.ad-quote-pair .ad-quote { margin: 0 0 1rem; }
+.ad-quote-pair .ad-quote p { font-size: var(--t-md); }
 .chapter-num { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: var(--t-xs); letter-spacing: 0; }
 .chapter [data-cards], .chapter [data-panel] { margin: 1.75rem calc((var(--col) - var(--fig)) / 2) 0; }
 @media (max-width: 920px) { .chapter [data-cards], .chapter [data-panel] { margin-left: 0; margin-right: 0; } }
