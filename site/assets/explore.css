@@ -14,7 +14,7 @@
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.75rem; }
 .card-title { font-size: var(--t-base); font-weight: 700; margin-bottom: 0.35rem; }
 .card-sub { font-size: var(--t-xs); color: var(--muted); margin-bottom: 1.5rem; }
-.more-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.more-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem; margin-top: 1.25rem; }
 .more-views .card { display: block; padding: 1.1rem 1.25rem; color: var(--text); text-decoration: none; transition: border-color 0.15s; }
 .more-views .card:hover { border-color: var(--accent); }
 .more-views .card-title, .more-views .card-sub { display: block; }
@@ -24,7 +24,7 @@
 .rel-grid { display: flex; flex-direction: column; gap: 2.5rem; }
 
 /* ── NULL-RESULT CARDS ── */
-.null-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+.null-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.25rem; }
 .null-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.4rem 1.5rem; }
 .null-expect { font-size: var(--t-xs); color: var(--muted); font-weight: 700; margin-bottom: 0.45rem; }
 .null-title { font-size: var(--t-base); font-weight: 700; margin-bottom: 0.65rem; line-height: 1.4; }
@@ -45,9 +45,9 @@
 
 /* ── scatter card ── */
 .scatter-controls { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; align-items: center; }
-.ctrl-group { display: flex; align-items: center; gap: 0.4rem; }
+.ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-width: 0; max-width: 100%; }
 .ctrl-group label { font-size: var(--t-xs); color: var(--muted); }
-.ctrl-group select { font-size: var(--t-xs); background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 0.25rem 0.5rem; }
+.ctrl-group select { font-size: var(--t-xs); background: var(--surface2); color: var(--text); border: 1px solid var(--control-border); border-radius: var(--r-sm); padding: 0.25rem 0.5rem; max-width: 100%; min-height: 24px; }
 .scatter-wrap { position: relative; height: 380px; }
 
 /* company drill panel, shared */
@@ -62,9 +62,9 @@
 .empty-state { color: var(--muted); font-size: var(--t-sm); padding: 1.5rem 0; text-align: center; }
 
 /* ── STACK/TOOL SECTION ── */
-.tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.75rem 2rem; align-items: start; }
+.tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.75rem 2rem; align-items: start; }
 .tool-group-title { font-size: var(--t-xs); font-weight: 700; color: var(--muted); margin-bottom: 0.85rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
-.tool-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.55rem; cursor: pointer; width: 100%; padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: left; }
+.tool-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; min-height: 24px; cursor: pointer; width: 100%; padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: left; }
 .tool-row-label, .tool-row-track, .tool-row-fill, .tool-row-n { display: block; }
 .tool-row-label { width: 118px; flex-shrink: 0; font-size: var(--t-xs); color: var(--text); text-align: right; }
 .tool-row-track { flex: 1; background: var(--surface2); border-radius: var(--r-sm); height: 20px; }
