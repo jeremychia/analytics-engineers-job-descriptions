@@ -7,4 +7,4 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
   const source = `Source: ${Site.formatCount(ads.length)} job ads saved ${JDViz.savedSpan(ads)}.`;
   document.querySelectorAll('[data-panel]').forEach(slot => { slot.innerHTML = Panels.renderStory(panels[slot.dataset.panel], ads, source); });
   document.querySelectorAll('[data-takeaway]').forEach(link => { const panel = panels[link.dataset.takeaway]; link.innerHTML = panel.headline ? panel.headline() : panel.takeaway; });
-}).catch(() => Site.loadFailed(document.getElementById('main')));
+}).catch(error => Site.loadFailed(document.getElementById('main'), error));

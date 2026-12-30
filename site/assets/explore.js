@@ -603,4 +603,4 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
     JDViz.setQuotes(quotes);
     buildOrientation();
   });
-}).catch(() => Site.loadFailed(document.getElementById('main')));
+}).catch(error => Site.loadFailed(document.getElementById('main'), error));

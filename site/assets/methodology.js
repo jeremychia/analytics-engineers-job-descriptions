@@ -21,4 +21,4 @@ Site.load(['ads', 'consistency']).then(([ads, consistency]) => {
   JDViz.init({ rows: () => ads });
   buildCoverage(ads);
   buildConsistency(consistency);
-}).catch(() => Site.loadFailed(document.getElementById('main')));
+}).catch(error => Site.loadFailed(document.getElementById('main'), error));

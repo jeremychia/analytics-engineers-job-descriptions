@@ -348,4 +348,4 @@ Site.load(['ads']).then(([ads]) => {
   buildManagerHygiene();
   buildChecklists();
   buildAssessCards();
-}).catch(() => Site.loadFailed(document.getElementById('main')));
+}).catch(error => Site.loadFailed(document.getElementById('main'), error));

@@ -159,7 +159,8 @@ window.Site = (function () {
       document.head.append(script);
     }))));
   }
-  function loadFailed(where) {
+  function loadFailed(where, error) {
+    console.error(error);   // scripts/check_site.py fails the build on a console error
     where.insertAdjacentHTML('afterbegin', '<div role="alert" class="load-failed">The data did not load. Check your connection and reload the page.</div>');
   }
 
