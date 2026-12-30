@@ -589,12 +589,13 @@
         }).filter(panel => panel.ads.length && panel.groups.length);
         if (!panels.length) return { stat: 'No ad under this filter states a yearly range in USD or EUR.', test: countLine('nothing to compare'), takeaway: 'No ad under this filter states a yearly range in USD or EUR.', chart: { html: note('No ad under this filter states a yearly range in USD or EUR.'), table: null } };
         const money = (symbol, value) => (value ? `${symbol}${Math.round(value / 1000)}k` : `${symbol}0`);
+        const few = group => group.items.length < 10;   // a median of a handful of ads moves with one ad, so it is drawn and worded as a hint
         const rising = panels.length === 2 && panels.every(panel => panel.groups.length === LEVELS.length && panel.groups.every((group, i) => !i || group.median > panel.groups[i - 1].median));
         const strips = panel => {
           const top = Math.max(...panel.ads.map(ad => ad.salary_max)), step = top > 300000 ? 100000 : top > 150000 ? 50000 : 25000, ceiling = Math.ceil(top / step) * step;
           const at = value => `${(100 * value / ceiling).toFixed(2)}%`;
           const ticks = Array.from({ length: ceiling / step + 1 }, (_, i) => i * step);
-          const groupsHtml = panel.groups.map(group => `<div class="sv-prow"><div class="sv-plabel"><b>${escapeHtml(group.label)}</b><span>${group.items.length} ads · median ${money(panel.symbol, group.median)}</span></div>`
+          const groupsHtml = panel.groups.map(group => `<div class="sv-prow${few(group) ? ' sv-pfew' : ''}"><div class="sv-plabel"><b>${escapeHtml(group.label)}</b><span>${plural(group.items.length, 'ad')} · median ${money(panel.symbol, group.median)}${few(group) ? '<em>too few ads to compare</em>' : ''}</span></div>`
             + `<div class="sv-ptrack" style="height:${group.items.length * 5 + 4}px">${ticks.map(tick => `<i class="sv-pgrid" style="left:${at(tick)}"></i>`).join('')}`
             + group.items.map((ad, i) => `<i class="sv-prange" style="left:${at(ad.salary_min)};width:calc(${at(ad.salary_max - ad.salary_min)} + 2px);top:${i * 5 + 2}px"></i>`).join('')
             + `<i class="sv-pmedian" style="left:${at(group.median)}"></i></div></div>`).join('');
@@ -602,7 +603,7 @@
           return `<div class="sv-ppanel">${subheading(`${panel.currency} a year · ${panel.ads.length} ads`)}${groupsHtml}${axis}</div>`;
         };
         const junior = [...yearly('USD'), ...yearly('EUR')].filter(ad => DERIVED.level(ad) === 'junior').length, nyc = yearly('USD').filter(ad => ad.geo_region === 'nyc_metro').length;
-        const medians = panel => panel.groups.map(group => `${lower(group.label)} ${money(panel.symbol, group.median)}`).join(', ');
+        const medians = panel => panel.groups.map(group => `${lower(group.label)} ${money(panel.symbol, group.median)}${few(group) ? ` (only ${plural(group.items.length, 'ad')})` : ''}`).join(', ');
         const inEach = panels.map(panel => `${panel.ads.length} ${panel.currency} ads`).join(' and ');
         return {
           title: rising ? 'Where ads state the pay, each level up pays more' : undefined,
@@ -614,7 +615,7 @@
           method: 'Each line is one ad, drawn from the lowest to the highest figure it states. The blue line marks the median of the midpoints in each level. Only yearly ranges in USD and EUR are shown; ranges that do not say whether they are yearly or monthly are left out, and no currency is converted. Most USD ads are in NYC metro, where the law requires a range, so they show New York pay.',
           tips: { seeker: 'Use the ranges here as a first marker, not a market rate. Ask for the range early when an ad leaves it out.', manager: 'If you state a range, state the period and the currency too. A range without them is hard to compare.' },
           storyTips: null,
-          chart: { html: `<div class="sv-pay">${panels.map(strips).join('')}</div>` + note('Each grey line is one ad, from its lowest to its highest figure. The blue line is the median midpoint for the level.'),
+          chart: { html: `<div class="sv-pay">${panels.map(strips).join('')}</div>` + note('Each grey line is one ad, from its lowest to its highest figure. The blue line is the median midpoint for the level.' + (panels.some(panel => panel.groups.some(few)) ? ' A pale level with a dashed line has fewer than 10 ads, too few to compare.' : '')),
             table: { head: ['Currency', 'Level', 'Ads', 'Median midpoint', 'Lowest figure', 'Highest figure'], rows: panels.flatMap(panel => panel.groups.map(group => [panel.currency, group.label, group.items.length, money(panel.symbol, group.median), money(panel.symbol, Math.min(...group.items.map(ad => ad.salary_min))), money(panel.symbol, Math.max(...group.items.map(ad => ad.salary_max)))])) } },
         };
       },

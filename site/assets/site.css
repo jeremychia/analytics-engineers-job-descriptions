@@ -202,6 +202,9 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-pgrid { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--border); }
 .sv-prange { position: absolute; height: 3px; border-radius: 2px; background: #80868f; }
 .sv-pmedian { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--accent); }
+.sv-pfew .sv-prange { background: #c9ccd2; }
+.sv-pfew .sv-pmedian { background: none; border-left: 2px dashed var(--accent); width: 0; }
+.sv-plabel em { display: block; font-style: italic; color: var(--muted); }
 .sv-paxis .sv-ptrack { height: 14px; }
 .sv-paxis span { position: absolute; transform: translateX(-50%); font-family: var(--font-ui); font-size: 11px; color: var(--muted); }
 .sv-dgap { font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); text-align: right; }
