@@ -137,7 +137,7 @@ function buildOrientation() {
 
   const [low, high] = keys.length ? Site.wilsonRange(counts[keys[0]], n) : [0, 0], moe = Math.round((high - low) / 2);
   document.getElementById('orientationHeadline').textContent =
-    `n=${n}. Modal category: ${labMap[keys[0]]||keys[0]} at ${Math.round(counts[keys[0]]/n*100)}% (±${moe}pp, 95% CI). Click a wedge or a tab to see the JDs.`;
+    `${Site.formatCount(n)} ads. The most common answer is ${labMap[keys[0]]||keys[0]}, at ${Math.round(counts[keys[0]]/n*100)}% (give or take ${moe} points, 95% confidence). Click a wedge or a tab to see the ads.`;
 
   document.getElementById('orientationTabs').innerHTML = keys.map(k => `
     <button class="drill-toggle" style="text-decoration:none;background:${colMap[k]||'#888'}22;color:${colMap[k]||'#333'};padding:0.3rem 0.7rem;border-radius:var(--r-pill);font-weight:600" data-key="${k}" onclick="selectOrientation('${dataKey}','${k}')">${labMap[k]||k} (${counts[k]})</button>
@@ -354,8 +354,8 @@ function buildSalaryEstimated(data) {
   const nExcluded = data.filter(d => d.salary_min).length - n;
 
   document.getElementById('salaryEstCaveat').innerHTML = n < 5
-    ? `Too few filtered postings (n=${n}) to chart — widen the role filter above.`
-    : `n=${n} postings normalized to EUR/annual${nExcluded ? ` (${nExcluded} more disclosed a figure in a currency without a conversion rate here and are excluded)` : ''}. <b style="color:#92400e">${est.filter(x=>x.e.periodInferred).length} of ${n}</b> had no stated pay period — for those, monthly vs. annual was inferred from the figure's EUR-equivalent scale (below ${(SALARY_INFERENCE_THRESHOLD_EUR/1000)}k ≈ monthly, matching this corpus's real monthly-quoted range), not read from the JD text. FX rates are fixed, illustrative spot rates, not the rate at time of posting. Treat this chart as directional market shape, not individual-posting accuracy.`;
+    ? `Only ${n} ads match these filters, too few to chart. Widen the role filter above.`
+    : `${n} ads, converted to euros a year${nExcluded ? `. ${nExcluded} more stated pay in a currency this page has no rate for, so they are left out` : ''}. <b style="color:#92400e">${est.filter(x=>x.e.periodInferred).length} of ${n}</b> didn't say whether pay is monthly or yearly. For those, the period was guessed from the size of the figure in euros (below ${(SALARY_INFERENCE_THRESHOLD_EUR/1000)}k counts as monthly, the range where these ads really quote monthly pay), not read from the ad. Exchange rates are fixed examples, not the rate on the day the ad was posted. Read this chart as the rough shape of the market, not as exact pay for any one ad.`;
 
   const wrap = document.getElementById('salaryEstChart');
   if (n < 5) { wrap.innerHTML = ''; return; }
@@ -408,7 +408,7 @@ function buildSalaryEstimated(data) {
       const assumptions = [];
       if (e.currencyConverted) assumptions.push(`Converted ${d.salary_currency} → EUR at a fixed illustrative rate`);
       if (e.periodInferred) assumptions.push(`No period stated — inferred <b>${e.period}</b> from magnitude`);
-      else assumptions.push(`Period stated as <b>${e.period}</b> in the JD`);
+      else assumptions.push(`Period stated as <b>${e.period}</b> in the ad`);
       Site.showTip(`
         <div class="tt-company">${Site.escapeHtml(d.company)}</div>
         <div class="tt-role">${Site.escapeHtml(d.role)}</div>
@@ -484,7 +484,7 @@ function buildResponsibilityTaxonomy(data) {
 
   const list = document.getElementById('rtCoocList');
   if (!pairs.length) {
-    list.innerHTML = `<p style="font-size:var(--t-sm);color:var(--muted)">Not enough co-coded pairs under this filter to compute co-occurrence.</p>`;
+    list.innerHTML = `<p style="font-size:var(--t-sm);color:var(--muted)">Too few ads under this filter list both duties to show which go together.</p>`;
     return;
   }
   const top = pairs.slice(0, 12);

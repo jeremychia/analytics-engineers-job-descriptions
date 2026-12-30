@@ -22,7 +22,7 @@ window.Site = (function () {
     work_arrangement: field('Where you work', { remote: ['Remote', COLOUR.green], hybrid: ['Hybrid', COLOUR.ink], onsite: ['Office', COLOUR.red], not_stated: ['Not stated', COLOUR.grey] }),
     language_gate_type: field('Language', { hard: ['Another language required', COLOUR.red], soft: ['Another language a plus', COLOUR.amber], none: ['None named', COLOUR.grey] }),
     domain_risk: field('Domain risk', { low: ['Low risk', COLOUR.green], moderate: ['Moderate', COLOUR.amber], high: ['High risk', COLOUR.red] }),
-    velocity_vs_rigour: field('Rigour or velocity', { rigour: ['Rigour', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], velocity: ['Velocity', COLOUR.red] }),
+    velocity_vs_rigour: field('Rigour or speed', { rigour: ['Rigour', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], velocity: ['Speed', COLOUR.red] }),
     jd_authorship: field('Who wrote the ad', { hiring_manager: ['Hiring manager', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], recruiter: ['Recruiter', COLOUR.red] }),
     stakeholder_orientation: field('Who the work serves', { finance: ['Finance', COLOUR.red], internal_data: ['Internal data', COLOUR.ink], commercial: ['Commercial', COLOUR.violet], mixed: ['Mixed', COLOUR.grey], product: ['Product', COLOUR.teal] }),
     testing_framing: field('Testing', { responsibility: ['Owns quality', COLOUR.ink], tool_listed: ['Tool listed', COLOUR.amber], absent: ['Absent', COLOUR.grey] }),
@@ -100,7 +100,7 @@ window.Site = (function () {
   function significanceLine(test, subject) {   // a pill for the verdict, then the test as reported
     if (!test) return '<span class="sig sig-na">not testable</span> too few ads under this filter for a meaningful test';
     const [badge, word] = test.p < 0.05 ? [test.p < 0.001 ? 'sig-strong' : 'sig-ok', 'significant'] : test.p < 0.10 ? ['sig-marginal', 'marginal'] : ['sig-none', 'not significant'];
-    const sparse = test.minExpected < 5 ? ', sparse cells, so χ² is approximate and read as directional' : '';
+    const sparse = test.minExpected < 5 ? '. Some groups are small, so read the test as a rough guide' : '';
     return `<span class="sig ${badge}">${word}</span> ${subject ? subject + ': ' : ''}${test.summary}, n=${formatCount(test.n)}${sparse}`;
   }
 
