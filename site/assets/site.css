@@ -209,6 +209,8 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-paxis span { position: absolute; transform: translateX(-50%); font-family: var(--font-ui); font-size: 11px; color: var(--muted); }
 .sv-dgap { font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); text-align: right; }
 .sv-dplot .sv-dot { background: var(--control-border); }
+.sv-dplot .sv-dleftover { border-top: 1px solid var(--border); padding-top: 0.4rem; margin-top: 0.3rem; }
+.sv-dplot .sv-dleftover .sv-dlabel { font-style: italic; color: var(--muted); }
 .sv-dplot .sv-dhigh .sv-dot { background: var(--accent); width: 14px; height: 14px; top: 3px; margin-left: -7px; }
 .sv-dref { position: absolute; top: -4px; bottom: -4px; border-left: 1px dashed var(--muted); }
 .sv-dhead .sv-dtrack { background: none; height: 16px; }

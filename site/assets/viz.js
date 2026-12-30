@@ -146,7 +146,7 @@
     const head = `<div class="sv-drow sv-dhead"><div></div><div class="sv-dtrack"><span style="left:${reference.share}%">${escapeHtml(reference.label)}: ${reference.share}%</span></div><div></div></div>`;
     const rows = items.map(item => {
       const tip = `<b>${percent(item.count, item.total)}%</b> ${escapeHtml(item.label)}<br><span>${item.count} of ${item.total}</span>`;
-      return `<div class="sv-drow${item.highlight ? ' sv-dhigh' : ''}"${tipAttribute(tip)}><div class="sv-dlabel">${escapeHtml(item.label)}</div>`
+      return `<div class="sv-drow${item.highlight ? ' sv-dhigh' : ''}${item.leftover ? ' sv-dleftover' : ''}"${tipAttribute(tip)}><div class="sv-dlabel">${escapeHtml(item.label)}</div>`
         + `<div class="sv-dtrack">${line}<i class="sv-dot" style="left:${at(item)}%"></i></div><div class="sv-dval">${percent(item.count, item.total)}%</div></div>`
         + (item.highlight && remark ? `<div class="sv-drow sv-dremark"><div></div><div>${escapeHtml(remark)}</div><div></div></div>` : '');
     }).join('');
@@ -554,18 +554,18 @@
         const grid = heatGrid(groups.map(group => ({ label: `${group.label} (${group.items.length})` })), COLUMNS, (i, j) => ({ count: groups[i].items.filter(COLUMNS[j].test).length, total: groups[i].items.length }));
         const test = chiSquare(regions.map(region => [region.items.filter(statesPay).length, region.items.filter(ad => !statesPay(ad)).length]));
         const told = COLUMNS.map(column => ({ label: column.plural, share: percent(rows.filter(column.test).length, rows.length) })).sort((a, b) => b.share - a.share);
-        const payByRegion = regions.filter(region => region.items.length >= 30).map(region => [region.label, percent(region.items.filter(statesPay).length, region.items.length)]).sort((a, b) => b[1] - a[1]);
+        const payByRegion = regions.filter(region => region.items.length >= 30 && region.key !== 'other').map(region => [region.label, percent(region.items.filter(statesPay).length, region.items.length)]).sort((a, b) => b[1] - a[1]);
         const nyc = regions.find(region => region.key === 'nyc_metro'), nycPay = nyc && nyc.items.length >= 30 ? percent(nyc.items.filter(statesPay).length, nyc.items.length) : null;
         const allPay = percent(rows.filter(statesPay).length, rows.length), bigRegions = regions.filter(region => region.items.length >= 30);
-        const payDots = dotPlot(bigRegions.map(region => ({ label: region.label, count: region.items.filter(statesPay).length, total: region.items.length, highlight: region.key === 'nyc_metro' }))
-          .sort((a, b) => b.count / b.total - a.count / a.total), { label: 'All ads', share: allPay }, 'New York law requires a pay range in job ads.');
+        const payDots = dotPlot(bigRegions.map(region => ({ label: region.label, count: region.items.filter(statesPay).length, total: region.items.length, highlight: region.key === 'nyc_metro', leftover: region.key === 'other' }))
+          .sort((a, b) => (a.leftover - b.leftover) || (b.count / b.total - a.count / a.total)), { label: 'All ads', share: allPay }, 'New York law requires a pay range in job ads.');
         const lawLine = nycPay != null && nycPay > 2 * percent(rows.filter(statesPay).length, rows.length) ? ` Where the law asks for pay, ads give it: ${nycPay}% of NYC metro ads state a range.` : '';
         return {
           stat: `Of all ads, ${joinList(told.map(item => `${item.share}% ${item.label}`))}.${payByRegion.length > 1 ? ` Among regions with at least 30 ads, pay is stated most in ${escapeHtml(payByRegion[0][0])} (${payByRegion[0][1]}%) and least in ${escapeHtml(payByRegion[payByRegion.length - 1][0])} (${payByRegion[payByRegion.length - 1][1]}%).` : ''}`,
           test: significanceLine(test, 'pay stated, by region'),
           title: nycPay != null ? 'Most ads leave out the pay, unless the law requires it' : undefined,
           headline: nycPay != null ? `Only ${allPay}% of ads say what the job pays. In NYC metro, where the law asks for a range, ${nycPay}% do.` : undefined,
-          storyChart: { html: payDots.html + note('Regions with fewer than 30 ads are left out.'), table: payDots.table },
+          storyChart: { html: payDots.html + note('Regions with fewer than 30 ads are left out. Ads with no clear region sit at the bottom, apart from the ranking.'), table: payDots.table },
           takeaway: `An ad asks a lot and tells little. Ads most often ${told[0].label} and ${told[1].label}; few ${told[told.length - 1].label} or ${told[told.length - 2].label}.${lawLine}`,
           method: 'Each column counts ads that state the item at all, however briefly. Pay counts when the ad gives a figure or a range. Interview counts when the ad lists its stages. Partner teams counts when the ad names at least one team you would work with. Regions with fewer than 10 ads under the current filter are left out of the grid but stay in "All ads". The test asks whether the share stating pay differs between regions more than chance allows.',
           tips: { seeker: 'Ask early for what the ad leaves out: the pay, the interview steps and who you would report to. Silence is the norm, so asking is normal too.', manager: 'Say what the job is and what it pays. Where few ads do, stating it sets you apart; where the law requires it, leaving it out stands out the other way.' },
