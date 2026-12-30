@@ -121,6 +121,11 @@ def facts_for(ads, classification):
         "last_saved": day(last),
         "saved_span": span,
         "n_with_duties": f"{with_duties:,}",
+        "n_without_duties": f"{len(ads) - with_duties:,}",
+        "width_analysed": f"{100 * len(ads) / collected:.1f}",   # the funnel on the methodology page, as shares of the ads collected
+        "width_set_aside": f"{100 * (collected - len(ads)) / collected:.1f}",
+        "width_with_duties": f"{100 * with_duties / collected:.1f}",
+        "width_without_duties": f"{100 * (len(ads) - with_duties) / collected:.1f}",
         "n_bullets": f"{classification.get('total_bullets_extracted', 0):,}",
         "n_themes": str(len(classification.get("theme_stats", {})) or 16),
     }
