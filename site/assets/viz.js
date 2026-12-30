@@ -205,8 +205,10 @@
       const last = coordinates[coordinates.length - 1];
       endLabels.push({ x: last[0], y: last[1], text: `${line.name} ${shareOf(line.points[line.points.length - 1])}%`, colour: line.colour });
     });
-    endLabels.sort((a, b) => a.y - b.y).forEach((label, i, all) => { label.labelY = i ? Math.max(label.y, all[i - 1].labelY + 16) : label.y; });
-    endLabels.forEach(label => { svg += `<line x1="${label.x + 8}" x2="${label.x + 20}" y1="${label.y}" y2="${label.labelY}" stroke="${label.colour}" stroke-width="1.5"/><text x="${label.x + 24}" y="${label.labelY + 4}" class="sv-end">${escapeHtml(label.text)}</text>`; });
+    const wrap = text => text.split(' ').reduce((lines, word) => { const last = lines[lines.length - 1]; if (last && (last + ' ' + word).length <= 22) lines[lines.length - 1] = last + ' ' + word; else lines.push(word); return lines; }, []);
+    endLabels.forEach(label => { label.lines = wrap(label.text); });   // the right margin holds about 22 characters, so a longer label takes a second line
+    endLabels.sort((a, b) => a.y - b.y).forEach((label, i, all) => { label.labelY = i ? Math.max(label.y, all[i - 1].labelY + 15 * all[i - 1].lines.length + 2) : label.y; });
+    endLabels.forEach(label => { svg += `<line x1="${label.x + 8}" x2="${label.x + 20}" y1="${label.y}" y2="${label.labelY}" stroke="${label.colour}" stroke-width="1.5"/><text x="${label.x + 24}" y="${label.labelY + 4}" class="sv-end">${label.lines.map((line, i) => `<tspan x="${label.x + 24}" dy="${i ? 15 : 0}">${escapeHtml(line)}</tspan>`).join('')}</text>`; });
     points.forEach((point, i) => {
       const band = points.length > 1 ? plotWidth / (points.length - 1) : plotWidth;
       const tip = `<b>${escapeHtml(point.label)}</b>` + series.map(line => {
