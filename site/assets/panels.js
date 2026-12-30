@@ -159,12 +159,8 @@ window.Panels = (function () {
     const fearAds = data.filter(d => ['high', 'moderate'].includes(d.loss_aversion_framing));
     const panels = [
       {
-<<<<<<< HEAD
-        id: 'rel-maturity-mission', rowKey: 'data_team_maturity', colKey: 'greenfield_vs_fix',
-        storyTitle: () => (grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield') >= 3 * grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield') ? 'Building from scratch is an early-stage job' : undefined),
-=======
         id: 'rel-maturity-mission', rowKey: 'data_team_maturity', colKey: 'greenfield_vs_fix', focus: 'greenfield',
->>>>>>> origin/main
+        storyTitle: () => (grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield') >= 3 * grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield') ? 'Building from scratch is an early-stage job' : undefined),
         headline: () => `${grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield')}% of early-stage ads ask you to build from scratch, against ${grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield')}% at mature teams. Mature teams mostly hire to fix and scale what exists.`,
         tag: 'Team stage and building or fixing: one of the strongest links in the data',
         takeaway: 'Building from scratch happens almost only at early-stage teams. Mature teams mostly hire to fix and scale what they have.',
@@ -518,11 +514,7 @@ window.Panels = (function () {
   }
   function renderStory(panel, data, source) {
     const { rows, test } = testFor(panel, data);
-<<<<<<< HEAD
-    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: chartFor(panel, rows), tips: panel.tip, stat: panel.statFn(),
-=======
-    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), tips: panel.tip, stat: panel.statFn(),
->>>>>>> origin/main
+    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), tips: panel.tip, stat: panel.statFn(),
       test: Site.significanceLine(test), method: panel.read, source })}</div>`;
   }
   function renderNull(card) {
