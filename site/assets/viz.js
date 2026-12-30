@@ -644,6 +644,8 @@
           method: 'Level is read from each ad: junior, mid, senior, and lead and above (lead, staff and manager together). The ads come from one person\'s job search, which leans senior, so read the ratio as this snapshot\'s, not the market\'s. The test asks whether the junior share differs between the groups more than chance allows.',
           tips: { seeker: 'The doors are fewer, not shut. Apply to the junior ads that exist, and to the mid-level ads that ask for little experience.', manager: 'Opening a junior role is the cheapest way to have seniors in five years. If you do, say who will teach the new hire.' },
           chart: stackedBars(withAll, 'level', group => `junior ${percent(group.items.filter(isJunior).length, group.items.length)}%`),
+          storyChart: unitChart([{ label: 'Junior', count: juniors, colour: COLOUR.accent }, { label: 'Mid', count: rows.filter(ad => DERIVED.level(ad) === 'mid').length, colour: '#c4c8ce' },
+            { label: 'Senior or above', count: seniorPlus, colour: COLOUR.ink }, { label: 'Level not stated', count: rows.filter(ad => !DERIVED.level(ad)).length, colour: '#e5e5e1' }].filter(part => part.count)),
         };
       },
     },
@@ -750,6 +752,17 @@
         + control.options.map(([value, label]) => `<button type="button" class="sv-opt" data-ctl="${control.key}" data-v="${escapeHtml(value)}" aria-pressed="${pressed(value)}">${escapeHtml(label)}</button>`).join('') + '</div>';
     }).join('');
   }
+  function unitChart(parts) {   // 100 squares, one per per cent of ads, shared out by largest remainder so they always add to 100
+    const total = parts.reduce((sum, part) => sum + part.count, 0) || 1, exact = parts.map(part => 100 * part.count / total), squares = exact.map(Math.floor);
+    exact.map((value, i) => [value - squares[i], i]).sort((a, b) => b[0] - a[0]).slice(0, 100 - squares.reduce((sum, value) => sum + value, 0)).forEach(([, i]) => { squares[i] += 1; });
+    const grid = parts.map((part, i) => `<i style="background:${part.colour}"></i>`.repeat(squares[i])).join('');
+    const key = parts.map((part, i) => `<li><i style="background:${part.colour}"></i><b>${squares[i]}%</b> ${escapeHtml(part.label)} <span>${formatCount(part.count)} ads</span></li>`).join('');
+    return {
+      html: `<div class="sv-units"><div class="sv-ugrid" aria-hidden="true">${grid}</div><div class="sv-ukey"><ul>${key}</ul>`
+        + `<p class="sv-unote">Each square is 1% of ads, about ${formatCount(Math.round(total / 100))} ads.</p></div></div>`,
+      table: { head: ['', 'Share', 'Count'], rows: parts.map(part => [part.label, `${percent(part.count, total)}%`, `${part.count} of ${total}`]) },
+    };
+  }
   function numbersTable(table) {
     if (!table) return '';
     const head = table.head.map(cell => (cell ? `<th scope="col">${escapeHtml(cell)}</th>` : '<td></td>')).join('');
@@ -765,7 +778,8 @@
     const focused = panel.contains(document.activeElement) ? { control: document.activeElement.dataset.ctl, value: document.activeElement.dataset.v, caret: document.activeElement.selectionStart } : null;
     const rows = view.rows(), out = card.build(rows, settings);
     if (story) {
-      panel.innerHTML = Site.storyFigure({ headline: out.headline || out.takeaway, chart: out.chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(out.chart.table),
+      const chart = out.storyChart || out.chart;
+      panel.innerHTML = Site.storyFigure({ headline: out.headline || out.takeaway, chart: chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
         source: `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
