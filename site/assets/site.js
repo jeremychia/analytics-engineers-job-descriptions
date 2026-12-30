@@ -148,7 +148,8 @@ window.Site = (function () {
   }
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away
     const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');
-    return `<figure class="story-fig"><h3 class="story-fig-head">${parts.headline}</h3><div class="story-fig-chart">${parts.chart}</div>`
+    const head = parts.title ? `<h3 class="story-fig-title">${parts.title}</h3><p class="story-fig-dek">${parts.headline}</p>` : `<h3 class="story-fig-head">${parts.headline}</h3>`;
+    return `<figure class="story-fig">${head}<div class="story-fig-chart">${parts.chart}</div>`
       + `<figcaption class="story-fig-source">${parts.source}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}</figcaption></figure>`
       + tipsHtml(parts.tips);
   }

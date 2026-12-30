@@ -366,6 +366,8 @@
           + (sample.map(line => `<blockquote>${highlight(line.bullet, line.matched_text)}<cite>${escapeHtml(byId[line.jd_id].company)} · ${escapeHtml(byId[line.jd_id].role)}</cite></blockquote>`).join('') || note('No lines under this filter.'))
           + (sample.length < Math.min(lines.length, 24) ? '<button type="button" class="sv-opt sv-more" data-act="more" data-v="6">Show more lines</button>' : '') + '</div>';
         return {
+          title: settings.compare === 'none' ? `${core.length} duties make up the shared core of the job` : undefined,
+          headline: settings.compare === 'none' ? `Each appears in ${percent(core[core.length - 1].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads: ${core.slice(0, -1).map(share => lower(share.label)).join(', ')}, and ${lower(core[core.length - 1].label)}.` : undefined,   // the comma before "and" keeps labels that contain "and" apart
           stat, test, takeaway,
           method: `Each ad's list of responsibilities is split into single lines, and each line is matched against ${THEMES.length} kinds of work using fixed phrase lists. A line can match more than one kind. A share is the percentage of ads with at least one matching line. Comparisons use a two-proportion test for each kind of duty, then a Holm correction, because testing ${THEMES.length} kinds at once makes a chance gap more likely somewhere. The quoted lines are spread evenly across the matching lines in the current filter.`,
           tips: { seeker: 'Read an ad\'s duties against this core. If an ad lists only the core, the role is broad. If it leans hard on one edge, such as pipelines or dashboards, that edge is the job.', manager: 'Start from the shared core, then name the edge that makes your role different. Candidates compare your list against every other ad they read.' },
@@ -392,6 +394,7 @@
         return {
           stat: `${dimension.name[lead]}: ${shareOf(dbt)}% of dbt ads (n=${dbt[1]}) against ${shareOf(powerBi)}% of Power BI or Fabric ads (n=${powerBi[1]})${atLevel}.${test ? ` The link between stack and ${lower(dimension.label)} is ${strengthWord(test.effect)}.` : ''}`,
           test: significanceLine(test),
+          title: settings.field === 'autonomy_level' && holds(test) && shareOf(dbt) > shareOf(powerBi) ? 'dbt ads ask you to set direction more often than Power BI ads' : undefined,
           takeaway: `${dimension.name[lead]} appears in ${shareOf(dbt)}% of dbt ads and ${shareOf(powerBi)}% of Power BI ads${atLevel}. ${holds(test) ? 'The stacks go with different jobs, beyond chance.' : 'Under this filter, the gap could be chance.'} It is a pattern in ads, not proof that a tool causes the work.`,
           method: 'Ads are grouped by the modelling and BI tools they name: dbt without Power BI or Fabric, Power BI or Fabric without dbt, both, or neither. Each bar shows how the chosen reading splits inside a group. The test is a χ² test of independence across all four groups; V (Cramér\'s V) measures how strong the link is, from 0 (none) to 1 (total). Picking a level holds seniority fixed, because Power BI ads include more junior and mid roles.',
           tips: { seeker: 'Pick the job by what fills the ad. If you want to set direction and build models, look at the dbt ads first. If you like building reports, the Power BI ads are your market.', manager: 'Name the stack. It tells candidates more about the job than the title does, and it is the first thing they check.' },
@@ -491,6 +494,8 @@
         return {
           stat: `${shareOf(builders)}% of ads that ask you to build for AI name a semantic layer, against ${shareOf(users)}% of ads that ask you to use AI tools and ${shareOf(none)}% of ads with no AI ask${settings.level === 'all' ? '' : ` (${settings.level} level only)`}.`,
           test: significanceLine(test),
+          title: shareOf(builders) > shareOf(none) && holds(test) ? 'Some of the AI ask is the old metrics work' : undefined,
+          headline: shareOf(builders) > shareOf(none) && holds(test) ? `${shareOf(builders)}% of ads that ask you to build for AI name a semantic layer, the place that defines each metric. Only ${shareOf(none)}% of ads with no AI ask do.` : undefined,
           takeaway: shareOf(builders) > shareOf(none) && holds(test) ? 'Ads that ask for AI name a semantic layer more often, beyond chance. Some of the AI work is the old metrics work under a new name.' : 'Under this filter, ads that ask for AI do not name a semantic layer more often beyond chance.',
           method: 'A semantic layer is one place that defines each business metric, such as revenue or active users, so every dashboard and tool returns the same number. The match counts phrases such as "semantic layer" and "metrics layer". Power BI\'s "semantic model" is counted too, because ads use it for the same job. Picking a level rules out the idea that senior ads simply mention more of everything.',
           tips: { seeker: 'If an ad asks for AI, ask how the team defines its metrics. A good answer usually involves a semantic layer, and it is a skill you can show.', manager: 'If your AI plans rely on trusted metrics, say so and name the semantic layer. It is the concrete version of a vague AI line.' },
@@ -539,6 +544,7 @@
         return {
           stat: `Of all ads, ${joinList(told.map(item => `${item.share}% ${item.label}`))}.${payByRegion.length > 1 ? ` Among regions with at least 30 ads, pay is stated most in ${escapeHtml(payByRegion[0][0])} (${payByRegion[0][1]}%) and least in ${escapeHtml(payByRegion[payByRegion.length - 1][0])} (${payByRegion[payByRegion.length - 1][1]}%).` : ''}`,
           test: significanceLine(test, 'pay stated, by region'),
+          title: nycPay != null ? 'Most ads leave out the pay, unless the law requires it' : undefined,
           headline: nycPay != null ? `Only ${allPay}% of ads say what the job pays. In NYC metro, where the law asks for a range, ${nycPay}% do.` : undefined,
           storyChart: { html: payDots.html + note('Regions with fewer than 30 ads are left out.'), table: payDots.table },
           takeaway: `An ad asks a lot and tells little. Ads most often ${told[0].label} and ${told[1].label}; few ${told[told.length - 1].label} or ${told[told.length - 2].label}.${lawLine}`,
@@ -609,6 +615,7 @@
         return {
           stat: series.map(line => `${escapeHtml(line.name)}: ${shareOf(line.points[0])}% of junior ads, ${shareOf(line.points[line.points.length - 1])}% of lead ads`).join('. ') + '.',
           test: verdicts.map(item => significanceLine(item.test, escapeHtml(item.name))).join('<br>'),
+          title: verdicts.some(item => item.kind === 'climbs') && verdicts.some(item => item.kind === 'flat') ? `The asks to lead climb with level, while ${verdicts.find(item => item.kind === 'flat').name} stays flat` : undefined,
           takeaway: parts.length ? `Of what you picked, ${parts.join('; ')} from junior to lead. Pick other asks to see which climb.` : 'Pick something to follow up the ladder.',
           headline: series.length ? series.map((line, i) => {
             const shares = line.points.map(shareOf);
@@ -661,6 +668,7 @@
         return {
           stat: `${ratio ? `There is 1 junior ad for every ${ratio} at senior level or above (${juniors} against ${formatCount(seniorPlus)}).` : 'No junior ads under this filter.'} Junior ads are ${percent(juniors, rows.length)}% of all ads.${highest ? (test && test.p < 0.05 ? ` The junior share is highest among ${escapeHtml(highest[0])} ads (${highest[1]}% of ${formatCount(highest[2])}).` : ` The junior share is about the same in every group; the highest, ${escapeHtml(highest[0])} at ${highest[1]}% of ${formatCount(highest[2])} ads, is within chance.`) : ''}`,
           test: significanceLine(test, 'junior share differs'),
+          title: ratio && ratio >= 3 ? 'Few ads open the door to juniors' : undefined,
           takeaway: ratio ? `For every junior ad there are ${ratio} at senior level or above. Today's juniors are the seniors teams will need in five years, and these ads open few doors for them.` : 'No junior ads under this filter.',
           method: 'Level is read from each ad: junior, mid, senior, and lead and above (lead, staff and manager together). The ads come from one person\'s job search, which leans senior, so read the ratio as this snapshot\'s, not the market\'s. The test asks whether the junior share differs between the groups more than chance allows.',
           tips: { seeker: 'The doors are fewer, not shut. Apply to the junior ads that exist, and to the mid-level ads that ask for little experience.', manager: 'Opening a junior role is the cheapest way to have seniors in five years. If you do, say who will teach the new hire.' },
@@ -800,7 +808,7 @@
     const rows = view.rows(), out = card.build(rows, settings, story);
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ headline: out.headline || out.takeaway, chart: chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
+      panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, tips: out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
         source: `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';

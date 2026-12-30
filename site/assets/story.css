@@ -37,6 +37,8 @@
 /* the story figure: headline, chart, source line, detail folded away (Site.storyFigure) */
 .story .rel-panel { border: none; border-radius: 0; overflow: visible; background: none; }
 .story-fig { border-top: 1px solid var(--text); padding-top: 1rem; }
+.story-fig-title { font-family: var(--font-ui); font-size: var(--t-lg); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; margin-bottom: 0.35rem; max-width: 40ch; }
+.story-fig-dek { font-family: var(--font-ui); font-size: var(--t-sm); line-height: 1.5; color: var(--muted); margin-bottom: 1.1rem; max-width: 70ch; }
 .story-fig-head { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin-bottom: 1.1rem; max-width: 62ch; }
 .story-fig-chart { min-width: 0; }
 .story-fig-source { margin-top: 1rem; padding-top: 0.6rem; border-top: 1px solid var(--border); font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.6; }
