@@ -8,6 +8,8 @@ The public site, built from `site/` into `site/dist` by `scripts/build_site.py`.
 - [ ] Serve the build: `python3 scripts/build_site.py --serve 8000`
 - [ ] Check every page renders: `./.venv/bin/python scripts/check_site.py` (needs Playwright in `.venv`; screenshots go to `site/dist-shots`)
 
+- [ ] Redraw the link-preview picture after the data changes: `./.venv/bin/python scripts/share_card.py` (after a build). It writes `assets/share.png` from the story page's four headline figures.
+
 GitHub Pages runs the same build on every push to `main` that touches the site or its data.
 
 ## Pages
