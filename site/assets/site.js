@@ -7,6 +7,7 @@ window.Site = (function () {
   const EUROPE_REGIONS = new Set(['uk_remote', 'benelux', 'iberia', 'berlin', 'other_europe', 'france', 'nordics', 'dach_other', 'baltics', 'hamburg', 'ireland']);
   const REGION_NAME = { apac: 'APAC', uk_remote: 'UK / remote', benelux: 'Benelux', berlin: 'Berlin', iberia: 'Iberia', other_europe: 'Other Europe', nordics: 'Nordics',
     france: 'France', global_remote: 'Global remote', dach_other: 'DACH (other)', hamburg: 'Hamburg', baltics: 'Baltics', ireland: 'Ireland', nyc_metro: 'NYC metro', other: 'Other / unclear' };
+  const ROUGH_AGREEMENT = 0.70;   // a reading whose classifier runs agree less than this is shown as rough wherever it is used
   const regionGroup = ad => (ad.geo_region === 'apac' || ad.geo_region === 'nyc_metro' ? ad.geo_region : EUROPE_REGIONS.has(ad.geo_region) ? 'europe' : 'other');
   /* a field lists its values in display order, each as [name, colour] */
   const field = (label, values) => ({ label, order: Object.keys(values),
@@ -244,7 +245,7 @@ window.Site = (function () {
   }
 
   return {
-    COLOUR, EUROPE_REGIONS, REGION_NAME, FIELDS, TIP_LABEL, field, regionGroup,
+    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
     escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, moreLink, tipsHtml, load, loadFailed,
