@@ -133,6 +133,21 @@ window.Site = (function () {
         rows: counted.map(({ group, counts }) => [group.label, ...shown.map(i => `${percent(counts[i], group.items.length)}% (${counts[i]})`), group.items.length]) },
     };
   }
+  function shareBars(groups, holds, options) {   // the story page's version of a split: one share per group, the lead group in the accent, the comparison group dark, each bar's multiple of the comparison beside it
+    const shown = groups.filter(group => group.items.length).map(group => ({ group, count: group.items.filter(holds).length, total: group.items.length }));
+    const base = shown.find(row => row.group.key === options.base), baseShare = base && base.count / base.total;
+    const note = row => (row === base ? 'the baseline' : !baseShare ? '' : row.count / row.total / baseShare >= 1.15 ? `${(row.count / row.total / baseShare).toFixed(1).replace(/\.0$/, '')}× as often` : 'about the same');
+    const html = shown.map(row => {
+      const share = 100 * row.count / row.total, kind = row.group.key === options.lead ? ' sv-share-lead' : row === base ? ' sv-share-base' : '';
+      const tip = `<b>${Math.round(share)}%</b> ${escapeHtml(row.group.label)}<br><span>${row.count} of ${row.total}</span>`;
+      return `<div class="sv-brow${kind}"${tipAttribute(tip)}><div class="sv-blabel">${escapeHtml(row.group.label)}</div>`
+        + `<div class="sv-btrack"><div class="sv-bfill" style="width:${share}%"></div><span class="sv-bval" style="left:calc(${share}% + 6px)">${Math.round(share)}%</span></div><div class="sv-share-note">${note(row)}</div></div>`;
+    }).join('');
+    return {
+      html: `<div class="sv-sub">${escapeHtml(options.measure)}</div><div class="sv-bars sv-share">${html}</div>`,
+      table: { head: ['', options.measure, 'Ads', ''], rows: shown.map(row => [row.group.label, `${percent(row.count, row.total)}%`, `${row.count} of ${row.total}`, note(row)]) },
+    };
+  }
   const STORY_GREYS = ['#6b7280', '#a3a8b1', '#c9ccd2', '#e1e3e6'];
   function focusSplit(split, focus) {   // the story page's colour rule: the value the headline names in the accent, the value furthest from it the darkest grey
     const others = split.order.filter(value => value !== focus).reverse();
@@ -197,7 +212,7 @@ window.Site = (function () {
     COLOUR, EUROPE_REGIONS, REGION_NAME, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
-    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, focusSplit, panelContent, storyFigure, tipsHtml, load, loadFailed,
+    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, tipsHtml, load, loadFailed,
     showTip: (html, x, y) => { fromAttribute = false; showTip(html, x, y); }, hideTip,
   };
 })();
