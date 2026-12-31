@@ -8,7 +8,7 @@
 <body class="page-story">
 {% include masthead %}
 
-<main id="main" tabindex="-1" class="story">
+<main id="main" tabindex="-1" class="story" data-site-url="{% fact site_url %}">
 <header class="story-head">
   <p class="kicker">Snapshot one · {% fact saved_span %}</p>
   <h1>A job ad is a record of what we expect from each other</h1>
@@ -110,11 +110,6 @@
   </div>
 </section>
 
-<section class="chapter share-section" id="share" aria-labelledby="share-head">
-  <h2 id="share-head">Share a finding</h2>
-  <p class="share-lead">Pick a figure and a size. The picture carries its source and a link back to the chapter behind it.</p>
-  <div data-share data-site-url="{% fact site_url %}"></div>
-</section>
 </main>
 
 {% include footer %}
