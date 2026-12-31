@@ -148,8 +148,27 @@ white-space: nowrap;
 .theme-panel > h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 1rem; }
 .theme-intro { font-size: var(--t-base); color: var(--muted); max-width: var(--measure); line-height: 1.75; margin-bottom: 1rem; }
 .theme-intro a { color: var(--accent); }
+/* the list of a tab's charts, and the next and previous chart below the one shown */
+.step-nav { margin: 2rem 0 0; font-family: var(--font-ui); font-size: var(--t-xs); }
+.step-nav summary { cursor: pointer; color: var(--muted); font-weight: 600; min-height: 24px; }
+.step-nav ol { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.15rem 2rem; counter-reset: step; }
+.step-nav li { counter-increment: step; }
+.step-link { display: flex; gap: 0.6rem; width: 100%; min-height: 32px; padding: 0.3rem 0 0.3rem 0.75rem; border: none; border-left: 2px solid var(--border); background: none; font: inherit; color: var(--muted); text-align: left; cursor: pointer; line-height: 1.4; }
+.step-link::before { content: counter(step); min-width: 1.1rem; font-variant-numeric: tabular-nums; }
+.step-link:hover { color: var(--text); }
+.step-link[aria-current="step"] { border-left-color: var(--accent); color: var(--text); font-weight: 700; }
+.step-pager { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-family: var(--font-ui); }
+.step-pager button { display: flex; flex-direction: column; gap: 0.25rem; max-width: 22rem; min-height: 44px; padding: 0.5rem 0; border: none; background: none; font: inherit; font-size: var(--t-sm); font-weight: 600; color: var(--accent); text-align: left; cursor: pointer; line-height: 1.4; }
+.step-pager .step-next { margin-left: auto; text-align: right; align-items: flex-end; }
+.step-pager button span { font-size: var(--t-xs); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.step-pager .step-prev span::before { content: '← '; }
+.step-pager .step-next span::after { content: ' →'; }
+.step-pager button:hover { text-decoration: underline; }
 .theme-sub { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; margin: 6rem 0 0.75rem; }
 .theme-part { margin-top: 5rem; }
+.theme-panel [hidden] { display: none !important; }   /* a tab hides every chart but the one it shows */
+.theme-panel .theme-part, .theme-panel .sv-step:not(.sv-story) { margin-top: 3rem; }
+.theme-panel .theme-sub { margin-top: 3rem; }
 .theme-part > h3 { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; margin-bottom: 0.75rem; }
 .theme-part > p { font-size: var(--t-sm); color: var(--muted); max-width: var(--measure); line-height: 1.7; margin-bottom: 1.75rem; }
 .flash { box-shadow: 0 0 0 3px var(--accent); transition: box-shadow 0.3s; }
