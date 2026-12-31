@@ -74,7 +74,6 @@ main:focus { outline: none; }
 /* a rule above each card and white space around it, no box */
 .rel-panel { border-top: 1px solid var(--text); scroll-margin-top: 4rem; }
 .rel-head { padding: 1.75rem 0 0.5rem; }
-.rel-tag { font-size: var(--t-xs); color: var(--muted); font-weight: 600; margin-bottom: 0.75rem; }
 .rel-question { font-size: var(--t-md); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.35; }
 .rel-stat { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
 .rel-stat .n { color: var(--muted); font-weight: 500; }

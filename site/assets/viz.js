@@ -299,7 +299,7 @@
   /* ── the cards; each slot on a page lists the ones it shows, and each card opens with a bridge from what came before ── */
   const CARDS = [
     {
-      id: 'titles', tag: 'Titles × duties · same name, different jobs', wide: true,
+      id: 'titles', wide: true,
       question: 'How many job titles are there, and does the same title mean the same work?',
       bridge: 'The title is the first thing anyone reads, so start there.',
       build(rows, settings) {
@@ -335,7 +335,7 @@
       act(settings, action, value) { if (action === 'title') settings.title = value; },
     },
     {
-      id: 'duties', tag: 'Duties · the shared core and the local edges', wide: true,
+      id: 'duties', wide: true,
       question: 'Which duties do ads list, and where do two kinds of ad part ways?',
       bridge: 'If the title doesn\'t settle it, the duties should. This is what ads ask people to do, and where different kinds of ad part ways.',
       controls: [{ key: 'compare', label: 'Compare', options: [['none', 'All ads'], ['stack', 'dbt vs Power BI'], ['level', 'Junior vs senior and above'], ['region', 'Europe vs NYC metro'], ['ai', 'AI ask vs none']], initial: 'none' },
@@ -389,7 +389,7 @@
       },
     },
     {
-      id: 'stack', tag: 'Stack × the job · what the tools say',
+      id: 'stack',
       question: 'Does the stack an ad names tell you more about the job than its title?',
       bridge: 'The edges follow the tools. Hold the level fixed, and the stack an ad names still goes with a different kind of job.',
       controls: [{ key: 'field', label: 'Show', options: [['autonomy_level', 'Who sets direction'], ['greenfield_vs_fix', 'Build or fix'], ['ai_role', 'AI ask'], ['data_team_maturity', 'Team stage']], initial: 'autonomy_level' },
@@ -413,7 +413,7 @@
       },
     },
     {
-      id: 'tools', tag: 'Tools × tools · which ones travel together', wide: true,
+      id: 'tools', wide: true,
       question: 'When an ad names one tool, which others does it name?',
       bridge: 'Tools rarely come alone. When an ad names one, it tends to name its neighbours.',
       controls: [{ key: 'order', label: 'Order', options: [['prevalence', 'Most named first'], ['family', 'By family']], initial: 'family' }],
@@ -445,7 +445,7 @@
       },
     },
     {
-      id: 'mix', tag: 'Your tools × every ad · coverage', wide: true,
+      id: 'mix', wide: true,
       question: 'Which ads does your set of tools cover, and which tool would open the most new ones?',
       bridge: 'Put together, the tools an ad names often make a mix no other ad shares. Here is where your own set lands.',
       controls: [{ key: 'mine', label: 'Your tools', multiple: true, options: TOOLS.map(([tool]) => [tool, tool]), initial: ['SQL', 'Python', 'dbt'] },
@@ -471,7 +471,7 @@
       },
     },
     {
-      id: 'ai', tag: 'AI ask × who asks · use it, or build for it',
+      id: 'ai',
       question: 'Which ads ask for AI, and do they want you to use it or to build for it?',
       bridge: 'Start with how often ads ask for AI at all, and what they mean by it.',
       controls: [{ key: 'by', label: 'Split by', options: [['level', 'Level'], ['stack', 'Stack'], ['geo_macro', 'Region'], ['month', 'Month saved']], initial: 'stack' }],
@@ -492,7 +492,7 @@
       },
     },
     {
-      id: 'semantic', tag: 'AI ask × semantic layer · the same work under an older name?',
+      id: 'semantic',
       question: 'Do ads that ask for AI also ask for a semantic layer?',
       bridge: 'A vague AI line is easy to write. A semantic layer is one concrete thing behind it: one place that defines each metric, so people and AI agents get the same answer.',
       controls: [{ key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
@@ -515,7 +515,7 @@
       },
     },
     {
-      id: 'trend', tag: 'AI ask × month saved · is it growing?',
+      id: 'trend',
       question: 'Is the share of ads asking for AI rising month by month?',
       bridge: 'If ads trail the work, the AI ask should climb as they catch up. Here is how it moves month by month.',
       build(rows) {
@@ -535,7 +535,7 @@
       },
     },
     {
-      id: 'disclose', tag: 'Region × what the ad tells you', wide: true,
+      id: 'disclose', wide: true,
       question: 'What does an ad tell you, region by region?',
       bridge: 'Start with what ads tell a candidate at all, region by region.',
       build(rows) {
@@ -566,7 +566,7 @@
       },
     },
     {
-      id: 'payranges', tag: 'Pay × level · what the ads that state pay offer', wide: true,
+      id: 'payranges', wide: true,
       question: 'Where an ad states the pay, what range does it give at each level?',
       bridge: 'Few ads state the pay. The ones that do show what each level is worth.',
       build(rows) {
@@ -613,7 +613,7 @@
       },
     },
     {
-      id: 'arrangement', tag: 'Where you work × who is hiring',
+      id: 'arrangement',
       question: 'Remote, hybrid or office: what do ads say, and who says nothing?',
       bridge: 'Where you will work is one of the first things a candidate asks. Here is how often ads answer it, and how.',
       controls: [{ key: 'by', label: 'Split by', options: [['geo_macro', 'Region'], ['level', 'Level'], ['data_team_maturity', 'Team stage']], initial: 'geo_macro' }],
@@ -633,7 +633,7 @@
       },
     },
     {
-      id: 'language', tag: 'Region × language requirement',
+      id: 'language',
       question: 'Which ads require a language other than English, and which languages?',
       bridge: 'One thing ads do state plainly is a language requirement, because it rules people out.',
       build(rows) {
@@ -655,7 +655,7 @@
       },
     },
     {
-      id: 'ladder', tag: 'Level × any ask · pick what to follow up the ladder', wide: true,
+      id: 'ladder', wide: true,
       question: 'What changes from one level to the next, and what stays the same?',
       bridge: 'Each ad describes one level, never the path between them. Read across the levels, and the path appears.',
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
@@ -689,7 +689,7 @@
       },
     },
     {
-      id: 'levelduties', tag: 'Level × duties · what each level adds', wide: true,
+      id: 'levelduties', wide: true,
       question: 'Which kinds of work grow with seniority, and which shrink?',
       bridge: 'Seen duty by duty, here is what each level adds, and what it lets go.',
       build(rows) {
@@ -715,7 +715,7 @@
       },
     },
     {
-      id: 'levels', tag: 'Level × where the ads are · the shape of the market', wide: true,
+      id: 'levels', wide: true,
       question: 'How many ads are there at each level, and where are the junior ones?',
       bridge: 'Start with how many doors there are at all.',
       controls: [{ key: 'by', label: 'Split by', options: [['geo_macro', 'Region'], ['stack', 'Stack'], ['data_team_maturity', 'Team stage']], initial: 'geo_macro' }],
@@ -739,7 +739,7 @@
       },
     },
     {
-      id: 'juniorask', tag: 'Junior ads × mid-level ads · the first step', wide: true,
+      id: 'juniorask', wide: true,
       question: 'What do junior ads ask for, compared with mid-level ads?',
       bridge: 'At the door itself: what junior ads ask for, set against the mid-level ads one step up.',
       build(rows) {
@@ -759,7 +759,7 @@
       },
     },
     {
-      id: 'juniorlist', tag: 'Every junior ad in this snapshot', wide: true,
+      id: 'juniorlist', wide: true,
       question: 'What does each junior ad actually say?',
       bridge: 'And the doors themselves, one by one.',
       controls: [{ key: 'only', label: 'Show', multiple: true, options: [['english', 'No other language required'], ['ai', 'Asks for AI'], ['remote', 'Remote or hybrid'], ['pay', 'States the pay']], initial: [] },
@@ -790,7 +790,7 @@
       act(settings, action, value) { if (action === 'more') settings.shown += Number(value); },
     },
     {
-      id: 'record', tag: 'Snapshot one · what these ads are',
+      id: 'record',
       question: 'Which ads sit behind these numbers, and when were they saved?',
       controls: [{ key: 'by', label: 'Group', options: [['week', 'By week'], ['month', 'By month']], initial: 'month' }, { key: 'split', label: 'Split', options: [['all', 'All ads'], ['level', 'By level']], initial: 'level' }],
       build(rows, settings) {
@@ -877,7 +877,7 @@
         source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
-      panel.innerHTML = panelContent({ tag: escapeHtml(card.tag), question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
+      panel.innerHTML = panelContent({ question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
         tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || '') + numbersHtml(out.chart.table, card.id) });
     }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });

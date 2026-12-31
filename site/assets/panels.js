@@ -166,7 +166,7 @@ window.Panels = (function () {
         id: 'rel-maturity-mission', rowKey: 'data_team_maturity', colKey: 'greenfield_vs_fix', focus: 'greenfield', share: { lead: 'early', base: 'mature', measure: 'Ads that ask you to build from scratch, by team stage' },
         storyTitle: () => (grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield') >= 3 * grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield') ? 'Building from scratch is an early-stage job' : undefined),
         headline: () => `${grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield')}% of early-stage ads ask you to build from scratch, against ${grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield')}% at mature teams. Mature teams mostly hire to fix and scale what exists.`,
-        tag: 'Team stage and building or fixing: one of the strongest links in the data',
+       
         takeaway: 'Building from scratch happens almost only at early-stage teams. Mature teams mostly hire to fix and scale what they have.',
         q: 'Where is the "build from scratch" work, really?',
         statFn: () => `${grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield')}% of early-stage ads ask you to build from scratch. At mature teams it is ${grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield')}%. Mature teams most often describe a mix (${grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','mixed')}%), and ${grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','fix_scale')}% ask you to fix and scale what exists.`,
@@ -179,7 +179,7 @@ window.Panels = (function () {
       {
         id: 'rel-domain-stakeholder', rowKey: 'domain_risk', colKey: 'stakeholder_orientation',
         headline: () => `${grpPct(data,'domain_risk','high','stakeholder_orientation','finance')}% of high-risk ads serve finance, against ${grpPct(data,'domain_risk','moderate','stakeholder_orientation','finance')}% of moderate-risk ads. In ads, "high stakes" mostly means finance.`,
-        tag: 'Domain risk and who the work serves',
+       
         takeaway: `"High stakes" in an ad mostly means finance. ${grpPct(data,'stakeholder_orientation','finance','domain_risk','high')}% of finance-facing ads are high-risk, against ${grpPct(data,'stakeholder_orientation','product','domain_risk','high')}% of product-facing ones.`,
         q: 'Where does "high stakes" actually concentrate?',
         statFn: () => `${grpPct(data,'domain_risk','high','stakeholder_orientation','finance')}% of high-risk roles serve finance, against ${grpPct(data,'domain_risk','moderate','stakeholder_orientation','finance')}% of moderate-risk roles. Seen the other way, ${grpPct(data,'stakeholder_orientation','finance','domain_risk','high')}% of finance-facing ads are high-risk, against ${grpPct(data,'stakeholder_orientation','product','domain_risk','high')}% of product-facing ads (${data.filter(d=>d.domain_risk==='high'&&d.stakeholder_orientation==='product').length} high-risk product ads).`,
@@ -191,7 +191,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-testing-rigour', rowKey: 'testing_framing', colKey: 'velocity_vs_rigour',
-        tag: 'Testing and rigour',
+       
         takeaway: '"Rigour" language tells you the team values getting things right. It doesn\'t tell you whether quality is your own job. Check how the ad talks about testing.',
         q: 'Is "quality" a team value, or your own job?',
         statFn: () => `${grpPct(data,'testing_framing','responsibility','velocity_vs_rigour','rigour')}% of ads that make quality the hire's job also stress rigour over speed. Among ads that don't mention testing, it is ${grpPct(data,'testing_framing','absent','velocity_vs_rigour','rigour')}%. Based on ${Site.formatCount(data.filter(d=>d.testing_framing).length)} ads.`,
@@ -203,7 +203,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-seniority-autonomy', rowKey: 'seniority', colKey: 'autonomy_level',
-        tag: 'Seniority and who sets direction',
+       
         takeaway: `A senior title lifts the share of roles that set direction from ${grpPct(data,'seniority','mid','autonomy_level','strategic')}% at mid level to ${grpPct(data,'seniority','senior','autonomy_level','strategic')}%. Within senior titles, most roles still don't.`,
         q: 'Does a "Senior" title tell you who sets direction?',
         statFn: () => `${grpPct(data,'seniority','senior','autonomy_level','strategic')}% of senior roles set direction (${Site.formatCount(cnt('seniority','senior'))} ads), against ${grpPct(data,'seniority','mid','autonomy_level','strategic')}% of mid-level roles (${Site.formatCount(cnt('seniority','mid'))} ads). ${grpPct(data,'seniority','staff','autonomy_level','strategic')}% of staff roles do, but there are only ${cnt('seniority','staff')} of them.`,
@@ -215,7 +215,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-mission-autonomy', rowKey: 'greenfield_vs_fix', colKey: 'autonomy_level',
-        tag: 'Building or fixing, and who sets direction',
+       
         takeaway: `What you would build is a sign of your say over direction. As a sign, it is ${strength(vOf(data,'greenfield_vs_fix','autonomy_level'), vOf(data,'data_team_maturity','autonomy_level'))} the team's stage. Read the line about the work, not only "About us".`,
         q: 'What tells you more about your say over direction: company stage, or the work itself?',
         statFn: () => `${grpPct(data,'greenfield_vs_fix','greenfield','autonomy_level','strategic')}% of build-from-scratch roles set direction, against ${grpPct(data,'greenfield_vs_fix','fix_scale','autonomy_level','strategic')}% of fix-and-scale roles. Those mostly carry out plans (${grpPct(data,'greenfield_vs_fix','fix_scale','autonomy_level','execution')}%). This link (Cramér's V≈${vOf(data,'greenfield_vs_fix','autonomy_level')}) is ${strength(vOf(data,'greenfield_vs_fix','autonomy_level'), vOf(data,'data_team_maturity','autonomy_level'))} the link between team stage and direction (V≈${vOf(data,'data_team_maturity','autonomy_level')}).`,
@@ -228,7 +228,7 @@ window.Panels = (function () {
       {
         id: 'rel-authorship-autonomy', rowKey: 'jd_authorship', colKey: 'autonomy_level',
         headline: () => `${grpPct(data,'jd_authorship','hiring_manager','autonomy_level','strategic')}% of ads written by the hiring manager ask you to set direction, against ${grpPct(data,'jd_authorship','recruiter','autonomy_level','strategic')}% of ads from a recruiter's template.`,
-        tag: 'Who wrote the ad, and who sets direction',
+       
         takeaway: 'An ad from a recruiter\'s template doesn\'t just leave out tools. It also undersells how much say the role has.',
         q: 'Does who wrote the ad tell you about the job itself, not only the tool list?',
         statFn: () => `${grpPct(data,'jd_authorship','hiring_manager','autonomy_level','strategic')}% of ads written by the hiring manager set direction, against ${grpPct(data,'jd_authorship','recruiter','autonomy_level','strategic')}% of recruiter-written ads. ${grpPct(data,'jd_authorship','recruiter','autonomy_level','execution')}% of recruiter-written ads describe carrying out plans instead. That is a ${gapOf('jd_authorship','hiring_manager','recruiter','autonomy_level','strategic')}-point gap, against ${gapOf('jd_authorship','hiring_manager','recruiter','dbt_named','named')} points for whether the ad names dbt.`,
@@ -240,7 +240,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-authorship-dbt', rowKey: 'jd_authorship', colKey: 'dbt_named',
-        tag: 'Who wrote the ad, and whether it names dbt',
+       
         takeaway: 'An engineer-written ad that leaves out dbt tells you something. A recruiter\'s template that leaves it out tells you very little.',
         q: 'An ad doesn\'t mention dbt. Does that mean the team doesn\'t use it?',
         statFn: () => `${grpPct(data,'jd_authorship','hiring_manager','dbt_named','named')}% of ads written by the hiring manager name dbt, against ${grpPct(data,'jd_authorship','recruiter','dbt_named','named')}% of recruiter-written ads.`,
@@ -252,7 +252,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-maturity-autonomy', rowKey: 'data_team_maturity', colKey: 'autonomy_level',
-        tag: 'Team stage and who sets direction',
+       
         takeaway: 'Roles that set direction gather at early-stage teams. Most ads come from mid-stage teams, where the roadmap is already set.',
         q: 'Where does "own the data model" actually mean something?',
         statFn: () => `${grpPct(data,'data_team_maturity','early','autonomy_level','strategic')}% of early-stage roles set direction, against ${grpPct(data,'data_team_maturity','mid','autonomy_level','strategic')}% at mid-stage teams. Mid-stage teams post ${Math.round(data.filter(d=>d.data_team_maturity==='mid').length/(data.filter(d=>d.data_team_maturity).length||1)*100)}% of the ads.`,
@@ -264,7 +264,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-maturity-workarr', rowKey: 'data_team_maturity', colKey: 'work_arrangement',
-        tag: 'Team stage and where you work, counting ads that say nothing',
+       
         takeaway: `Between ${ns.lo}% and ${ns.hi}% of ads at every stage don't say where you will work. Among those that do, mature teams have settled on hybrid, and early-stage teams are still split.`,
         q: 'Is remote work still on offer, and who is just not saying?',
         statFn: () => `${grpPct(data,'data_team_maturity','mature','work_arrangement','not_stated')}% of mature-team ads don't say where you will work, against ${grpPct(data,'data_team_maturity','early','work_arrangement','not_stated')}% at early-stage teams. Silence is common at every stage (${ns.all}% of all ads). Among ads that do say, mature teams offer hybrid ${grpPctExcl(data,'data_team_maturity','mature','work_arrangement','hybrid','not_stated')}% of the time, against ${grpPctExcl(data,'data_team_maturity','early','work_arrangement','hybrid','not_stated')}% at early-stage teams.`,
@@ -276,7 +276,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-fear-collab', rowKey: 'loss_aversion_framing', colKey: 'collaboration_width', numeric: true,
-        tag: 'Fear framing and the number of partner teams named',
+       
         takeaway: `Ads that name a compliance or trust fear name ${medianBy(data,'loss_aversion_framing','high','collaboration_width').toFixed(0)} partner teams at the median, against ${medianBy(data,'loss_aversion_framing','none','collaboration_width').toFixed(0)} for ads with no fear. The count itself is rough, so treat it as something to ask about.`,
         q: 'Do fearful employers ask you to work with more teams?',
         statFn: () => `The median number of partner teams named is ${medianBy(data,'loss_aversion_framing','high','collaboration_width').toFixed(1)} for ads with a compliance or trust fear, ${medianBy(data,'loss_aversion_framing','moderate','collaboration_width').toFixed(1)} for ads with an operational fear and ${medianBy(data,'loss_aversion_framing','none','collaboration_width').toFixed(1)} for ads with no fear. Ads with any fear name more partner teams than ads with none.`,
@@ -288,7 +288,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-fear-domainrisk', rowKey: 'loss_aversion_framing', colKey: 'domain_risk',
-        tag: 'Fear framing and domain risk',
+       
         takeaway: 'Fear language in an ad can be trusted. Ads that name a compliance, audit or trust risk mostly sit in domains that were judged high-risk on separate evidence.',
         q: 'Does the fear in an ad track real stakes?',
         statFn: () => `${grpPct(data,'loss_aversion_framing','high','domain_risk','high')}% of ads with a compliance or trust fear are in high-risk domains, against ${grpPct(data,'loss_aversion_framing','none','domain_risk','high')}% of ads with no fear.`,
@@ -300,7 +300,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-testing-fear', rowKey: 'testing_framing', colKey: 'loss_aversion_framing',
-        tag: 'Testing and fear framing',
+       
         takeaway: '"You own quality" almost always comes with a named fear. Ownership with no stated risk is the unusual combination, and worth asking about.',
         q: 'Does "you own quality" come with "we are afraid of something"?',
         statFn: () => `Only ${grpPct(data,'testing_framing','responsibility','loss_aversion_framing','none')}% of ads that make quality the hire's job name no fear at all, against ${grpPct(data,'testing_framing','absent','loss_aversion_framing','none')}% of ads that never mention testing.`,
@@ -312,7 +312,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-ai-autonomy', rowKey: 'ai_role', colKey: 'autonomy_level',
-        tag: 'The AI ask and who sets direction: the opposite of what you might expect',
+       
         takeaway: 'Ads that expect you to use AI tools lean towards setting direction, not towards junior work. This may come from the kind of company rather than the AI ask itself.',
         q: 'Is "use AI coding tools" a junior ask, or a senior one?',
         statFn: () => `${grpPct(data,'ai_role','ai_user','autonomy_level','strategic')}% of roles that ask you to use AI coding tools set direction. That is close to roles that build for AI (${grpPct(data,'ai_role','ai_enabler','autonomy_level','strategic')}%), and well above roles with no AI ask (${grpPct(data,'ai_role','none','autonomy_level','strategic')}%).`,
@@ -324,7 +324,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-mentorship-autonomy', rowKey: 'autonomy_level', colKey: 'rt_mentorship',
-        tag: 'Mentoring duties and who sets direction: a senior-title pattern',
+       
         takeaway: 'Among senior titles, an ad that sets direction is much more likely to list mentoring. At mid level, mentoring is rare either way.',
         q: 'Does an ad\'s say over direction tell you about people work, beyond what the title says?',
         statFn: () => `${grpPct(data,'autonomy_level','strategic','rt_mentorship','yes')}% of ads that set direction list mentoring or leading people in their duties, against ${grpPct(data,'autonomy_level','execution','rt_mentorship','yes')}% of ads that carry out plans. The pattern sits in senior titles. Within senior ads it runs ${grpPctIn(data,'seniority','senior','autonomy_level','execution','rt_mentorship','yes')}% → ${grpPctIn(data,'seniority','senior','autonomy_level','mixed','rt_mentorship','yes')}% → ${grpPctIn(data,'seniority','senior','autonomy_level','strategic','rt_mentorship','yes')}% (carries out plans → mixed → sets direction). Within mid-level ads it stays low: ${grpPctIn(data,'seniority','mid','autonomy_level','execution','rt_mentorship','yes')}% → ${grpPctIn(data,'seniority','mid','autonomy_level','mixed','rt_mentorship','yes')}% → ${grpPctIn(data,'seniority','mid','autonomy_level','strategic','rt_mentorship','yes')}%.`,
@@ -336,7 +336,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-infra-authorship', rowKey: 'jd_authorship', colKey: 'rt_infra',
-        tag: 'Warehouse duties and who wrote the ad',
+       
         takeaway: 'Real warehouse work in the duties, not just tool names in a skills list, is a second, separate sign that the hiring manager wrote the ad.',
         q: 'Does who wrote the ad tell you how much real infrastructure detail you\'ll get?',
         statFn: () => `${grpPct(data,'jd_authorship','hiring_manager','rt_infra','yes')}% of ads written by the hiring manager list warehouse and infrastructure duties (Snowflake, BigQuery, Databricks, Terraform, CI/CD), against ${grpPct(data,'jd_authorship','recruiter','rt_infra','yes')}% of recruiter-written ads. That is a ${gapOf('jd_authorship','hiring_manager','recruiter','rt_infra','yes')}-point gap, against ${gapOf('jd_authorship','hiring_manager','recruiter','dbt_named','named')} points for whether the ad names dbt.`,
@@ -348,7 +348,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-domainrisk-rigour', rowKey: 'domain_risk', colKey: 'velocity_vs_rigour',
-        tag: 'Domain risk and rigour',
+       
         takeaway: `Most high- and moderate-risk ads stress rigour over speed. Low-risk ads split about evenly (${grpPct(data,'domain_risk','low','velocity_vs_rigour','rigour')}%). Rigour language mainly tells you a role is not low-risk.`,
         q: 'Do high-stakes domains write more about rigour?',
         statFn: () => `${grpPct(data,'domain_risk','high','velocity_vs_rigour','rigour')}% of high-risk ads stress rigour over speed, against ${grpPct(data,'domain_risk','moderate','velocity_vs_rigour','rigour')}% of moderate-risk ads and ${grpPct(data,'domain_risk','low','velocity_vs_rigour','rigour')}% of low-risk ads.`,
@@ -360,7 +360,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-region-langgate', rowKey: 'geo_macro', colKey: 'language_gate_type',
-        tag: 'Region and language requirements: a European pattern',
+       
         takeaway: `Requiring a language other than English is almost only a European pattern: ${grpPct(data,'geo_macro','europe','language_gate_type','hard')}% of European ads, ${grpPct(data,'geo_macro','apac','language_gate_type','hard')}% in APAC and ${grpPct(data,'geo_macro','nyc_metro','language_gate_type','hard')}% around New York.`,
         q: 'Which regions require another language, and how firmly?',
         statFn: () => `Another language is required in ${grpPct(data,'geo_macro','europe','language_gate_type','hard')}% of European ads (${Site.formatCount(cnt('geo_macro','europe'))} ads), against ${grpPct(data,'geo_macro','apac','language_gate_type','hard')}% in APAC (${cnt('geo_macro','apac')} ads) and ${grpPct(data,'geo_macro','nyc_metro','language_gate_type','hard')}% around New York (${cnt('geo_macro','nyc_metro')} ads). Counting ads where it is only a plus, Europe reaches ${100-grpPct(data,'geo_macro','europe','language_gate_type','none')}%.`,
@@ -372,7 +372,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-region-rigour', rowKey: 'geo_macro', colKey: 'velocity_vs_rigour',
-        tag: 'Region and rigour: a difference in wording, not in risk',
+       
         takeaway: 'Rigour language is about as common in APAC as in Europe, and less common around New York, even though New York has the most high-risk ads of the three.',
         q: 'Does "rigour" language mean the same thing everywhere?',
         statFn: () => `${grpPct(data,'geo_macro','europe','velocity_vs_rigour','rigour')}% of European ads stress rigour (${Site.formatCount(cnt('geo_macro','europe'))} ads), against ${grpPct(data,'geo_macro','apac','velocity_vs_rigour','rigour')}% in APAC (${cnt('geo_macro','apac')} ads) and ${grpPct(data,'geo_macro','nyc_metro','velocity_vs_rigour','rigour')}% around New York (${cnt('geo_macro','nyc_metro')} ads). New York is the outlier, though it has the most high-risk ads (${grpPct(data,'geo_macro','nyc_metro','domain_risk','high')}%).`,
@@ -384,7 +384,7 @@ window.Panels = (function () {
       },
       {
         id: 'rel-region-salary', rowKey: 'geo_macro', colKey: 'salary_stated',
-        tag: 'Region and stating the pay: an effect of the law, not of culture',
+       
         takeaway: `${Math.round(100 * salIn('nyc_metro') / Math.max(1, nIn('nyc_metro')))}% of ads around New York state a pay range, almost certainly because the law requires it. In APAC it is ${Math.round(100 * salIn('apac') / Math.max(1, nIn('apac')))}%.`,
         q: 'Where can I expect the ad to state the pay?',
         statFn: () => `${grpPct(data,'geo_macro','nyc_metro','salary_stated','stated')}% of ads around New York state a pay range (${cnt('geo_macro','nyc_metro')} ads), against ${grpPct(data,'geo_macro','europe','salary_stated','stated')}% in Europe (${Site.formatCount(cnt('geo_macro','europe'))} ads) and ${grpPct(data,'geo_macro','apac','salary_stated','stated')}% in APAC (${data.filter(d=>d.geo_macro==='apac'&&d.salary_stated==='stated').length} of ${cnt('geo_macro','apac')} ads).`,
@@ -513,7 +513,7 @@ window.Panels = (function () {
   const chartFor = (panel, rows) => (panel.numeric ? numberBars(rows, panel.rowKey, panel.colKey) : crossBars(rows, panel.rowKey, panel.colKey));
     function renderFull(panel, data) {
     const { rows, test } = testFor(panel, data);
-    return `<div class="rel-panel" id="${panel.id}">${Site.panelContent({ tag: panel.tag, question: panel.q, stat: panel.statFn(), test: Site.significanceLine(test),
+    return `<div class="rel-panel" id="${panel.id}">${Site.panelContent({ question: panel.q, stat: panel.statFn(), test: Site.significanceLine(test),
       takeaway: panel.takeaway, method: panel.read, tips: panel.tip, viz: chartFor(panel, rows) })}</div>`;
   }
   function renderStory(panel, data, source) {
