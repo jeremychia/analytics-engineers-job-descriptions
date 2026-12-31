@@ -12,6 +12,8 @@
 .stat-label { font-size: var(--t-xs); color: var(--muted); font-weight: 500; }
 
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 1.75rem; }
+/* a card that reads as part of the page: a rule above it, no box */
+.card-open { background: none; border: none; border-top: 1px solid var(--text); border-radius: 0; padding: 1.75rem 0 0; }
 .card-title { font-size: var(--t-base); font-weight: 700; margin-bottom: 0.35rem; }
 .card-sub { font-size: var(--t-xs); color: var(--muted); margin-bottom: 1.5rem; }
 .more-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 1rem; margin-top: 1.25rem; }
@@ -68,7 +70,7 @@
 .tool-row-label, .tool-row-track, .tool-row-fill, .tool-row-n { display: block; }
 .tool-row-label { width: 118px; flex-shrink: 0; font-size: var(--t-xs); color: var(--text); text-align: right; }
 .tool-row-track { flex: 1; height: 20px; }
-.tool-row-fill { height: 100%; border-radius: var(--r-sm); min-width: 2px; transition: opacity 0.1s; }
+.tool-row-fill { height: 100%; border-radius: 0 var(--r-sm) var(--r-sm) 0; min-width: 2px; background: var(--bar); transition: opacity 0.1s; }
 .tool-row:hover .tool-row-fill { opacity: 0.8; }
 .tool-row-n { width: 34px; flex-shrink: 0; font-size: var(--t-xs); font-weight: 700; color: var(--text); }
 
