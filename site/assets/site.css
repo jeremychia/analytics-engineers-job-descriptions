@@ -71,8 +71,9 @@ button, select, input, label, nav, .skip-link { font-family: var(--font-ui); fon
 main:focus { outline: none; }
 
 /* ── THE HOUSE CARD: question, finding and test on top; the reading on the left, the chart on the right ── */
-.rel-panel { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: #fff; scroll-margin-top: 4rem; }
-.rel-head { padding: 2.25rem 2.5rem 0.5rem; }
+/* a rule above each card and white space around it, no box */
+.rel-panel { border-top: 1px solid var(--text); scroll-margin-top: 4rem; }
+.rel-head { padding: 1.75rem 0 0.5rem; }
 .rel-tag { font-size: var(--t-xs); color: var(--muted); font-weight: 600; margin-bottom: 0.75rem; }
 .rel-question { font-size: var(--t-md); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.35; }
 .rel-stat { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
@@ -83,10 +84,10 @@ main:focus { outline: none; }
 .sig-marginal { background: #fef3c7; color: #92400e; }
 .sig-none { background: #fee2e2; color: #991b1b; }
 .sig-na { background: var(--surface2); color: var(--muted); }
-.rel-body { display: grid; grid-template-columns: 0.9fr 1.1fr; }
-.rel-read { padding: 2.25rem 2.5rem; font-size: var(--t-sm); color: var(--muted); line-height: 1.8; }
+.rel-body { display: grid; grid-template-columns: 0.9fr 1.1fr; column-gap: 4rem; }
+.rel-read { padding: 2.25rem 0; font-size: var(--t-sm); color: var(--muted); line-height: 1.8; }
 .rel-read strong { color: var(--text); }
-.rel-viz { padding: 2.25rem 2.5rem; min-width: 0; }
+.rel-viz { padding: 2.25rem 0; min-width: 0; }
 /* a wide card puts the chart under the reading, and the reading in two columns */
 .rel-wide { grid-template-columns: 1fr; }
 .rel-wide .rel-viz { padding-top: 0.5rem; }
@@ -99,7 +100,7 @@ main:focus { outline: none; }
 .null-card .advice p { padding: 0.6rem 0.8rem; background: #fff; border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-xs); line-height: 1.6; }
 .null-card .advice p + p { border-left-color: var(--amber); }
 .null-card .advice b { display: block; font-family: var(--font-ui); }
-@media (max-width: 600px) { .rel-head { padding: 1.75rem 1.25rem 0.25rem; } .rel-read, .rel-viz { padding: 1.75rem 1.25rem; } }
+@media (max-width: 600px) { .rel-head { padding: 1.5rem 0 0.25rem; } .rel-read, .rel-viz { padding: 1.75rem 0; } }
 @media (max-width: 900px) {
   .rel-body { grid-template-columns: 1fr; }
   .rel-viz { padding-top: 0.5rem; }
