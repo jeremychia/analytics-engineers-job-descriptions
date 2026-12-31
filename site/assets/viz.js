@@ -600,7 +600,8 @@
         return {
           title: rising ? 'Where ads state the pay, each level up pays more' : undefined,
           base: { n: panels.reduce((sum, panel) => sum + panel.ads.length, 0), who: 'those giving a yearly range in USD or EUR' },
-          headline: panels.map(panel => `In the ${panel.ads.length} ${panel.currency} ads that give a yearly range, the median midpoint is ${medians(panel)}.`).join(' '),
+          headline: rising ? `These are the ${inEach.replace(' and ', ' and the ')} that give a yearly range. Each currency has its own scale, and nothing is converted.`
+            : panels.map(panel => `In the ${panel.ads.length} ${panel.currency} ads that give a yearly range, the median midpoint is ${medians(panel)}.`).join(' '),
           stat: `${inEach} give a yearly range${nyc ? `; ${nyc} of the USD ads are in NYC metro` : ''}. Junior ads are left out: only ${junior} state a yearly range in these currencies.`,
           test: countLine('these are the few ads that state pay, so read them as examples, not as the market rate'),
           takeaway: `Where ads state the pay, the median midpoint is ${panels.map(panel => `${medians(panel)} in ${panel.currency}`).join(', and ')}.`,
@@ -669,12 +670,14 @@
         });
         const phrase = (kind, singular, several) => { const names = verdicts.filter(item => item.kind === kind).map(item => lower(item.name)); return names.length ? `${joinList(names)} ${names.length === 1 ? singular : several}` : null; };
         const parts = [phrase('climbs', 'climbs', 'climb'), phrase('falls', 'falls', 'fall'), phrase('flat', 'stays flat', 'stay flat')].filter(Boolean);
+        const climbing = verdicts.filter(item => item.kind === 'climbs'), flat = verdicts.find(item => item.kind === 'flat');
         return {
           stat: series.map(line => `${escapeHtml(line.name)}: ${shareOf(line.points[0])}% of junior ads, ${shareOf(line.points[line.points.length - 1])}% of lead ads`).join('. ') + '.',
           test: verdicts.map(item => significanceLine(item.test, escapeHtml(item.name))).join('<br>'),
-          title: verdicts.some(item => item.kind === 'climbs') && verdicts.some(item => item.kind === 'flat') ? `The asks to lead climb with level, while ${verdicts.find(item => item.kind === 'flat').name} stays flat` : undefined,
+          title: climbing.length && flat ? `The asks to lead climb with level, while ${flat.name} stays flat` : undefined,
           takeaway: parts.length ? `Of what you picked, ${parts.join('; ')} from junior to lead. Pick other asks to see which climb.` : 'Pick something to follow up the ladder.',
-          headline: series.length ? series.map((line, i) => {
+          headline: climbing.length && flat ? `Each line follows one ask from junior to lead. ${climbing.length === 1 ? 'One of them climbs' : `${climbing.length} of them climb`}, and ${flat.name} stays about the same.`
+            : series.length ? series.map((line, i) => {
             const shares = line.points.map(shareOf);
             return verdicts[i].kind === 'flat' ? `${line.name} stays between ${Math.min(...shares)}% and ${Math.max(...shares)}% at every level.`
               : `${line.name} ${verdicts[i].kind === 'climbs' ? 'climbs' : 'falls'} from ${shares[0]}% of junior ads to ${shares[shares.length - 1]}% of lead ads.`;
