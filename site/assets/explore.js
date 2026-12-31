@@ -528,6 +528,54 @@ function render() {
   buildSalary(activeData);
   buildSalaryEstimated(activeData);
   if (window.JDViz) JDViz.refresh();
+  buildSteps();
+}
+
+// ── Steps: each tab shows one chart at a time, with a list of its charts above and the next one named below ──
+const UNIT = '.sv-step, .rel-grid > .rel-panel, .theme-part';
+const shownStep = {};   // tab id → index of the chart it shows
+const unitsOf = panel => [...panel.querySelectorAll(UNIT)];
+const unitTitle = unit => { const heading = unit.querySelector('.rel-question, h3, .card-title'); return heading ? heading.textContent.trim() : 'Chart'; };
+
+function showStep(panel, index, { moved = false } = {}) {
+  const units = unitsOf(panel);
+  if (!units.length) return;
+  const at = Math.max(0, Math.min(units.length - 1, index));
+  shownStep[panel.id] = at;
+  units.forEach((unit, i) => { unit.hidden = i !== at; });
+  panel.querySelectorAll('.theme-sub').forEach(sub => { sub.hidden = !(sub.nextElementSibling && sub.nextElementSibling.contains(units[at])); });   // a sub-heading shows with the charts it heads
+  const nav = panel.querySelector('.step-nav');
+  nav.querySelector('summary').textContent = `Chart ${at + 1} of ${units.length} in this tab`;
+  nav.querySelector('ol').innerHTML = units.map((unit, i) => `<li><button type="button" class="step-link" data-step-to="${i}"${i === at ? ' aria-current="step"' : ''}>${Site.escapeHtml(unitTitle(unit))}</button></li>`).join('');
+  const pager = panel.querySelector('.step-pager'), previous = units[at - 1], next = units[at + 1];
+  pager.innerHTML = (previous ? `<button type="button" class="step-prev" data-step-to="${at - 1}"><span>Previous</span>${Site.escapeHtml(unitTitle(previous))}</button>` : '<span></span>')
+    + (next ? `<button type="button" class="step-next" data-step-to="${at + 1}"><span>Next</span>${Site.escapeHtml(unitTitle(next))}</button>` : '');
+  if (moved) {
+    if (matchMedia('(max-width: 760px)').matches) nav.open = false;
+    units[at].tabIndex = -1;
+    units[at].focus({ preventScroll: true });
+    if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: 'start' });
+  }
+}
+function buildSteps() {   // runs after every render, since a filter change rebuilds some charts
+  document.querySelectorAll('.theme-panel').forEach(panel => {
+    if (!panel.querySelector('.step-nav')) {
+      const nav = Object.assign(document.createElement('details'), { className: 'step-nav', open: !matchMedia('(max-width: 760px)').matches });
+      nav.innerHTML = '<summary></summary><ol></ol>';
+      panel.querySelector('.theme-intro').after(nav);
+      const pager = Object.assign(document.createElement('nav'), { className: 'step-pager' });
+      pager.setAttribute('aria-label', 'Next and previous chart');
+      panel.append(pager);
+      panel.addEventListener('click', event => { const link = event.target.closest('[data-step-to]'); if (link) showStep(panel, Number(link.dataset.stepTo), { moved: true }); });
+    }
+    showStep(panel, shownStep[panel.id] || 0);
+  });
+}
+function showStepOf(target) {   // a link to something inside a tab opens the chart that holds it
+  const panel = target.closest('.theme-panel');
+  if (!panel) return;
+  const units = unitsOf(panel), holder = target.closest(UNIT) || (target.classList.contains('theme-sub') && target.nextElementSibling && target.nextElementSibling.querySelector(UNIT));
+  if (holder && units.includes(holder)) showStep(panel, units.indexOf(holder));
 }
 
 // ── Tabs: one theme at a time; the address remembers it, and links to anything inside a theme open that theme ──
@@ -557,6 +605,7 @@ function followHash() {
   showTheme(theme || 'job', { remember: false });
   const target = id && !id.startsWith('theme-') && document.getElementById(id);
   if (target) {
+    showStepOf(target);
     target.scrollIntoView({ block: 'start' });
     target.classList.add('flash');
     setTimeout(() => target.classList.remove('flash'), 2000);
@@ -594,6 +643,7 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
   document.getElementById('orientationDim').addEventListener('change', buildOrientation);
   render();
   JDViz.init({ rows: () => activeData, themes });
+  buildSteps();
   followHash();
   return Site.load(['quotes', 'evidence']).then(([quotes, evidence]) => {
     ALL_DATA.forEach(d => { d.evidence = evidence[d.jd_id] || {}; });
