@@ -61,9 +61,6 @@ function buildHygiene() {
   const n = DATA.length || 1;
   const medCollab = Site.median(DATA.map(d => parseFloat(d.collaboration_width)));
 
-  const maxCollab = 6;
-  const collabBarPct = Math.min(100, Math.round(medCollab / maxCollab * 100));
-
   const salaryNote = region === 'nyc_metro'
     ? `${salaryPct}% state a range here. That is high because New York City and State law require it, not because employers here are more open. Don't expect the same rate elsewhere.`
     : region === 'apac'
@@ -76,21 +73,19 @@ function buildHygiene() {
     ? `${hardLangPct}% require a specific language here. Language requirements in this data are mostly European: ${FACTS.gateEurope}% of European ads require or prefer one, against ${FACTS.gateApac}% in APAC and ${FACTS.gateNyc}% in NYC metro.`
     : `${hardLangPct}% require fluency in a specific language, not just "a plus". It decides whether you can apply at all. It is also one of the clearest regional patterns in this data, far more common in Europe than in APAC or NYC metro. Check for it before you spend time on an application.`;
 
-  const cards = [
-    { label: 'Salary stated', stat: salaryPct + '%', bar: salaryPct, note: salaryNote },
-    { label: 'Says where you work', stat: workStatedPct + '%', bar: workStatedPct, note: workNote },
-    { label: 'Language required', stat: hardLangPct + '%', bar: hardLangPct, warn: true, note: langNote },
-    { label: 'Early-stage share', stat: earlyPct + '%', bar: earlyPct, note: `${earlyPct}% of roles are in early-stage teams. They give you the most freedom to decide and the least stability. Know which you are choosing.` },
-    { label: 'Risk and compliance language', stat: highFearPct + '%', bar: highFearPct, warn: true, note: `${highFearPct}% of ads stress compliance, trust or audit risk. The typical one names ${FACTS.collabHigh} teams you would work with, against ${FACTS.collabOther} for the rest. So expect more people to deal with, not just more paperwork.` },
-    { label: 'Partner teams named, typical ad', stat: medCollab.toFixed(1), bar: collabBarPct, note: `Half of ads name ${medCollab.toFixed(1)} or fewer partner teams in the duties. If many meetings would put you off, ask about any ad that says "cross-functional collaboration" but names no teams.` },
+  const checks = [   // the two that can rule an ad out come first
+    { question: 'Does it require a language you don\'t speak?', share: `${hardLangPct}% of ads require one`, first: true, note: langNote },
+    { question: 'Does it stress compliance, trust or audit risk?', share: `${highFearPct}% of ads do`, first: true, note: `${highFearPct}% of ads stress compliance, trust or audit risk. The typical one names ${FACTS.collabHigh} teams you would work with, against ${FACTS.collabOther} for the rest. So expect more people to deal with, not just more paperwork.` },
+    { question: 'Does it state the salary?', share: `${salaryPct}% of ads do`, note: salaryNote },
+    { question: 'Does it say where you will work?', share: `${workStatedPct}% of ads do`, note: workNote },
+    { question: 'Is the team early-stage?', share: `${earlyPct}% of ads are`, note: `${earlyPct}% of roles are in early-stage teams. They give you the most freedom to decide and the least stability. Know which you are choosing.` },
+    { question: 'How many partner teams does it name?', share: `half name ${medCollab.toFixed(1)} or fewer`, note: `Half of ads name ${medCollab.toFixed(1)} or fewer partner teams in the duties. If many meetings would put you off, ask about any ad that says "cross-functional collaboration" but names no teams.` },
   ];
-  document.getElementById('hygieneGrid').innerHTML = cards.map(c => `
-    <div class="hygiene-card">
-      <div class="hygiene-stat">${c.stat}${c.warn ? ' <span class="hygiene-flag">Check first</span>' : ''}</div>
-      <div class="hygiene-label">${c.label}</div>
-      <div class="stat-bar-track"><div class="stat-bar-fill${c.warn ? ' warn' : ''}" style="width:${c.bar}%"></div></div>
-      <div class="hygiene-note" style="margin-top:0.6rem">${c.note}</div>
-    </div>`).join('');
+  document.getElementById('hygieneGrid').innerHTML = checks.map(check => `
+    <li><details class="basic">
+      <summary><span class="basic-question">${check.question}${check.first ? ' <span class="hygiene-flag">Check first</span>' : ''}</span><span class="basic-share">${check.share}</span></summary>
+      <p class="hygiene-note">${check.note}</p>
+    </details></li>`).join('');
 }
 
 function buildManagerHygiene() {
