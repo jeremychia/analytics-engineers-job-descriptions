@@ -156,7 +156,7 @@ window.Site = (function () {
   const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
   function panelContent(parts) {   // the inside of a .rel-panel: question and claim above; advice and the folded numbers on the left, chart on the right
     const detail = [parts.stat && `<p class="rel-stat">${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`].filter(Boolean).join('');
-    return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}</div>`
+    return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}</div>`
       + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-read">`
       + tipsHtml(parts.tips)
       + (detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : '')
