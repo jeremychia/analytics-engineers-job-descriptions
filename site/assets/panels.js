@@ -87,6 +87,10 @@ window.Panels = (function () {
     const groups = rows.order.map(value => ({ label: rows.name[value], items: data.filter(d => d[rowKey] === value && d[colKey]) }));
     return Site.stackedBars(groups, focus ? Site.focusSplit(Site.FIELDS[colKey], focus) : Site.FIELDS[colKey], d => d[colKey]).html;
   }
+  function shareFor(panel, data) {   // the story version: one share of the focus value per row group
+    const rows = Site.FIELDS[panel.rowKey];
+    return Site.shareBars(rows.order.map(value => ({ key: value, label: rows.name[value], items: data.filter(d => d[panel.rowKey] === value && d[panel.colKey]) })), d => d[panel.colKey] === panel.focus, panel.share).html;
+  }
   function numberBars(data, groupKey, numberKey) {   // the median per value of the group field
     const field = Site.FIELDS[groupKey], groups = numberGroups(data, groupKey, numberKey);
     const shown = field.order.map((value, i) => ({ label: field.name[value], numbers: groups[i], median: Site.median(groups[i]) })).filter(group => group.numbers.length);
@@ -159,7 +163,7 @@ window.Panels = (function () {
     const fearAds = data.filter(d => ['high', 'moderate'].includes(d.loss_aversion_framing));
     const panels = [
       {
-        id: 'rel-maturity-mission', rowKey: 'data_team_maturity', colKey: 'greenfield_vs_fix', focus: 'greenfield',
+        id: 'rel-maturity-mission', rowKey: 'data_team_maturity', colKey: 'greenfield_vs_fix', focus: 'greenfield', share: { lead: 'early', base: 'mature', measure: 'Ads that ask you to build from scratch, by team stage' },
         storyTitle: () => (grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield') >= 3 * grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield') ? 'Building from scratch is an early-stage job' : undefined),
         headline: () => `${grpPct(data,'data_team_maturity','early','greenfield_vs_fix','greenfield')}% of early-stage ads ask you to build from scratch, against ${grpPct(data,'data_team_maturity','mature','greenfield_vs_fix','greenfield')}% at mature teams. Mature teams mostly hire to fix and scale what exists.`,
         tag: 'Team stage and building or fixing: one of the strongest links in the data',
@@ -516,7 +520,7 @@ window.Panels = (function () {
   }
   function renderStory(panel, data, source) {
     const { rows, test } = testFor(panel, data);
-    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), stat: panel.statFn(),
+    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.share ? shareFor(panel, rows) : panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), stat: panel.statFn(),
       test: Site.significanceLine(test), method: panel.read, source })}</div>`;
   }
   function renderNull(card) {

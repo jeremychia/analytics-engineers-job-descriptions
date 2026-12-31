@@ -117,16 +117,6 @@
   /* ── charts; each returns { html, table } in the house look ── */
   const stackedBars = (groups, key, sideNote, focus) => Site.stackedBars(groups, focus ? Site.focusSplit(DIMENSION[key], focus) : DIMENSION[key], ad => valueOf(ad, key), sideNote);
 
-  const withKey = (chart, text) => (text ? { ...chart, html: chart.html + note(text) } : chart);
-  function timesAsOften(groups, baseKey, holdsFor) {   // a story side note: each group's share as a multiple of one baseline group's share
-    const base = groups.find(group => group.key === baseKey), baseShare = base && base.items.filter(holdsFor).length / (base.items.length || 1);
-    if (!baseShare) return null;
-    return group => {
-      if (group === base) return 'the baseline';
-      const times = group.items.filter(holdsFor).length / (group.items.length || 1) / baseShare;
-      return times >= 1.15 ? `${times.toFixed(1).replace(/\.0$/, '')}× as often` : 'about the same';
-    };
-  }
   function rankedBars(items, options = {}) {   // bars on one baseline; a long bar carries its value inside
     const valueText = item => (options.value ? options.value(item) : `${percent(item.count, item.total)}%`);
     const html = items.map((item, i) => {
@@ -230,7 +220,7 @@
       svg += `<rect x="${x(i) - band / 2}" y="${top}" width="${band}" height="${plotHeight}" fill="transparent"${tipAttribute(tip)}/>`;
     });
     return {
-      html: svg + '</svg>' + legend(series.map(line => [line.name, line.colour])) + note('Each point carries its likely range (95%), so a short band means a solid estimate.'),
+      html: svg + '</svg>' + note('Each point carries its likely range (95%), so a short band means a solid estimate.'),   // every line is named at its end, so no legend
       table: { head: ['', ...points.map(point => point.label)], rows: series.map(line => [line.name, ...line.points.map(pair => `${shareOf(pair)}% (${pair[0]}/${pair[1]})`)]) },
     };
   }
@@ -417,7 +407,8 @@
           takeaway: `${dimension.name[lead]} appears in ${shareOf(dbt)}% of dbt ads and ${shareOf(powerBi)}% of Power BI ads${atLevel}. ${holds(test) ? 'The stacks go with different jobs, beyond chance.' : 'Under this filter, the gap could be chance.'} It is a pattern in ads, not proof that a tool causes the work.`,
           method: 'Ads are grouped by the modelling and BI tools they name: dbt without Power BI or Fabric, Power BI or Fabric without dbt, both, or neither. Each bar shows how the chosen reading splits inside a group. The test is a χ² test of independence across all four groups; V (Cramér\'s V) measures how strong the link is, from 0 (none) to 1 (total). Picking a level holds seniority fixed, because Power BI ads include more junior and mid roles.',
           tips: { seeker: 'Pick the job by what fills the ad. If you want to set direction and build models, look at the dbt ads first. If you like building reports, the Power BI ads are your market.', manager: 'Name the stack. It tells candidates more about the job than the title does, and it is the first thing they check.' },
-          chart: withKey(stackedBars(groups, settings.field, story && holds(test) ? timesAsOften(groups, 'pbi', ad => ad[settings.field] === lead) : null, story && lead), story && holds(test) && `The note with each bar compares its share for ${lower(dimension.name[lead])} with Power BI or Fabric ads.`),
+          chart: stackedBars(groups, settings.field),
+          storyChart: story && holds(test) ? Site.shareBars(groups, ad => ad[settings.field] === lead, { lead: 'dbt', base: 'pbi', measure: `Ads where the hire ${lower(dimension.name[lead])}, by stack` }) : undefined,
         };
       },
     },
@@ -518,7 +509,8 @@
           takeaway: shareOf(builders) > shareOf(none) && holds(test) ? 'Ads that ask for AI name a semantic layer more often, beyond chance. Some of the AI work is the old metrics work under a new name.' : 'Under this filter, ads that ask for AI do not name a semantic layer more often beyond chance.',
           method: 'A semantic layer is one place that defines each business metric, such as revenue or active users, so every dashboard and tool returns the same number. The match counts phrases such as "semantic layer" and "metrics layer". Power BI\'s "semantic model" is counted too, because ads use it for the same job. Picking a level rules out the idea that senior ads simply mention more of everything.',
           tips: { seeker: 'If an ad asks for AI, ask how the team defines its metrics. A good answer usually involves a semantic layer, and it is a skill you can show.', manager: 'If your AI plans rely on trusted metrics, say so and name the semantic layer. It is the concrete version of a vague AI line.' },
-          chart: withKey(stackedBars(groups, 'semantic', story && holds(test) ? timesAsOften(groups, 'none', ad => DERIVED.semantic(ad) === 'yes') : null), story && holds(test) && 'The note with each bar compares its share naming a semantic layer with ads that make no AI ask.'),
+          chart: stackedBars(groups, 'semantic'),
+          storyChart: story && holds(test) ? Site.shareBars(groups, ad => DERIVED.semantic(ad) === 'yes', { lead: 'ai_enabler', base: 'none', measure: 'Ads that name a semantic layer, by AI ask' }) : undefined,
         };
       },
     },
