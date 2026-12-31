@@ -1,0 +1,151 @@
+{
+  "jd_id": "2026-12-31_adsmurai_senior-analytics-engineer",
+  "company": "Adsmurai",
+  "role": "Senior Analytics Engineer",
+  "job_location": "Barcelona, Spain",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "commercial",
+  "autonomy_level": "strategic",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "Spanish"
+  ],
+  "jd_language": "es",
+  "ai_written": {
+    "score": 34.8,
+    "spread": 37.5,
+    "measures": {
+      "marker_vocab": {
+        "raw": 3.421,
+        "score": 11.8
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.347,
+        "score": 69.5
+      },
+      "bullet_symmetry": {
+        "raw": 0.629,
+        "score": 26.9
+      },
+      "burstiness": {
+        "raw": 0.749,
+        "score": 0.3
+      },
+      "specificity": {
+        "raw": 3.535,
+        "score": 100.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "teamtailor",
+  "ats_job_id": "8867700",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Looker"
+  ],
+  "responsibilities": [
+    "Puente entre Negocio e IT (Data Product Ownership): Entender en profundidad cómo se capturan los datos en origen (ecosistemas de medios digitales, analítica web o plataformas de consumidor/CRM) para traducir las necesidades de negocio en soluciones de datos estructuradas.",
+    "Diseño de Data Marts y Business Specs: Definir cómo deben organizarse los data marts y redactar especificaciones funcionales detalladas (business specifications y reglas de negocio) para que los equipos de ingeniería desarrollen los flujos y tablas correspondientes.",
+    "Liderazgo de UAT y validación técnica: Definir las estrategias de pruebas y supervisar los procesos de UAT (User Acceptance Testing) sobre los desarrollos entregados por IT, garantizando que los datos cumplen exactamente con las reglas de negocio definidas.",
+    "Gobernanza y documentación: Liderar y mantener viva la documentación funcional y de gobernanza del dato (diccionarios de datos, definiciones de métricas y reglas de negocio) para asegurar la alineación entre todas las áreas del cliente."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://adsmurai.teamtailor.com/jobs/8867700-senior-analytics-engineer",
+  "evidence": {
+    "velocity_vs_rigour": "garantizando que los datos cumplen exactamente con las reglas de negocio definidas",
+    "velocity_vs_rigour_explanation": "UAT, validation, governance and data dictionaries dominate the responsibilities; speed appears only in the company values, so rigour.",
+    "domain_risk": "analiza datos de e-commerce, CRM y medios para optimizar la eficacia publicitaria",
+    "domain_risk_explanation": "Marketing and advertising data for clients, with no regulatory or financial-reporting language, so moderate.",
+    "collaboration_width": "equipos de ingeniería; comunicación con cliente",
+    "data_team_maturity": "supervisar los procesos de UAT (User Acceptance Testing) sobre los desarrollos entregados por IT",
+    "data_team_maturity_explanation": "Engineering and IT teams already build the pipelines while this role specifies and validates them, implying an established but not large-scale data function: mid.",
+    "jd_authorship": "Definir las estrategias de pruebas y supervisar los procesos de UAT (User Acceptance Testing)",
+    "jd_authorship_explanation": "Bullets name data marts, business specs, UAT and data dictionaries with clear context, so hiring_manager.",
+    "stakeholder_orientation": "un fuerte componente de consultoría estratégica, implementación técnica y comunicación con cliente",
+    "stakeholder_orientation_explanation": "The audience is the agency's clients and their marketing, media and CRM data, so commercial.",
+    "autonomy_level": "Liderar y mantener viva la documentación funcional y de gobernanza del dato",
+    "autonomy_level_explanation": "The role defines data mart design, test strategy and governance and leads UAT (\"Definir\", \"Liderar\"), so strategic.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "AI appears only in the company description, not in what the candidate does.",
+    "testing_framing": "Definir las estrategias de pruebas y supervisar los procesos de UAT",
+    "testing_framing_explanation": "The candidate defines test strategy and owns acceptance testing, so responsibility.",
+    "loss_aversion_framing": "auditar la integridad de los datos y validar desarrollos técnicos de forma autónoma",
+    "loss_aversion_framing_explanation": "Data integrity and correct business rules are a concern, but without compliance or regulatory framing, so moderate.",
+    "greenfield_vs_fix": "Definir cómo deben organizarse los data marts",
+    "greenfield_vs_fix_explanation": "Designing new data marts sits alongside maintaining existing governance documentation (\"mantener viva la documentación\"), so mixed.",
+    "language_gate": "Nivel alto de inglés (mínimo C1) y español para liderar reuniones y documentación en un entorno internacional.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Modelo híbrido oficina-remoto con 2 días de teletrabajo.",
+    "loss_aversion": "garantizando que los datos cumplen exactamente con las reglas de negocio definidas",
+    "ats_keywords": [
+      "Senior Analytics Engineer",
+      "Data Product Ownership",
+      "Data Marts",
+      "Business Specs",
+      "UAT (User Acceptance Testing)",
+      "gobernanza del dato",
+      "diccionarios de datos",
+      "SQL avanzado",
+      "Looker / LookML",
+      "GA4",
+      "CRM/CDP",
+      "Scrum/Kanban"
+    ]
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "jd_id": "2026-12-31_hellofresh_senior-analytics-engineer-growth-alliance",
+  "company": "HelloFresh",
+  "role": "Senior Analytics Engineer, Growth Alliance",
+  "job_location": "Warszawa, Masovian Voivodeship, Poland",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "product",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 6,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "not_stated",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 63.5,
+    "spread": 34.6,
+    "measures": {
+      "marker_vocab": {
+        "raw": 2.119,
+        "score": 1.0
+      },
+      "stock_phrases": {
+        "raw": 2.119,
+        "score": 42.4
+      },
+      "structure": {
+        "raw": 0.778,
+        "score": 100.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.476,
+        "score": 61.0
+      },
+      "burstiness": {
+        "raw": 0.395,
+        "score": 100.0
+      },
+      "specificity": {
+        "raw": 7.097,
+        "score": 76.7
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "8497674",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "Python"
+  ],
+  "preferred_tools": [
+    "Databricks"
+  ],
+  "responsibilities": [
+    "Architect Data Models & AI-Ready Foundations: Design, build and own the data models and business marts for your project areas, so they are scalable, resource-efficient and reflect complex business logic and user behavior. Shape these foundations for both analysts and LLM consumption, with high-quality feature engineering and validated reference datasets (\"truth sets\") for AI-driven insights. Build self-service tools that let analysts act independently while keeping data integrity intact.",
+    "Safeguard Pipeline Quality & Reliability: Take end-to-end ownership of the health of the Growth Alliance's SQL and Python pipelines. Proactively identify and resolve data deficiencies, define monitoring strategies (latency, throughput, error rates, freshness), and plan and deliver high-impact migrations. Keep documentation coverage high and compute cost and run time under control.",
+    "Lead Project Strategy & Delivery: Partner with stakeholders to translate business goals into technical plans and deliver them. Take ownership of non-functional requirements such as maintainability and global scalability, and find the path forward in ambiguous situations where both the \"what\" and the \"how\" are unclear.",
+    "Set Standards & Evaluate Tooling: Be a role model for engineering best practices and a trusted reviewer of SQL and Python code. Contribute to the evaluation and adoption of new technologies (ETL, dbt, warehousing, observability, AI tooling) and make sound design trade-offs that balance performance with business agility.",
+    "Mentor & Support the Team: Mentor analytics engineers and product analysts, and propose and drive changes in ways of working that improve delivery speed and data accuracy across the team."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://careers.hellofresh.com/global/en/job/HELLGLOBAL8497674EXTERNALENGLOBAL/Senior-Analytics-Engineer-Growth-Alliance",
+  "evidence": {
+    "velocity_vs_rigour": "Safeguard Pipeline Quality & Reliability",
+    "velocity_vs_rigour_explanation": "Quality, monitoring, data integrity and P0 pipeline ownership outweigh a single 'delivery speed' mention, so rigour.",
+    "domain_risk": "supporting 6+ millions of customers and complex supply chain operations",
+    "domain_risk_explanation": "Growth analytics for a consumer meal-kit business informs business decisions without regulatory language, so moderate.",
+    "collaboration_width": "Conversions; Payments; Pricing/Benefits; Communications; Adtech; product analysts",
+    "data_team_maturity": "HelloTech organisation, HelloFresh’s global technology backbone with more than 1000 people",
+    "data_team_maturity_explanation": "A 1000+ person tech organisation with alliance-aligned analytics teams and existing pipelines to migrate is mature.",
+    "jd_authorship": "define monitoring strategies (latency, throughput, error rates, freshness)",
+    "jd_authorship_explanation": "Bullets name concrete practices such as truth sets, monitoring metrics and compute cost, so a hiring manager wrote them.",
+    "stakeholder_orientation": "the Growth Alliance (Conversions, Payments, Pricing/Benefits, Communications and Adtech) uses for insights",
+    "stakeholder_orientation_explanation": "The primary audience is the Growth Alliance product areas and their analysts, so product.",
+    "autonomy_level": "Lead Project Strategy & Delivery",
+    "autonomy_level_explanation": "The role will 'build and own the data assets', 'shape the strategy of the projects you own' and set standards, so strategic.",
+    "ai_role": "Shape these foundations for both analysts and LLM consumption",
+    "ai_role_explanation": "The candidate builds AI-ready models and truth sets for agents, and is also expected to work AI-first; both signals resolve to ai_enabler.",
+    "testing_framing": "define monitoring strategies",
+    "testing_framing_explanation": "Pipeline quality and monitoring strategy are owned responsibilities, so responsibility.",
+    "loss_aversion_framing": "Take end-to-end ownership of the health of the Growth Alliance's SQL and Python pipelines",
+    "loss_aversion_framing_explanation": "The fear is pipeline health, P0 incidents and MTTR rather than compliance, so moderate.",
+    "greenfield_vs_fix": "plan and deliver high-impact migrations",
+    "greenfield_vs_fix_explanation": "Migrations, refactoring complex pipelines and resolving root-cause deficiencies dominate, so fix_scale.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Not stated in JD.",
+    "loss_aversion": "Proactively identify and resolve data deficiencies, define monitoring strategies (latency, throughput, error rates, freshness), and plan and deliver high-impact migrations.",
+    "ats_keywords": [
+      "data models",
+      "business marts",
+      "truth sets",
+      "LLM consumption",
+      "feature engineering",
+      "monitoring strategies",
+      "data migrations",
+      "GenAI fluency",
+      "Databricks",
+      "P0 (critical) pipelines",
+      "MTTR",
+      "semantic layers"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-12-31_planday_senior-analytics-engineer",
+  "company": "Planday",
+  "role": "Senior Analytics Engineer",
+  "job_location": "Copenhagen, Denmark (Langebrogade 3B)",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 2,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 39.0,
+    "spread": 25.5,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 1.195,
+        "score": 23.9
+      },
+      "structure": {
+        "raw": 0.115,
+        "score": 23.1
+      },
+      "bullet_symmetry": {
+        "raw": 0.418,
+        "score": 73.7
+      },
+      "burstiness": {
+        "raw": 0.571,
+        "score": 51.0
+      },
+      "specificity": {
+        "raw": 8.363,
+        "score": 62.6
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "ashby",
+  "ats_job_id": "50348688-b3ca-44a7-8a00-5c36bcbc977d",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": true,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": true,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": true,
+  "has_azure": true,
+  "has_gcp": true,
+  "has_semantic_layer": true,
+  "has_lightdash": false,
+  "required_tools": [
+    "dbt",
+    "SQL",
+    "Python"
+  ],
+  "preferred_tools": [
+    "Terraform"
+  ],
+  "responsibilities": [
+    "Build and run our data ingestion and orchestration through Dagster: onboard new sources in a way that scales, build cost-effective custom pipelines, and deploy and run them reliably on our Azure Kubernetes setup.",
+    "Own and develop the foundations of our dbt project and semantic layer: well-tested staging and enriched models, and the structure (layering, naming, contracts and lineage) that keeps the models and metrics analysts build consistent and trustworthy, from reporting to self-serve analytics.",
+    "Create AI-enabled self-serve analytics: Snowflake Cortex Agents and Search, MCP connections, and the conventions that let teams across Planday get reliable answers on their own.",
+    "Manage the Azure environment our data workloads run in and keep our pipelines running reliably on Kubernetes.",
+    "Manage our Snowflake environment: least-privilege access, privacy-safe models, warehouse cost and performance tuning, and source freshness monitoring.",
+    "Make analysts more efficient through better tooling and AI-assisted development, and help them grow as modellers through review and coaching."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.ashbyhq.com/planday-from-xero/50348688-b3ca-44a7-8a00-5c36bcbc977d",
+  "evidence": {
+    "velocity_vs_rigour": "well-tested staging and enriched models, and the structure (layering, naming, contracts and lineage) that keeps the models and metrics analysts build consistent and trustworthy",
+    "velocity_vs_rigour_explanation": "Testing, contracts, lineage and reliability dominate; \"move faster\" appears once, so rigour holds.",
+    "domain_risk": "our warehouse is semantic-first, stakeholders are asking questions of our data through AI agents",
+    "domain_risk_explanation": "Workforce-management SaaS analytics; errors affect business decisions, with no financial-reporting or regulatory language in the role.",
+    "collaboration_width": "analysts; engineers",
+    "data_team_maturity": "We've already come a long way: our warehouse is semantic-first",
+    "data_team_maturity_explanation": "A semantic-first warehouse, a dbt project and a team of analysts exist, and the role extends them.",
+    "jd_authorship": "deploy and run them reliably on our Azure Kubernetes setup",
+    "jd_authorship_explanation": "Bullets name exact tools and setup (Dagster, Azure Kubernetes, Snowflake Cortex Agents, MCP), so the reader knows the daily work.",
+    "stakeholder_orientation": "Make analysts more efficient through better tooling and AI-assisted development",
+    "stakeholder_orientation_explanation": "The main audience is the analysts and self-serve data consumers built on the platform.",
+    "autonomy_level": "you'll own the foundations for what comes next",
+    "autonomy_level_explanation": "The role owns ingestion, the dbt foundations, the semantic layer and the Snowflake environment.",
+    "ai_role": "Create AI-enabled self-serve analytics: Snowflake Cortex Agents and Search, MCP connections",
+    "ai_role_explanation": "The candidate builds the agents and semantic layer that AI tools query, and also uses AI-assisted development; the enabler signal wins.",
+    "testing_framing": "Own and develop the foundations of our dbt project and semantic layer: well-tested staging and enriched models",
+    "testing_framing_explanation": "Testing and contracts are framed as foundations the candidate owns.",
+    "loss_aversion_framing": "data issues are caught by tests and alerts before stakeholders notice them",
+    "loss_aversion_framing_explanation": "The role summary leads with trusted data and a single source of truth, and success means catching bad data before stakeholders see it.",
+    "greenfield_vs_fix": "Our data architecture and conventions hold up as we grow",
+    "greenfield_vs_fix_explanation": "The platform exists; the work is scaling and hardening it.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Flexible remote work",
+    "loss_aversion": "Our ambition is for every decision at Planday to rest on trusted data, and for anyone to get the answers they need, when they need them.",
+    "ats_keywords": [
+      "Dagster",
+      "Azure Kubernetes",
+      "dbt project",
+      "semantic layer",
+      "Snowflake Cortex Agents",
+      "MCP connections",
+      "dimensional modelling",
+      "incremental models",
+      "MetricFlow",
+      "text-to-SQL",
+      "least-privilege access",
+      "source freshness monitoring"
+    ]
+  }
+}

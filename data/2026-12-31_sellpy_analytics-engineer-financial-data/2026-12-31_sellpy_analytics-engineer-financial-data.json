@@ -1,0 +1,153 @@
+{
+  "jd_id": "2026-12-31_sellpy_analytics-engineer-financial-data",
+  "company": "Sellpy",
+  "role": "Analytics Engineer, Financial Data",
+  "job_location": "Stockholm, Sweden (Medborgarplatsen office)",
+  "seniority": "junior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "finance",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 1,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 25.8,
+    "spread": 34.1,
+    "measures": {
+      "marker_vocab": {
+        "raw": 2.886,
+        "score": 7.4
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.439,
+        "score": 69.0
+      },
+      "burstiness": {
+        "raw": 0.8,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 6.926,
+        "score": 78.6
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "teamtailor",
+  "ats_job_id": "8894627",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": true,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "Python",
+    "dbt"
+  ],
+  "preferred_tools": [
+    "Airflow",
+    "BigQuery"
+  ],
+  "responsibilities": [
+    "Own our financial data pipeline end-to-end in Dataform, BigQuery, and Airflow.",
+    "Build and maintain our unit economics model, turning rules on margins, payouts, and returns into tested code.",
+    "Turn finance questions into clear data models, then translate the results back to stakeholders.",
+    "Automate data validation and accounting checks to ensure numbers are accurate before decisions are made.",
+    "Spot manual workflows AI can speed up, prototype solutions, and partner with team members to ship them."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://career.sellpy.se/jobs/8894627-analytics-engineer-financial-data/75770058-ec9f-4898-906d-f4e41934f97c",
+  "evidence": {
+    "velocity_vs_rigour": "Rigorous approach to data quality - you routinely reconcile numbers, write tests, and double-check outputs.",
+    "velocity_vs_rigour_explanation": "Reconciliation, tests, validation and accounting checks dominate; speed appears only as using AI to work faster, so rigour.",
+    "domain_risk": "Automate data validation and accounting checks",
+    "domain_risk_explanation": "The role owns the financial data pipeline with accounting checks, payouts and cash, so errors reach financial figures: high.",
+    "collaboration_width": "finance",
+    "data_team_maturity": "We already run an account pipeline and a unit economics model.",
+    "data_team_maturity_explanation": "Existing pipelines and models in named tools are extended rather than built from zero, so mid.",
+    "jd_authorship": "Own our financial data pipeline end-to-end in Dataform, BigQuery, and Airflow.",
+    "jd_authorship_explanation": "Bullets name the tools, the unit economics model and margins, payouts and returns, so a reader knows the daily work: hiring_manager.",
+    "stakeholder_orientation": "Turn finance questions into clear data models",
+    "stakeholder_orientation_explanation": "Finance is the primary audience: the role models finance questions and accounting checks.",
+    "autonomy_level": "Own our financial data pipeline end-to-end",
+    "autonomy_level_explanation": "The role owns the financial pipeline technically while serving finance questions, so mixed.",
+    "ai_role": "Experience using AI tools and coding agents to speed up your daily workflow.",
+    "ai_role_explanation": "The candidate uses AI tools and coding agents to speed up their own work and automate workflows, so ai_user.",
+    "testing_framing": "Automate data validation and accounting checks to ensure numbers are accurate before decisions are made.",
+    "testing_framing_explanation": "Validation and accounting checks are an owned responsibility, so responsibility.",
+    "loss_aversion_framing": "You turn your findings into production-ready models that still add up when finance checks the totals.",
+    "loss_aversion_framing_explanation": "The fear is wrong financial numbers reaching decisions and finance, stated in the role summary, so high.",
+    "greenfield_vs_fix": "You build on both: extending the logic",
+    "greenfield_vs_fix_explanation": "The role extends an existing account pipeline and unit economics model, so fix_scale.",
+    "language_gate": "Written and spoken fluency in English, as this is our company language.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "On-site collaboration at our core, supported by a flexible hybrid setup.",
+    "loss_aversion": "Automate data validation and accounting checks to ensure numbers are accurate before decisions are made.",
+    "ats_keywords": [
+      "financial data pipeline",
+      "unit economics model",
+      "Dataform",
+      "BigQuery",
+      "Airflow",
+      "accounting fundamentals",
+      "balance sheets",
+      "data validation",
+      "coding agents",
+      "MCPs",
+      "reconcile numbers",
+      "payouts and returns"
+    ]
+  }
+}

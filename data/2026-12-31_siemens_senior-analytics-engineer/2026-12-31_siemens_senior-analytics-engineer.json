@@ -1,0 +1,155 @@
+{
+  "jd_id": "2026-12-31_siemens_senior-analytics-engineer",
+  "company": "Siemens",
+  "role": "Senior Analytics Engineer",
+  "job_location": "Bangalore - Karnataka - India",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "mixed",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "moderate",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 0,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "onsite",
+  "language_gate_type": "soft",
+  "language_gate_languages": [
+    "German"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 46.9,
+    "spread": 38.9,
+    "measures": {
+      "marker_vocab": {
+        "raw": 1.838,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 3.676,
+        "score": 73.5
+      },
+      "structure": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.283,
+        "score": 100.0
+      },
+      "burstiness": {
+        "raw": 0.481,
+        "score": 76.9
+      },
+      "specificity": {
+        "raw": 11.213,
+        "score": 31.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "unknown",
+  "ats_job_id": "531549",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": true,
+  "has_azure": true,
+  "has_gcp": true,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "dbt",
+    "Snowflake"
+  ],
+  "preferred_tools": [
+    "Python"
+  ],
+  "responsibilities": [
+    "Build outstanding, scalable data models by extracting and transforming data from various sources using our modern ingestion tools like SnapLogic and Confluent Cloud.",
+    "Shape and implement the data architecture, including standards for data models, metadata, and security, ensuring adherence to the overall architectural vision.",
+    "Drive protocols in a DataOps environment, participating in code reviews, retrospectives, and encouraging a culture of knowledge sharing and continuous improvement.",
+    "Implement effective and sophisticated database solutions in Snowflake to store, retrieve, and transform company data for analytical applications.",
+    "Produce meaningful metrics and logs to debug, trace, and supervise data pipelines and models, ensuring high data quality and reliability.",
+    "Be a valued technical leader, mentor, collaborator, and champion of protocols within an autonomous, cross-functional agile team.",
+    "Act as a key consultant and enabler for data teams across Siemens, helping them tackle complex data modeling and data warehousing challenges."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://jobs.siemens.com/en_US/externaljobs/JobDetail/531549",
+  "evidence": {
+    "velocity_vs_rigour": "ensuring high data quality and reliability",
+    "velocity_vs_rigour_explanation": "Standards, security, code reviews and \"high data quality and reliability\" dominate; no velocity phrases appear.",
+    "domain_risk": "store, retrieve, and transform company data for analytical applications",
+    "domain_risk_explanation": "Internal analytical data for an industrial company with no financial or regulatory language, so moderate.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "Act as a key consultant and enabler for data teams across Siemens",
+    "data_team_maturity_explanation": "Multiple data teams across a 312,000-person company plus an existing DataOps environment signal a mature function.",
+    "jd_authorship": "using our modern ingestion tools like SnapLogic and Confluent Cloud",
+    "jd_authorship_explanation": "Bullets name the actual stack (\"SnapLogic and Confluent Cloud\", Snowflake) with application context, so a hiring manager wrote them.",
+    "stakeholder_orientation": "enabler for data teams across Siemens",
+    "stakeholder_orientation_explanation": "The audience is other data teams inside Siemens: \"enabler for data teams across Siemens\".",
+    "autonomy_level": "Shape and implement the data architecture",
+    "autonomy_level_explanation": "The role shapes architecture standards but also builds models in an agile team: \"Shape and implement the data architecture\".",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "No AI tooling or AI-facing data work is mentioned.",
+    "testing_framing": "Produce meaningful metrics and logs to debug, trace, and supervise data pipelines and models, ensuring high data quality and reliability",
+    "testing_framing_explanation": "Observability and data quality are framed as the candidate's own responsibility.",
+    "loss_aversion_framing": "debug, trace, and supervise data pipelines and models",
+    "loss_aversion_framing_explanation": "The fear is pipeline and model failures, operational rather than compliance or stakeholder trust.",
+    "greenfield_vs_fix": "building and maintaining complex data models",
+    "greenfield_vs_fix_explanation": "The role both builds new models and maintains and standardises an existing platform.",
+    "language_gate": "Excellent command of English is required and German is an added advantage.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Office/Site only",
+    "loss_aversion": "Produce meaningful metrics and logs to debug, trace, and supervise data pipelines and models, ensuring high data quality and reliability.",
+    "ats_keywords": [
+      "dbt",
+      "Snowflake",
+      "SnapLogic",
+      "Confluent Cloud",
+      "DataOps",
+      "data warehousing",
+      "data architecture",
+      "metadata",
+      "code reviews",
+      "Python",
+      "agile"
+    ]
+  }
+}
