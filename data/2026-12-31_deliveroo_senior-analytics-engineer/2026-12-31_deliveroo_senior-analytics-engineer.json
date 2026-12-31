@@ -1,0 +1,149 @@
+{
+  "jd_id": "2026-12-31_deliveroo_senior-analytics-engineer",
+  "company": "Deliveroo",
+  "role": "Senior Analytics Engineer",
+  "job_location": "Hyderabad, India",
+  "seniority": "senior",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "internal_data",
+  "autonomy_level": "execution",
+  "ai_role": "none",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "none",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 4,
+  "data_team_maturity": "mature",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 48.0,
+    "spread": 25.5,
+    "measures": {
+      "marker_vocab": {
+        "raw": 2.717,
+        "score": 6.0
+      },
+      "stock_phrases": {
+        "raw": 2.717,
+        "score": 54.3
+      },
+      "structure": {
+        "raw": 0.136,
+        "score": 27.2
+      },
+      "bullet_symmetry": {
+        "raw": 0.515,
+        "score": 52.2
+      },
+      "burstiness": {
+        "raw": 0.531,
+        "score": 62.5
+      },
+      "specificity": {
+        "raw": 6.25,
+        "score": 86.1
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "8202502",
+  "has_dbt": false,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": true,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL"
+  ],
+  "preferred_tools": [
+    "Looker",
+    "Python"
+  ],
+  "responsibilities": [
+    "Working as part of our analytics engineering team and reporting to one of our Analytics Engineering Managers, your role will be to provide clean, tested, well-documented and well-modelled data sets, that will enable and empower data scientists and business users alike, via tools like Snowflake and/or Looker.",
+    "You'll work with product engineering teams to ensure modelling of source data meets downstream requirements.",
+    "You will maintain and develop SQL data transformation scripts, and advise and review data scientists on data modelling to achieve denormalised and aggregated output datasets.",
+    "You'll work with data scientists and other analytics engineers to surface clean, intuitive datasets in our BI tool, Looker.",
+    "You will be responsible for optimisation and further adoption of Looker as a data product in the business, catering to ~1500 current active users who need to discover and interact with data."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8202502",
+  "evidence": {
+    "velocity_vs_rigour": "clean, tested, well-documented and well-modelled data sets",
+    "velocity_vs_rigour_explanation": "The role is framed around tested, documented datasets; the only speed phrase is boilerplate in the diversity section, so rigour.",
+    "domain_risk": "enable and empower data scientists and business users alike",
+    "domain_risk_explanation": "Food delivery marketplace analytics with no financial or regulatory language, so moderate.",
+    "collaboration_width": "product engineering teams; data scientists; business users; analytics engineers",
+    "data_team_maturity": "reporting to one of our Analytics Engineering Managers",
+    "data_team_maturity_explanation": "Several analytics engineering managers and a Looker instance with ~1500 active users signal an established team at scale.",
+    "jd_authorship": "catering to ~1500 current active users who need to discover and interact with data",
+    "jd_authorship_explanation": "Names the tools, the user count and the modelling outputs (denormalised and aggregated datasets), so hiring_manager.",
+    "stakeholder_orientation": "enable and empower data scientists and business users alike",
+    "stakeholder_orientation_explanation": "Primary audience is data scientists and Looker users consuming the modelling layer, so internal_data.",
+    "autonomy_level": "maintain and develop SQL data transformation scripts",
+    "autonomy_level_explanation": "Work is maintaining, developing and surfacing datasets for an existing team, with no direction-setting verbs, so execution.",
+    "ai_role": "No AI skill signal.",
+    "ai_role_explanation": "No AI is mentioned in the posting.",
+    "testing_framing": "provide clean, tested, well-documented and well-modelled data sets",
+    "testing_framing_explanation": "Delivering tested datasets is stated as the role's core responsibility.",
+    "loss_aversion_framing": "No loss aversion framing.",
+    "loss_aversion_framing_explanation": "The posting frames the role in delivery and adoption terms with no risk register.",
+    "greenfield_vs_fix": "optimisation and further adoption of Looker",
+    "greenfield_vs_fix_explanation": "Maintaining scripts and optimising an existing Looker deployment points to fix_scale.",
+    "language_gate": "Not stated in JD",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "#LI-Hybrid",
+    "loss_aversion": "No loss aversion framing detected.",
+    "ats_keywords": [
+      "Analytics Engineering",
+      "Excellent SQL skills",
+      "data modelling",
+      "Snowflake",
+      "Looker",
+      "Looker API",
+      "cloud-based MPP data warehousing",
+      "version control",
+      "DAGs to manage script dependencies",
+      "denormalised and aggregated output datasets"
+    ]
+  }
+}

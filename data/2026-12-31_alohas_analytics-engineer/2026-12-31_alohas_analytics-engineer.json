@@ -1,0 +1,163 @@
+{
+  "jd_id": "2026-12-31_alohas_analytics-engineer",
+  "company": "ALOHAS",
+  "role": "Analytics Engineer",
+  "job_location": "Barcelona, Spain",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 1,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "hard",
+  "language_gate_languages": [
+    "Spanish"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 50.0,
+    "spread": 31.2,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.82,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 2.461,
+        "score": 49.2
+      },
+      "structure": {
+        "raw": 1.18,
+        "score": 100.0
+      },
+      "bullet_symmetry": {
+        "raw": 0.62,
+        "score": 28.9
+      },
+      "burstiness": {
+        "raw": 0.567,
+        "score": 52.2
+      },
+      "specificity": {
+        "raw": 7.711,
+        "score": 69.9
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "teamtailor",
+  "ats_job_id": "7768017",
+  "has_dbt": true,
+  "has_dbt_cloud": true,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": true,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": true,
+  "has_bigquery": true,
+  "has_redshift": true,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": true,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": true,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "has_lightdash": true,
+  "required_tools": [
+    "SQL",
+    "dbt"
+  ],
+  "preferred_tools": [
+    "BigQuery",
+    "Looker",
+    "Python"
+  ],
+  "responsibilities": [
+    "Build the trusted data models the business runs on every day — the facts, dimensions, and curated marts in dbt that turn well-prepared raw data into the numbers any team across the company actually uses.",
+    "Translate business questions into clean, well-named models across the full business — sales, retail, supply chain, distribution, marketing, inventory, returns, and customer behavior.",
+    "Write tests, documentation, and exposures so downstream consumers can trust what they read.",
+    "Work within the dbt project conventions our Data Engineer maintains — layered structure (staging / intermediate / marts), naming, testing, and documentation standards — so the platform stays consistent as it scales.",
+    "Own the canonical metric definitions across the business — every KPI that matters, from the handful leadership tracks weekly to the long tail of operational and behavioral metrics each team depends on.",
+    "Build and maintain the semantic layer in Lightdash so every team works from the same definitions.",
+    "Partner with stakeholders across the business to align metrics with how the company actually operates.",
+    "Design and own Lightdash explores and dashboards that replace one-off reporting requests with governed, self-serve views.",
+    "Help stakeholders shift from asking for numbers to exploring them directly.",
+    "Enforce that the metrics and models you build are the canonical source of truth for all downstream consumers, ensuring our Claude-based agents and skills reason over the same semantic layer used for dashboards.",
+    "Help close the gap between human-facing dashboards and AI-facing data products.",
+    "Be a generous teammate. When more experienced members of the team surface an issue or kick off a new initiative, you will be ready to jump in, contribute, and learn alongside them.",
+    "Bring your perspective to design discussions and reviews and stay open to learning from others!"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://careers.alohas.com/jobs/7768017-analytics-engineer",
+  "evidence": {
+    "velocity_vs_rigour": "Write tests, documentation, and exposures so downstream consumers can trust what they read.",
+    "velocity_vs_rigour_explanation": "Trusted, tested, documented and governed models dominate; \"fast-paced\" appears once in a nice-to-have.",
+    "domain_risk": "sales, retail, supply chain, distribution, marketing, inventory, returns, and customer behavior",
+    "domain_risk_explanation": "Fashion e-commerce analytics; errors affect business decisions with no regulatory or financial-reporting language.",
+    "collaboration_width": "Data Engineer",
+    "data_team_maturity": "You will be joining a platform that is already in production",
+    "data_team_maturity_explanation": "A production dbt project, Airbyte ingestion and Lightdash already exist, with one Data Engineer, so the function is established but small.",
+    "jd_authorship": "a growing dbt project in BigQuery (staging, intermediate, and mart layers), Airbyte syncing from our core source systems (Shopify, Odoo, carrier billing, and more)",
+    "jd_authorship_explanation": "The posting names the exact stack, layers and source systems, so the daily work is clear.",
+    "stakeholder_orientation": "Translate business questions into clean, well-named models across the full business",
+    "stakeholder_orientation_explanation": "Models and metrics serve every business function equally (sales, retail, supply chain, marketing) plus AI agents, with no single dominant audience.",
+    "autonomy_level": "Own the canonical metric definitions across the business",
+    "autonomy_level_explanation": "The role owns metric definitions and self-serve views, but works within conventions the Data Engineer maintains and supports more experienced teammates.",
+    "ai_role": "ensuring our Claude-based agents and skills reason over the same semantic layer used for dashboards",
+    "ai_role_explanation": "The candidate builds the semantic layer AI agents consume and is also expected to use AI coding tools; the enabler signal wins.",
+    "testing_framing": "Write tests, documentation, and exposures so downstream consumers can trust what they read.",
+    "testing_framing_explanation": "Testing is a responsibility the candidate carries out, backed by a data-quality discipline requirement.",
+    "loss_aversion_framing": "Build the trusted data models the business runs on every day",
+    "loss_aversion_framing_explanation": "Trust is the framing of the first responsibility and recurs throughout, so the fear is untrusted numbers reaching the business.",
+    "greenfield_vs_fix": "so the platform stays consistent as it scales",
+    "greenfield_vs_fix_explanation": "The platform is already in production; the role extends and scales it.",
+    "language_gate": "Fluent in Spanish and English.",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Hybrid Work Model: Work from home some days and the office on others.",
+    "loss_aversion": "Write tests, documentation, and exposures so downstream consumers can trust what they read.",
+    "ats_keywords": [
+      "BigQuery",
+      "dbt Core",
+      "dbt Cloud",
+      "Lightdash",
+      "Airbyte",
+      "Dagster",
+      "semantic layer",
+      "exposures",
+      "Shopify",
+      "Odoo",
+      "source freshness",
+      "Claude-based AI agents"
+    ]
+  }
+}

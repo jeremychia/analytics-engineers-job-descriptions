@@ -1,0 +1,159 @@
+{
+  "jd_id": "2026-12-31_fiskaly_analytics-engineer",
+  "company": "fiskaly",
+  "role": "Analytics Engineer (all genders)",
+  "job_location": "Vienna, Vienna, Austria",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "strategic",
+  "ai_role": "ai_user",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "fix_scale",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "high",
+  "collaboration_width": 0,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "soft",
+  "language_gate_languages": [
+    "German"
+  ],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 35.9,
+    "spread": 37.2,
+    "measures": {
+      "marker_vocab": {
+        "raw": 1.021,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.452,
+        "score": 90.3
+      },
+      "bullet_symmetry": {
+        "raw": 0.547,
+        "score": 45.1
+      },
+      "burstiness": {
+        "raw": 0.737,
+        "score": 3.6
+      },
+      "specificity": {
+        "raw": 7.15,
+        "score": 76.1
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "greenhouse",
+  "ats_job_id": "5060325101",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": true,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": true,
+  "has_databricks": false,
+  "has_bigquery": true,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": true,
+  "has_tableau": true,
+  "has_power_bi": true,
+  "has_metabase": true,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": false,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": false,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "dbt",
+    "Python"
+  ],
+  "preferred_tools": [
+    "Snowflake",
+    "BigQuery"
+  ],
+  "responsibilities": [
+    "Own our dbt layer: Set its architecture (layers, naming, testing strategy) and design, build and test the models in it. You agree big decisions with the data team (Head of Data, Data Engineer, Analytics Engineer); delivery and methodology is yours to own.",
+    "Raise data quality: Find where the data breaks, fix it at the source or in the model, and add tests and alerts so it stays fixed.",
+    "Own our core metrics: Keep one agreed definition for numbers like ARR, active customers and product usage, so every dashboard shows the same figure.",
+    "Deliver value-driven analytics projects: Take a business question from intake to refinement, development and evaluation, and make sure the result is actually used.",
+    "Build dashboards people trust: Create and maintain dashboards in our BI tools that give teams a clear view of the numbers they work with.",
+    "Handle ad-hoc requests: Answer questions from across the business quickly and accurately, and spot when a recurring question should become a model or a dashboard.",
+    "Manage stakeholders: Work with teams across fiskaly to understand what they need, set priorities and keep them updated.",
+    "Handle data responsibly: Treat customer and transaction data with the care a compliance company needs: GDPR, clear access rules, and aggregates instead of raw records wherever possible.",
+    "Work AI-first: Use AI tools like Claude across your workflow, from SQL and ad-hoc analysis to dbt modelling, testing and dashboards, and help the team find new ways to do the same. You also set the review standards for AI-generated SQL and models."
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://www.fiskaly.com/de/jobs/5060325101",
+  "evidence": {
+    "velocity_vs_rigour": "add tests and alerts so it stays fixed",
+    "velocity_vs_rigour_explanation": "Data quality, testing strategy, one agreed metric definition and GDPR care dominate; 'quickly' appears once for ad-hoc requests, so rigour.",
+    "domain_risk": "Treat customer and transaction data with the care a compliance company needs",
+    "domain_risk_explanation": "fiskaly sells tax-compliance receipt technology and the posting names GDPR and 'a compliance company', so high.",
+    "collaboration_width": "No named partner teams.",
+    "data_team_maturity": "Head of Data, Data Engineer, Analytics Engineer",
+    "data_team_maturity_explanation": "A small existing data team with a dbt layer that 'needs a clear architecture' is a function that exists and is growing, so mid.",
+    "jd_authorship": "Set its architecture (layers, naming, testing strategy)",
+    "jd_authorship_explanation": "Bullets name the dbt layer, metrics like ARR, the 10% ad-hoc split and review standards for AI-generated SQL, so a hiring manager wrote them.",
+    "stakeholder_orientation": "you own the layer between raw data and the people who make decisions with it",
+    "stakeholder_orientation_explanation": "Weight is split between the data team's dbt layer and business teams' dashboards and metrics ('ARR, active customers and product usage'), so mixed.",
+    "autonomy_level": "Own our dbt layer: Set its architecture",
+    "autonomy_level_explanation": "The role owns and sets the dbt architecture, core metrics and review standards, with 'delivery and methodology is yours to own', so strategic.",
+    "ai_role": "Use AI tools like Claude across your workflow",
+    "ai_role_explanation": "The candidate is expected to use Claude for SQL, modelling and testing and to set review standards for AI-generated code, so ai_user.",
+    "testing_framing": "add tests and alerts so it stays fixed",
+    "testing_framing_explanation": "Testing strategy and adding tests are owned responsibilities, so responsibility.",
+    "loss_aversion_framing": "give teams dashboards they trust",
+    "loss_aversion_framing_explanation": "Trust appears in the role summary and data quality is named as 'still low', with compliance care for customer data, so high.",
+    "greenfield_vs_fix": "data quality is still low in some areas, and our dbt layer needs a clear architecture",
+    "greenfield_vs_fix_explanation": "The role exists to restructure an existing dbt layer and raise data quality, so fix_scale.",
+    "language_gate": "Languages: English, ideally German",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Flexible working hours and a hybrid work setup",
+    "loss_aversion": "We'll be honest: data quality is still low in some areas, and our dbt layer needs a clear architecture. That's exactly why this role exists.",
+    "ats_keywords": [
+      "dbt layer",
+      "testing strategy",
+      "dimensional modelling",
+      "core metrics",
+      "ARR",
+      "dashboards",
+      "ad-hoc requests",
+      "GDPR",
+      "AI-first",
+      "Claude",
+      "ClickHouse",
+      "SQL"
+    ]
+  }
+}

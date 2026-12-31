@@ -1,0 +1,151 @@
+{
+  "jd_id": "2026-12-31_voyado_analytics-engineer",
+  "company": "Voyado",
+  "role": "Analytics Engineer",
+  "job_location": "Stockholm",
+  "seniority": "mid",
+  "role_type": "analytics_engineering_bi",
+  "salary_min": null,
+  "salary_max": null,
+  "salary_currency": null,
+  "salary_period": null,
+  "jd_authorship": "hiring_manager",
+  "stakeholder_orientation": "mixed",
+  "autonomy_level": "mixed",
+  "ai_role": "ai_enabler",
+  "testing_framing": "responsibility",
+  "loss_aversion_framing": "high",
+  "greenfield_vs_fix": "mixed",
+  "velocity_vs_rigour": "rigour",
+  "domain_risk": "moderate",
+  "collaboration_width": 4,
+  "data_team_maturity": "mid",
+  "urgency": "standard",
+  "work_arrangement": "hybrid",
+  "language_gate_type": "none",
+  "language_gate_languages": [],
+  "jd_language": "en",
+  "ai_written": {
+    "score": 25.5,
+    "spread": 29.0,
+    "measures": {
+      "marker_vocab": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "stock_phrases": {
+        "raw": 0.0,
+        "score": 0.0
+      },
+      "structure": {
+        "raw": 0.281,
+        "score": 56.3
+      },
+      "bullet_symmetry": {
+        "raw": 0.639,
+        "score": 24.7
+      },
+      "burstiness": {
+        "raw": 0.761,
+        "score": 0.0
+      },
+      "specificity": {
+        "raw": 7.519,
+        "score": 72.0
+      }
+    }
+  },
+  "interview_stages": null,
+  "ats_platform": "teamtailor",
+  "ats_job_id": "8808617",
+  "has_dbt": true,
+  "has_dbt_cloud": false,
+  "has_spark": false,
+  "has_python": false,
+  "has_sql": true,
+  "has_airflow": false,
+  "has_dagster": false,
+  "has_prefect": false,
+  "has_snowflake": false,
+  "has_databricks": true,
+  "has_bigquery": false,
+  "has_redshift": false,
+  "has_duckdb": false,
+  "has_fabric_synapse": false,
+  "has_postgres": false,
+  "has_fivetran": false,
+  "has_airbyte": false,
+  "has_glue": false,
+  "has_kafka": false,
+  "has_terraform": false,
+  "has_looker": false,
+  "has_tableau": false,
+  "has_power_bi": false,
+  "has_metabase": false,
+  "has_great_expectations": false,
+  "has_soda": false,
+  "has_version_control": true,
+  "has_ci_cd": false,
+  "has_aws": false,
+  "has_azure": false,
+  "has_gcp": false,
+  "has_semantic_layer": true,
+  "has_lightdash": false,
+  "required_tools": [
+    "SQL",
+    "dbt"
+  ],
+  "preferred_tools": [
+    "Databricks"
+  ],
+  "responsibilities": [
+    "Design, build and maintain the gold layer: governed data products with clear schemas, quality tests, documented lineage and data contracts that downstream users can rely on",
+    "Certify core KPIs and measures in the semantic layer and keep the business glossary current, so that each critical metric means exactly one thing everywhere",
+    "Turn reporting needs from business stakeholders into well-defined metrics, with those stakeholders as the owners of the definitions",
+    "Trace data quality issues back to their source and work with domain teams to fix them upstream.",
+    "Keep the way people and AI agents connect to the semantic layer secure and easy to use, and ready to adapt as AI changes"
+  ],
+  "responsibilities_source": "jd_section",
+  "source_url": "https://careers.voyado.com/jobs/8808617-analytics-engineer",
+  "evidence": {
+    "velocity_vs_rigour": "governed data products with clear schemas, quality tests, documented lineage and data contracts",
+    "velocity_vs_rigour_explanation": "Governance, tests, lineage, contracts and certification dominate; the only speed phrase is \"We move quickly\" in the culture blurb, so rigour.",
+    "domain_risk": "Voyado is the agentic OS for retail",
+    "domain_risk_explanation": "Retail software with internal KPI reporting; Finance is a partner but there is no regulatory or financial-reporting language, so moderate.",
+    "collaboration_width": "Finance; RevOps; Product; Commercial",
+    "data_team_maturity": "The fundamentals are in place, and you will help broaden and develop it.",
+    "data_team_maturity_explanation": "A small team (Head of Data & Analytics, a Data Engineer, a Data Analyst) with foundations in place and a semantic layer being extended, so mid.",
+    "jd_authorship": "Certify core KPIs and measures in the semantic layer and keep the business glossary current",
+    "jd_authorship_explanation": "Bullets name the gold layer, semantic layer, data contracts and AI agent access with precise context, so hiring_manager.",
+    "stakeholder_orientation": "You work closely with Finance, RevOps, Product and Commercial",
+    "stakeholder_orientation_explanation": "An internal BI role serving Finance, RevOps, Product and Commercial with company KPIs, with no single audience dominant, so mixed.",
+    "autonomy_level": "You own the correctness and usefulness of our gold and semantic layers",
+    "autonomy_level_explanation": "The role owns the gold and semantic layers but works within an existing direction (\"you will help broaden and develop it\") and turns stakeholder needs into metrics, so mixed.",
+    "ai_role": "Keep the way people and AI agents connect to the semantic layer secure and easy to use, and ready to adapt as AI changes",
+    "ai_role_explanation": "The candidate builds the semantic layer that AI agents query directly; AI coding assistants are also a plus, so ai_enabler wins the tie.",
+    "testing_framing": "Design, build and maintain the gold layer: governed data products with clear schemas, quality tests",
+    "testing_framing_explanation": "Quality tests and data contracts are part of the owned gold-layer responsibility, so responsibility.",
+    "loss_aversion_framing": "so that every team works from the same numbers and can act on them without a second check",
+    "loss_aversion_framing_explanation": "Trust in the numbers is the role's opening framing (\"each critical metric means exactly one thing everywhere\"), so high.",
+    "greenfield_vs_fix": "Our reporting is moving from traditional BI tools to a semantic layer",
+    "greenfield_vs_fix_explanation": "A migration to a new semantic layer on top of foundations already in place mixes new build with extending existing work, so mixed.",
+    "language_gate": "Fluent English, written and spoken",
+    "urgency": "No urgency signals present.",
+    "work_arrangement": "Four days from the office and one day from home",
+    "loss_aversion": "You check whether a metric is right before it ships, long before a consumer has to flag it.",
+    "ats_keywords": [
+      "gold layer",
+      "semantic layer",
+      "data contracts",
+      "documented lineage",
+      "business glossary",
+      "core KPIs",
+      "dimensional (star schema) modeling",
+      "dbt metrics",
+      "Databricks metric views",
+      "Cube",
+      "AI agents",
+      "version control in Git"
+    ]
+  }
+}
