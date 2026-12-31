@@ -133,15 +133,15 @@ window.Site = (function () {
         rows: counted.map(({ group, counts }) => [group.label, ...shown.map(i => `${percent(counts[i], group.items.length)}% (${counts[i]})`), group.items.length]) },
     };
   }
-  function shareBars(groups, holds, options) {   // the story page's version of a split: one share per group, the lead group in the accent, the comparison group dark, each bar's multiple of the comparison beside it
+  function shareBars(groups, holds, options) {   // the story page's version of a split: one share per group, the lead group in the accent, the comparison group dark, the lead's multiple of the comparison after its value, every multiple in the tooltip and the table
     const shown = groups.filter(group => group.items.length).map(group => ({ group, count: group.items.filter(holds).length, total: group.items.length }));
     const base = shown.find(row => row.group.key === options.base), baseShare = base && base.count / base.total;
     const note = row => (row === base ? 'the baseline' : !baseShare ? '' : row.count / row.total / baseShare >= 1.15 ? `${(row.count / row.total / baseShare).toFixed(1).replace(/\.0$/, '')}× as often` : 'about the same');
     const html = shown.map(row => {
-      const share = 100 * row.count / row.total, kind = row.group.key === options.lead ? ' sv-share-lead' : row === base ? ' sv-share-base' : '';
-      const tip = `<b>${Math.round(share)}%</b> ${escapeHtml(row.group.label)}<br><span>${row.count} of ${row.total}</span>`;
+      const share = 100 * row.count / row.total, inside = share >= 50, kind = row.group.key === options.lead ? ' sv-share-lead' : row === base ? ' sv-share-base' : '';
+      const tip = `<b>${Math.round(share)}%</b> ${escapeHtml(row.group.label)}<br><span>${row.count} of ${row.total}${row === base || !note(row) ? '' : `, ${note(row)}`}</span>`;
       return `<div class="sv-brow${kind}"${tipAttribute(tip)}><div class="sv-blabel">${escapeHtml(row.group.label)}</div>`
-        + `<div class="sv-btrack"><div class="sv-bfill" style="width:${share}%"></div><span class="sv-bval" style="left:calc(${share}% + 6px)">${Math.round(share)}%</span></div><div class="sv-share-note">${note(row)}</div></div>`;
+        + `<div class="sv-btrack"><div class="sv-bfill" style="width:${share}%"></div><span class="sv-bval${inside ? ' sv-in' : ''}" style="${inside ? `right:calc(${100 - share}% + 8px)` : `left:calc(${share}% + 6px)`}">${Math.round(share)}%${kind ? `<span class="sv-share-note">${note(row)}</span>` : ''}</span></div></div>`;
     }).join('');
     return {
       html: `<div class="sv-sub">${escapeHtml(options.measure)}</div><div class="sv-bars sv-share">${html}</div>`,
