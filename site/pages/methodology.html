@@ -52,7 +52,7 @@
     <li><b>The regions are a rough match on the location text.</b> Some ads have a location too vague to place, such as a multi-city remote listing; the table below counts them as "Other / unclear". A remote role that requires German can land in "global remote" instead of Berlin, because the match looks for city names.</li>
   </ul>
   <p>The tests that compare regions use three broad groups: Europe, APAC and NYC metro. Europe is much the largest, and NYC metro the smallest. Two effects hold there after checking that the mix of risk doesn't explain them: language requirements and pay stated. Rigour wording differs too, but the link is below this site's 0.10 bar for a finding. With at most {% fact employer_cap %} ads per employer, no single employer can drive any of them. Read every other split by region as a description of what the search found.</p>
-  <div class="table-wrap"><table class="data-table" id="coverageTable" aria-label="Ads by region"></table></div>
+  <div class="table-wrap"><table class="data-table data-table-numbers" id="coverageTable" aria-label="Ads by region"></table></div>
 </section>
 
 <section class="chapter chapter-wide" id="reading">
@@ -83,7 +83,7 @@
 <section class="chapter chapter-wide" id="reliability">
   <h2>How reliable the reading is</h2>
   <p id="consistencyLead">A small check ran the classifier several times on the same ads and compared the answers.</p>
-  <div class="table-wrap"><table class="data-table" id="consistencyTable" aria-label="Agreement between classifier runs"></table></div>
+  <div class="table-wrap"><table class="data-table data-table-numbers" id="consistencyTable" aria-label="Agreement between classifier runs"></table></div>
   <p>Treat the readings with low agreement as rough, especially who wrote the ad and who sets direction. The check is small. A larger one, with people reading a sample by hand and a second model, is the next step. <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/consistency_report.md">The full consistency report</a>.</p>
 </section>
 
