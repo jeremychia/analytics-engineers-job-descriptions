@@ -139,11 +139,12 @@ window.Site = (function () {
     return { ...split, colour: Object.fromEntries(split.order.map(value => [value, value === focus ? COLOUR.accent : STORY_GREYS[others.indexOf(value)] || STORY_GREYS[STORY_GREYS.length - 1]])) };
   }
   const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
-  function panelContent(parts) {   // the inside of a .rel-panel: question, the claim, then the numbers and test above; advice on the left, chart on the right
-    return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}<div class="rel-stat">${parts.stat}</div><div class="rel-test">${parts.test}</div></div>`
+  function panelContent(parts) {   // the inside of a .rel-panel: question and claim above; advice and the folded numbers on the left, chart on the right
+    const detail = [parts.stat && `<p class="rel-stat">${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`].filter(Boolean).join('');
+    return `<div class="rel-head"><div class="rel-tag">${parts.tag}</div><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}</div>`
       + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-read">`
       + tipsHtml(parts.tips)
-      + (parts.method ? `<details class="rel-details" data-keep="method"><summary>How this was worked out</summary><div class="rel-details-body">${parts.method}</div></details>` : '')
+      + (detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : '')
       + `</div><div class="rel-viz">${parts.viz}</div></div>`;
   }
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
