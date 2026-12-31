@@ -28,10 +28,11 @@
 .check-sub { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
 .check-body { padding: 0.5rem 0 0; }
 .check-item { display: flex; gap: 1rem; padding: 1rem 0; }
-.check-item-badge {
-  flex-shrink: 0; width: 22px; height: 22px; border-radius: var(--r-md); display: flex; align-items: center;
-  justify-content: center; font-size: var(--t-xs); font-weight: 700; margin-top: 0.05rem;
+.check-item-badge {   /* the kind of tip, in words */
+  flex-shrink: 0; align-self: flex-start; width: 6.5rem; padding: 0.15rem 0.5rem; border-radius: var(--r-sm);
+  font-size: var(--t-xs); font-weight: 700; text-align: center; white-space: nowrap; margin-top: 0.1rem;
 }
+@media (max-width: 600px) { .check-item { flex-direction: column; gap: 0.4rem; } }
 .badge-look { background: #dcfce7; color: #166534; }
 .badge-caution { background: #fef3c7; color: #92400e; }
 .badge-flag { background: #fee2e2; color: #991b1b; }

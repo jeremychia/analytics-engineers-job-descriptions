@@ -185,8 +185,7 @@ const MOTIVATORS = [
   },
 ];
 
-const BADGE_LABEL = { look: 'OK', caution: '!', flag: '✕', do: '→' };
-const BADGE_NAME = { look: 'Look for', caution: 'Be careful', flag: 'Red flag', do: 'Do this' };
+const BADGE_NAME = { look: 'Good sign', caution: 'Watch for', flag: 'Red flag', do: 'Do this' };
 
 function buildChecklists() {
   document.querySelectorAll('.checklist[data-key]').forEach(slot => {
@@ -200,8 +199,8 @@ function buildChecklists() {
       <div class="check-body">
         ${m.items.map(it => `
           <div class="check-item">
-            <div class="check-item-badge badge-${it.badge}" aria-hidden="true">${BADGE_LABEL[it.badge]}</div>
-            <div class="check-item-text"><span class="sr-only">${BADGE_NAME[it.badge]}: </span>${fill(it.text)}${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener">Read the evidence<span class="sr-only"> for ${m.name} (opens in a new tab)</span></a>` : ''}</div>
+            <div class="check-item-badge badge-${it.badge}">${BADGE_NAME[it.badge]}</div>
+            <div class="check-item-text">${fill(it.text)}${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener">Read the evidence<span class="sr-only"> for ${m.name} (opens in a new tab)</span></a>` : ''}</div>
           </div>`).join('')}
       </div>
     </div>`;
