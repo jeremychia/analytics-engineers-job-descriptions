@@ -63,8 +63,9 @@
 @media (max-width: 600px) { .unit-grid { grid-template-columns: 3.75rem repeat(var(--columns), minmax(0, 1fr)); column-gap: 0.2rem; } .unit-squares i { width: 4px; height: 4px; } .unit-x { font-size: 0.7rem; } }
 
 /* company drill panel, shared */
-.company-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; max-height: 340px; overflow-y: auto; padding-right: 0.4rem; }
-.company-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 0.7rem 0.85rem; }
+.company-list { display: flex; flex-direction: column; margin-top: 1rem; max-height: 340px; overflow-y: auto; padding-right: 0.4rem; }
+.company-card { padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
+.company-card:first-child { padding-top: 0; }
 .cc-header { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.2rem; flex-wrap: wrap; }
 .cc-company { font-weight: 700; font-size: var(--t-sm); }
 .cc-role { font-size: var(--t-xs); color: var(--muted); }
