@@ -102,6 +102,10 @@ main:focus { outline: none; }
 @media (max-width: 600px) { .rel-head { padding: 1.5rem 0 0.25rem; } .rel-viz { padding: 1.5rem 0 1.75rem; } }
 .rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 1rem; max-width: 46em; }
 .rel-takeaway strong { color: var(--text); }
+.rough-note { font-family: var(--font-ui); font-size: var(--t-xs); line-height: 1.55; color: var(--muted); margin: -0.25rem 0 1rem; max-width: 60ch; padding-left: 0.6rem; border-left: 2px solid #a3a8b1; }
+.rough-note b { color: var(--text); }
+.rough-note a { color: var(--accent); }
+.story-fig .rough-note { margin: -1.25rem 0 2rem; }
 details.rel-details summary {
   cursor: pointer; font-size: var(--t-xs); font-weight: 600; color: var(--accent);
   list-style: none; display: inline-flex; align-items: center; gap: 0.3rem;

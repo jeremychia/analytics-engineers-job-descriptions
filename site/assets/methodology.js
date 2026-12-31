@@ -31,7 +31,7 @@ function buildConsistency(check) {
     + rows.map(row => `<tr><th scope="row">${Site.escapeHtml(labelOf(row.field))}</th><td>${row.mean.toFixed(2)}</td><td>${row.consistent} of ${row.of}</td></tr>`).join('') + '</tbody>';
   const names = rough.map(row => labelOf(row.field).toLowerCase());
   document.getElementById('consistencyRough').textContent = rough.length
-    ? `Treat the readings in blue as rough: ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]}. They score below ${Site.ROUGH_AGREEMENT.toFixed(2)}.`
+    ? `Treat the readings in blue as rough: ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]}. They score below ${Site.ROUGH_AGREEMENT.toFixed(2)}, and every chart that uses them says so.`
     : `Every reading scores ${Site.ROUGH_AGREEMENT.toFixed(2)} or more.`;
 }
 

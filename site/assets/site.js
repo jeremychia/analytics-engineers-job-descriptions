@@ -8,6 +8,14 @@ window.Site = (function () {
   const REGION_NAME = { apac: 'APAC', uk_remote: 'UK / remote', benelux: 'Benelux', berlin: 'Berlin', iberia: 'Iberia', other_europe: 'Other Europe', nordics: 'Nordics',
     france: 'France', global_remote: 'Global remote', dach_other: 'DACH (other)', hamburg: 'Hamburg', baltics: 'Baltics', ireland: 'Ireland', nyc_metro: 'NYC metro', other: 'Other / unclear' };
   const ROUGH_AGREEMENT = 0.70;   // a reading whose classifier runs agree less than this is shown as rough wherever it is used
+  let roughReadings = {}, consistencyRuns = 0;   // field -> its consistency row, for the readings below ROUGH_AGREEMENT
+  const setConsistency = check => { consistencyRuns = check.runs; roughReadings = Object.fromEntries(check.rows.filter(row => row.mean < ROUGH_AGREEMENT).map(row => [row.field, row])); };
+  function roughNote(fields) {   // one line under a chart's headline when it rests on a reading the classifier gives inconsistently
+    const rough = [...new Set(fields || [])].filter(field => roughReadings[field]);
+    if (!rough.length) return '';
+    const parts = rough.map(field => `"${escapeHtml(FIELDS[field] ? FIELDS[field].label.toLowerCase() : field)}" the same way in only ${roughReadings[field].consistent} of ${roughReadings[field].of} test ads`);
+    return `<p class="rough-note"><b>Rough reading.</b> Run ${consistencyRuns} times, the classifier read ${parts.join(', and ')}. <a href="methodology.html#reliability">How reliable each reading is</a></p>`;
+  }
   const regionGroup = ad => (ad.geo_region === 'apac' || ad.geo_region === 'nyc_metro' ? ad.geo_region : EUROPE_REGIONS.has(ad.geo_region) ? 'europe' : 'other');
   /* a field lists its values in display order, each as [name, colour] */
   const field = (label, values) => ({ label, order: Object.keys(values),
@@ -158,7 +166,7 @@ window.Site = (function () {
   function panelContent(parts) {   // the inside of a .rel-panel: question and claim, then the chart, then the advice and the method folded away
     const detail = [parts.stat && `<p class="rel-stat">${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`].filter(Boolean).join('');
     const advice = tipsHtml(parts.tips);
-    return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}</div>`
+    return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}${roughNote(parts.rough)}</div>`
       + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-viz">${parts.viz}</div><div class="rel-read">`
       + (parts.numbers || '')
       + (advice ? `<details class="rel-details" data-keep="advice"><summary>What it means for you</summary><div class="rel-details-body">${advice}</div></details>` : '')
@@ -169,7 +177,7 @@ window.Site = (function () {
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
     const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');
     const head = parts.title ? `<h3 class="story-fig-title">${parts.title}</h3><p class="story-fig-dek">${parts.headline}</p>` : `<h3 class="story-fig-head">${parts.headline}</h3>`;
-    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}<div class="story-fig-chart">${parts.chart}</div>`
+    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}${roughNote(parts.rough)}<div class="story-fig-chart">${parts.chart}</div>`
       + `<figcaption class="story-fig-source">${parts.source}${parts.id ? ` <a class="fig-link" href="#${parts.id}"${parts.title ? ` aria-label="Link to this chart: ${escapeHtml(parts.title)}"` : ''}>Link to this chart</a>` : ''}${parts.more ? ` <a class="fig-more" href="${escapeHtml(parts.more.href)}">${escapeHtml(parts.more.text)}</a>` : ''}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}</figcaption></figure>`;
   }
 
@@ -245,7 +253,7 @@ window.Site = (function () {
   }
 
   return {
-    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, FIELDS, TIP_LABEL, field, regionGroup,
+    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, setConsistency, roughNote, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
     escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, moreLink, tipsHtml, load, loadFailed,

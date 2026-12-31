@@ -45,7 +45,7 @@
   const TOOL_FIELD = Object.fromEntries(TOOLS);
   /* things a card can measure across levels; a duty measure counts only ads whose list of duties was read */
   const METRICS = [
-    { key: 'direction', label: 'Asks you to set direction', test: ad => ad.autonomy_level === 'strategic' },
+    { key: 'direction', label: 'Asks you to set direction', field: 'autonomy_level', test: ad => ad.autonomy_level === 'strategic' },
     { key: 'mentor', label: 'Mentoring and leading', theme: 'Mentorship & Leadership' },
     { key: 'arch', label: 'Architecture and platform', theme: 'Architecture & Platform Strategy' },
     { key: 'people', label: 'Working with the people who use data', theme: 'Stakeholder Collaboration & Requirements' },
@@ -390,6 +390,7 @@
     },
     {
       id: 'stack',
+      readings: settings => [settings.field],   // the classifier readings the chart rests on, for the rough-reading note
       question: 'Does the stack an ad names tell you more about the job than its title?',
       controls: [{ key: 'field', label: 'Show', options: [['autonomy_level', 'Who sets direction'], ['greenfield_vs_fix', 'Build or fix'], ['ai_role', 'AI ask'], ['data_team_maturity', 'Team stage']], initial: 'autonomy_level' },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
@@ -647,6 +648,7 @@
     },
     {
       id: 'ladder', wide: true,
+      readings: settings => settings.pick.map(key => METRIC_BY_KEY[key].field),
       question: 'What changes from one level to the next, and what stays the same?',
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
       build(rows, settings, story) {
@@ -728,6 +730,7 @@
     },
     {
       id: 'juniorask', wide: true,
+      readings: () => METRICS.map(metric => metric.field),
       question: 'What do junior ads ask for, compared with mid-level ads?',
       build(rows) {
         const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior'), mids = rows.filter(ad => DERIVED.level(ad) === 'mid');
@@ -857,15 +860,15 @@
     const panel = step.querySelector('.rel-panel'), settings = settingsFor(card);
     const opened = new Set([...panel.querySelectorAll('details[data-keep]')].filter(details => details.open).map(details => details.dataset.keep));
     const focused = panel.contains(document.activeElement) ? { control: document.activeElement.dataset.ctl, value: document.activeElement.dataset.v, caret: document.activeElement.selectionStart } : null;
-    const rows = view.rows(), out = card.build(rows, settings, story);
+    const rows = view.rows(), out = card.build(rows, settings, story), rough = card.readings ? card.readings(settings) : [];
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id), more: Site.moreLink(step.parentElement),
+      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id), more: Site.moreLink(step.parentElement), rough,
         source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
       panel.innerHTML = panelContent({ question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
-        tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
+        tips: out.tips, wide: card.wide, rough, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
     }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });
     if (focused && focused.control) {

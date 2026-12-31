@@ -424,7 +424,7 @@ window.Panels = (function () {
         },
       },
       {
-        id: 'null-authorship-rigour', expect: 'Expected: engineers should write like engineers',
+        id: 'null-authorship-rigour', fields: ['jd_authorship'], expect: 'Expected: engineers should write like engineers',
         title: 'Engineer-written ads stress rigour more than recruiter ones',
         takeaway: 'Only a slight lean. Most ads stress rigour whoever wrote them, and the gap stays below this site\'s bar for the strength of a finding.',
         resultFn: () => {
@@ -488,7 +488,7 @@ window.Panels = (function () {
         },
       },
       {
-        id: 'null-authorship-interview', expect: 'Expected: the person who runs the interview should describe it',
+        id: 'null-authorship-interview', fields: ['jd_authorship'], expect: 'Expected: the person who runs the interview should describe it',
         title: 'Hiring managers describe the interview',
         takeaway: 'Only a little more often, and few ads do it either way. The gap passes the chance test but stays below this site\'s bar for the strength of a finding.',
         resultFn: () => `<strong>${grpPct(data,'jd_authorship','hiring_manager','interview_stated','stated')}% / ${grpPct(data,'jd_authorship','mixed','interview_stated','stated')}% / ${grpPct(data,'jd_authorship','recruiter','interview_stated','stated')}%</strong> of ads describe the interview stages when written by the hiring manager / by both / by a recruiter. With this many ads the test can pass p&lt;0.05 while the strength of the link stays small.`,
@@ -555,16 +555,16 @@ window.Panels = (function () {
     function renderFull(panel, data) {
     const { rows, test } = testFor(panel, data);
     return `<div class="rel-panel" id="${panel.id}">${Site.panelContent({ question: panel.q, stat: panel.statFn(), test: Site.significanceLine(test),
-      takeaway: panel.takeaway, method: panel.read, tips: panel.tip, viz: chartFor(panel, rows) })}</div>`;
+      takeaway: panel.takeaway, method: panel.read, tips: panel.tip, viz: chartFor(panel, rows), rough: [panel.rowKey, panel.colKey] })}</div>`;
   }
   function renderStory(panel, data, source, more) {
     const { rows, test } = testFor(panel, data);
     return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ id: `chart-${panel.id.replace(/^rel-/, '')}`, title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.share ? shareFor(panel, rows) : panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), stat: panel.statFn(),
-      test: Site.significanceLine(test), method: panel.read, source, more })}</div>`;
+      test: Site.significanceLine(test), method: panel.read, source, more, rough: [panel.rowKey, panel.colKey] })}</div>`;
   }
   function renderNull(card) {
     return `<div class="null-card" id="${card.id}"><div class="null-expect">${card.expect}</div><div class="null-title">${card.title}</div>
-      <div class="null-result"><p class="null-takeaway">${card.takeaway}</p><details class="rel-details"><summary>The full breakdown</summary><div class="rel-details-body">${card.resultFn()}</div></details></div>
+      <div class="null-result"><p class="null-takeaway">${card.takeaway}</p>${Site.roughNote(card.fields)}<details class="rel-details"><summary>The full breakdown</summary><div class="rel-details-body">${card.resultFn()}</div></details></div>
       <div class="null-test">${card.testFn()}</div>${Site.tipsHtml(card.apply)}</div>`;
   }
   /* why some pairings of a duty theme with a classification are left out: they would measure one signal twice */

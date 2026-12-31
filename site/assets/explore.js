@@ -649,7 +649,8 @@ document.getElementById('filterToggle').addEventListener('click', event => {   /
   event.currentTarget.setAttribute('aria-expanded', String(open));
   document.querySelector('.toolbar').classList.toggle('filters-open', open);
 });
-Site.load(['ads', 'themes']).then(([ads, themes]) => {
+Site.load(['ads', 'themes', 'consistency']).then(([ads, themes, consistency]) => {
+  Site.setConsistency(consistency);
   ALL_DATA = Panels.prepare(ads, themes);
   buildRegionOptions();
   document.getElementById('filterRoleType').addEventListener('change', render);
