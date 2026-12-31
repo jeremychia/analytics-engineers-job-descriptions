@@ -178,7 +178,6 @@ const TOOLS = [
   {key:'has_lightdash',label:'Lightdash',group:'BI'},
   {key:'has_aws',label:'AWS',group:'Cloud'},{key:'has_azure',label:'Azure',group:'Cloud'},{key:'has_gcp',label:'GCP',group:'Cloud'},
 ];
-const GC = { Core:'#3d4452', Warehouse:'#16a34a', BI:'#d97706', Orchestration:'#7c3aed', Compute:'#ea580c', Ingestion:'#0d9488', Streaming:'#c0392b', Infra:'#6b7280', Quality:'#0891b2', Practice:'#be185d', Cloud:'#4338ca' };
 
 function buildToolCompanyList(tool) {
   const yes = activeData.filter(d => Site.isTrue(d[tool.key]));
@@ -213,7 +212,7 @@ function buildToolChart(data) {
     const rows = byGroup[g].map(t => `
       <button type="button" class="tool-row" data-key="${t.key}">
         <span class="tool-row-label">${t.label}</span>
-        <span class="tool-row-track"><span class="tool-row-fill" style="width:${Math.max(t.pct,2)}%;background:${GC[g]}"></span></span>
+        <span class="tool-row-track"><span class="tool-row-fill" style="width:${Math.max(t.pct,2)}%"></span></span>
         <span class="tool-row-n">${t.pct}%<span class="sr-only"> of roles. Show the companies</span></span>
       </button>`).join('');
     return `<div class="tool-group"><div class="tool-group-title">${g}</div>${rows}</div>`;
