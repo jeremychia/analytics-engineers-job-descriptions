@@ -64,7 +64,7 @@
 .chapter:not(.chapter-intro):not(:first-of-type)::before { content: ''; display: block; width: 3rem; border-top: 3px solid var(--text); margin-bottom: 2.5rem; }
 
 /* the story figure: headline, chart, source line, detail folded away (Site.storyFigure) */
-.story .rel-panel { border: none; border-radius: 0; overflow: visible; background: none; }
+.story .rel-panel { border: none; }
 .story-fig { border-top: 1px solid var(--text); padding-top: 1.5rem; }
 .story-fig .xtab-side { width: auto; min-width: 78px; white-space: nowrap; }
 @media (max-width: 640px) { .story-fig .xtab-side { flex-basis: 100%; margin-top: -0.15rem; } }
