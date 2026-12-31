@@ -81,6 +81,9 @@
 .story-fig-chart { min-width: 0; }
 .story-fig-source { margin-top: 1.75rem; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.6; }
 .story-fig-source details { margin-top: 0.35rem; }
+.story-fig[id] { scroll-margin-top: 3.5rem; }
+.fig-link { margin-left: 0.5rem; color: var(--muted); text-decoration: underline; text-decoration-color: var(--control-border); text-underline-offset: 3px; white-space: nowrap; }
+.fig-link:hover { color: var(--accent); }
 .story-fig-source .rel-details-body { font-family: var(--font-text); font-size: var(--t-sm); color: var(--text); line-height: 1.7; }
 .story-fig-source .rel-details-body p + p, .story-fig-source .rel-details-body p + div { margin-top: 0.6rem; }
 .story .sv-evidence { display: none; }

@@ -42,4 +42,6 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
     if (panel.pair) link.insertAdjacentHTML('afterend', `<div class="also-pair" aria-hidden="true">${panel.pair().map(([label, share], i) => `<div class="also-row${i ? '' : ' also-lead'}"><span>${Site.escapeHtml(label)}</span><i><b style="width:${share}%"></b></i><em>${share}%</em></div>`).join('')}</div>`);   // the sentence above carries both numbers, so the bars are hidden from screen readers
   });
   keyFindings(document.querySelector('[data-key-findings]'));
+  const linked = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));   // a link to one chart lands on it once the charts exist
+  if (linked) linked.scrollIntoView();
 }).catch(error => Site.loadFailed(document.getElementById('main'), error));

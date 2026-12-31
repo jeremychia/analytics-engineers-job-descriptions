@@ -520,7 +520,7 @@ window.Panels = (function () {
   }
   function renderStory(panel, data, source) {
     const { rows, test } = testFor(panel, data);
-    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.share ? shareFor(panel, rows) : panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), stat: panel.statFn(),
+    return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ id: `chart-${panel.id.replace(/^rel-/, '')}`, title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.share ? shareFor(panel, rows) : panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), stat: panel.statFn(),
       test: Site.significanceLine(test), method: panel.read, source })}</div>`;
   }
   function renderNull(card) {

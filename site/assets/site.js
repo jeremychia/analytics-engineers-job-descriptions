@@ -165,8 +165,8 @@ window.Site = (function () {
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
     const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');
     const head = parts.title ? `<h3 class="story-fig-title">${parts.title}</h3><p class="story-fig-dek">${parts.headline}</p>` : `<h3 class="story-fig-head">${parts.headline}</h3>`;
-    return `<figure class="story-fig">${head}<div class="story-fig-chart">${parts.chart}</div>`
-      + `<figcaption class="story-fig-source">${parts.source}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}</figcaption></figure>`;
+    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}<div class="story-fig-chart">${parts.chart}</div>`
+      + `<figcaption class="story-fig-source">${parts.source}${parts.id ? ` <a class="fig-link" href="#${parts.id}"${parts.title ? ` aria-label="Link to this chart: ${escapeHtml(parts.title)}"` : ''}>Link to this chart</a>` : ''}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}</figcaption></figure>`;
   }
 
   /* ── data: the build writes each file as a script, so a page works over http and straight from disk ── */
