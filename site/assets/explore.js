@@ -233,7 +233,7 @@ function buildToolChart(data) {
 // mixing either into this chart would silently distort the scale (see 2026-08-01 audit,
 // which also removed 4 salary values found to have no basis in their own JD's archived
 // text — this chart only ever reflects extracted, not estimated, figures).
-const SALARY_CUR_COLOR = { EUR: '#3d4452', GBP: '#eb6834', USD: '#16a34a', JPY: '#9ca3af' };
+const SALARY_CUR_COLOR = { EUR: '#3d4452', GBP: '#0891b2', USD: '#1d4ed8', JPY: '#9ca3af' };
 const SALARY_CUR_SYM   = { EUR: '€', GBP: '£', USD: '$', JPY: '¥' };
 function salaryFmt(n) { return Math.round(n/1000) + 'k'; }
 
