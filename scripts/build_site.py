@@ -111,6 +111,7 @@ def facts_for(ads, classification):
     first, last = dates[0], dates[-1]
     span = f"{MONTHS[int(first[5:7]) - 1]} to {MONTHS[int(last[5:7]) - 1]} {last[:4]}" if first[:4] == last[:4] else f"{day(first)} to {day(last)}"
     with_duties = sum(1 for ad in ads if ad["jd_id"] in classification.get("jd_theme_sets", {}))
+    pay_stated = [ad for ad in ads if ad.get("salary_min") and ad.get("salary_max")]   # the site's own "states the pay" rule
     return {
         "n_ads": f"{len(ads):,}",
         "n_collected": f"{collected:,}",
@@ -127,6 +128,9 @@ def facts_for(ads, classification):
         "width_with_duties": f"{100 * with_duties / collected:.1f}",
         "width_without_duties": f"{100 * (len(ads) - with_duties) / collected:.1f}",
         "n_bullets": f"{classification.get('total_bullets_extracted', 0):,}",
+        "n_pay_stated": f"{len(pay_stated):,}",
+        "pay_stated_share": f"{round(100 * len(pay_stated) / len(ads))}",
+        "n_pay_no_period": f"{sum(1 for ad in pay_stated if ad.get('salary_period') not in ('annual', 'monthly', 'hourly')):,}",
         "n_themes": str(len(classification.get("theme_stats", {})) or 16),
     }
 
