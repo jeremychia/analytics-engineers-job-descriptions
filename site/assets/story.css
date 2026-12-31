@@ -79,10 +79,11 @@
 .story-fig-dek { font-family: var(--font-ui); font-size: var(--t-sm); line-height: 1.6; color: var(--muted); margin-bottom: 2rem; max-width: 70ch; }
 .story-fig-head { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; margin-bottom: 2rem; max-width: 62ch; }
 .story-fig-chart { min-width: 0; }
-.story-fig-source { margin-top: 1.75rem; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.6; }
-.story-fig-source details { margin-top: 0.35rem; }
+/* source, link and the folded numbers share one line, and the numbers take the full width once opened */
+.story-fig-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1.25rem; margin-top: 1.75rem; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.6; }
+.story-fig-source details[open] { flex-basis: 100%; }
 .story-fig[id] { scroll-margin-top: 3.5rem; }
-.fig-link { margin-left: 0.5rem; color: var(--muted); text-decoration: underline; text-decoration-color: var(--control-border); text-underline-offset: 3px; white-space: nowrap; }
+.fig-link { color: var(--muted); text-decoration: underline; text-decoration-color: var(--control-border); text-underline-offset: 3px; white-space: nowrap; }
 .fig-link:hover { color: var(--accent); }
 .story-fig-source .rel-details-body { font-family: var(--font-text); font-size: var(--t-sm); color: var(--text); line-height: 1.7; }
 .story-fig-source .rel-details-body p + p, .story-fig-source .rel-details-body p + div { margin-top: 0.6rem; }
