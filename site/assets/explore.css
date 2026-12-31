@@ -53,7 +53,6 @@
 .scatter-wrap { position: relative; height: 380px; }
 
 /* company drill panel, shared */
-.drill-toggle { font-size: var(--t-xs); color: var(--accent); background: none; border: none; cursor: pointer; font-weight: 600; padding: 0; margin-top: 0.5rem; text-decoration: underline; }
 .company-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; max-height: 340px; overflow-y: auto; padding-right: 0.4rem; }
 .company-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 0.7rem 0.85rem; }
 .cc-header { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.2rem; flex-wrap: wrap; }
@@ -155,8 +154,20 @@ white-space: nowrap;
   .filters { flex-basis: 100%; }
   .filters label { flex-basis: 100%; }
 }
-.orientation-grid { display: grid; grid-template-columns: 280px 1fr; gap: 2rem; align-items: start; }
-@media (max-width: 760px) { .orientation-grid { grid-template-columns: 1fr; } }
+.orientation-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; margin-top: 1.5rem; }
+/* the lookup's answers as ranked bars; the chosen one is blue */
+.orient-bars { display: grid; gap: 0.35rem; }
+.orient-bar { display: grid; grid-template-columns: minmax(7rem, 38%) 1fr 4.5rem; align-items: center; gap: 0.75rem; width: 100%; min-height: 36px; padding: 0.25rem; border: none; border-radius: var(--r-sm); background: none; font: inherit; color: var(--text); text-align: left; cursor: pointer; }
+.orient-bar:hover { background: var(--surface); }
+.orient-label { font-size: var(--t-xs); font-weight: 600; text-align: right; line-height: 1.3; }
+.orient-track { height: 20px; }
+.orient-fill { display: block; height: 100%; min-width: 2px; border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--bar); }
+.orient-bar[aria-pressed="true"] .orient-fill { background: var(--accent); }
+.orient-bar[aria-pressed="true"] .orient-label { color: var(--accent); }
+.orient-n { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; line-height: 1.25; }
+.orient-n small { display: block; font-weight: 400; color: var(--muted); }
+.orient-note { margin-top: 1.25rem; font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
+@media (max-width: 760px) { .orientation-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
 /* links into a theme stop below the sticky filter bar */
 .theme-panel, .theme-part, .theme-sub, .page-data .rel-panel, .null-card { scroll-margin-top: 7.5rem; }
 @media (max-width: 760px) { .theme-panel, .theme-part, .theme-sub, .page-data .rel-panel, .null-card { scroll-margin-top: 1rem; } }

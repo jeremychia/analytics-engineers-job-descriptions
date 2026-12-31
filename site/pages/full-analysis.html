@@ -218,13 +218,10 @@
       </div>
       <div class="orientation-grid">
         <div>
-          <div style="position:relative;height:220px"><canvas id="orientationChart" role="img" aria-label="Doughnut chart of the chosen reading." aria-describedby="orientationHeadline"></canvas></div>
-          <p id="orientationHeadline" style="font-size:var(--t-sm);color:var(--muted);margin-top:1rem;line-height:1.6"></p>
+          <div class="orient-bars" id="orientationTabs" role="group" aria-label="Answers to the chosen reading, largest first"></div>
+          <p id="orientationHeadline" class="orient-note" role="status"></p>
         </div>
-        <div>
-          <div class="scatter-controls" id="orientationTabs" style="margin-bottom:0.75rem"></div>
-          <div class="company-list" id="orientationList" style="max-height:280px" tabindex="0" role="group" aria-label="Ads with this reading, scrolls"></div>
-        </div>
+        <div class="company-list" id="orientationList" style="max-height:340px" tabindex="0" role="group" aria-label="Ads with this answer, scrolls"></div>
       </div>
     </div>
   </div>
