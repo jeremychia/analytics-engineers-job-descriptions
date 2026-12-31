@@ -42,6 +42,8 @@
 /* a chapter: prose in the column, its figure a little wider */
 .chapter { max-width: var(--col); margin: 0 auto; padding: 6rem 1.5rem 0; }
 @media (max-width: 600px) { .chapter { padding-top: 4rem; } }
+/* on a large screen each story chapter ends in open space, so its chart is not read beside the next chapter's heading */
+@media (min-width: 900px) and (min-height: 640px) { .page-story .chapter:has(.chapter-num) { padding-bottom: 30vh; } }
 .chapter-wide { max-width: var(--fig); }
 .chapter-intro { padding-top: 3.5rem; }
 .chapter > h2 { font-size: clamp(1.5rem, 3.4vw, 2.05rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
