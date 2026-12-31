@@ -3,7 +3,7 @@ window.Site = (function () {
   'use strict';
 
   /* ── vocabulary ── */
-  const COLOUR = { ink: '#3d4452', grey: '#9ca3af', green: '#16a34a', amber: '#d97706', red: '#c0392b', teal: '#0891b2', violet: '#7c3aed', accent: '#1d4ed8' };
+  const COLOUR = { ink: '#3d4452', slate: '#6b7280', grey: '#9ca3af', light: '#c9ccd2', teal: '#0891b2', violet: '#7c3aed', accent: '#1d4ed8' };   // categories only: green and red read as good and bad, so they are left out; violet never shares a chart with the accent, which colour-blind readers cannot tell apart
   const EUROPE_REGIONS = new Set(['uk_remote', 'benelux', 'iberia', 'berlin', 'other_europe', 'france', 'nordics', 'dach_other', 'baltics', 'hamburg', 'ireland']);
   const REGION_NAME = { apac: 'APAC', uk_remote: 'UK / remote', benelux: 'Benelux', berlin: 'Berlin', iberia: 'Iberia', other_europe: 'Other Europe', nordics: 'Nordics',
     france: 'France', global_remote: 'Global remote', dach_other: 'DACH (other)', hamburg: 'Hamburg', baltics: 'Baltics', ireland: 'Ireland', nyc_metro: 'NYC metro', other: 'Other / unclear' };
@@ -14,20 +14,20 @@ window.Site = (function () {
     colour: Object.fromEntries(Object.entries(values).map(([value, [, colour]]) => [value, colour])) });
   const yesNo = (label, yes) => field(label, { yes: [yes, COLOUR.ink], no: ['Does not', COLOUR.grey] });
   const FIELDS = {
-    seniority: field('Seniority', { junior: ['Junior', COLOUR.green], mid: ['Mid', COLOUR.teal], senior: ['Senior', COLOUR.ink], lead: ['Lead', COLOUR.violet], staff: ['Staff', COLOUR.red], manager: ['Manager', COLOUR.amber] }),
-    data_team_maturity: field('Team stage', { early: ['Early stage', COLOUR.red], mid: ['Mid stage', COLOUR.amber], mature: ['Mature', COLOUR.green] }),
-    autonomy_level: field('Who sets direction', { strategic: ['Sets direction', COLOUR.green], mixed: ['Mixed', COLOUR.grey], execution: ['Carries out plans', COLOUR.amber] }),
-    greenfield_vs_fix: field('Build or fix', { greenfield: ['Builds from scratch', COLOUR.green], mixed: ['Mixed', COLOUR.grey], fix_scale: ['Fixes and scales', COLOUR.ink] }),
+    seniority: field('Seniority', { junior: ['Junior', COLOUR.accent], mid: ['Mid', COLOUR.teal], senior: ['Senior', COLOUR.ink], lead: ['Lead', COLOUR.slate], staff: ['Staff', COLOUR.grey], manager: ['Manager', COLOUR.light] }),
+    data_team_maturity: field('Team stage', { early: ['Early stage', COLOUR.accent], mid: ['Mid stage', COLOUR.grey], mature: ['Mature', COLOUR.ink] }),
+    autonomy_level: field('Who sets direction', { strategic: ['Sets direction', COLOUR.accent], mixed: ['Mixed', COLOUR.grey], execution: ['Carries out plans', COLOUR.ink] }),
+    greenfield_vs_fix: field('Build or fix', { greenfield: ['Builds from scratch', COLOUR.accent], mixed: ['Mixed', COLOUR.grey], fix_scale: ['Fixes and scales', COLOUR.ink] }),
     ai_role: field('AI ask', { none: ['No AI ask', COLOUR.grey], ai_user: ['Uses AI tools', COLOUR.teal], ai_enabler: ['Builds for AI', COLOUR.violet] }),
-    work_arrangement: field('Where you work', { remote: ['Remote', COLOUR.green], hybrid: ['Hybrid', COLOUR.ink], onsite: ['Office', COLOUR.red], not_stated: ['Not stated', COLOUR.grey] }),
-    language_gate_type: field('Language', { hard: ['Another language required', COLOUR.red], soft: ['Another language a plus', COLOUR.amber], none: ['None named', COLOUR.grey] }),
-    domain_risk: field('Domain risk', { low: ['Low risk', COLOUR.green], moderate: ['Moderate', COLOUR.amber], high: ['High risk', COLOUR.red] }),
-    velocity_vs_rigour: field('Rigour or speed', { rigour: ['Rigour', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], velocity: ['Speed', COLOUR.red] }),
-    jd_authorship: field('Who wrote the ad', { hiring_manager: ['Hiring manager', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], recruiter: ['Recruiter', COLOUR.red] }),
-    stakeholder_orientation: field('Who the work serves', { finance: ['Finance', COLOUR.red], internal_data: ['Internal data', COLOUR.ink], commercial: ['Commercial', COLOUR.violet], mixed: ['Mixed', COLOUR.grey], product: ['Product', COLOUR.teal] }),
-    testing_framing: field('Testing', { responsibility: ['Owns quality', COLOUR.ink], tool_listed: ['Tool listed', COLOUR.amber], absent: ['Absent', COLOUR.grey] }),
-    loss_aversion_framing: field('Fear framing', { high: ['Compliance / trust fear', COLOUR.red], moderate: ['Operational fear', COLOUR.amber], none: ['No fear signal', COLOUR.green] }),
-    geo_macro: field('Region', { europe: ['Europe', COLOUR.ink], nyc_metro: ['NYC metro', COLOUR.teal], apac: ['APAC', COLOUR.amber], other: ['Elsewhere or remote', COLOUR.grey] }),
+    work_arrangement: field('Where you work', { remote: ['Remote', COLOUR.accent], hybrid: ['Hybrid', COLOUR.ink], onsite: ['Office', COLOUR.teal], not_stated: ['Not stated', COLOUR.grey] }),
+    language_gate_type: field('Language', { hard: ['Another language required', COLOUR.accent], soft: ['Another language a plus', COLOUR.teal], none: ['None named', COLOUR.grey] }),
+    domain_risk: field('Domain risk', { low: ['Low risk', COLOUR.light], moderate: ['Moderate', COLOUR.grey], high: ['High risk', COLOUR.accent] }),
+    velocity_vs_rigour: field('Rigour or speed', { rigour: ['Rigour', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], velocity: ['Speed', COLOUR.accent] }),
+    jd_authorship: field('Who wrote the ad', { hiring_manager: ['Hiring manager', COLOUR.ink], mixed: ['Mixed', COLOUR.grey], recruiter: ['Recruiter', COLOUR.accent] }),
+    stakeholder_orientation: field('Who the work serves', { finance: ['Finance', COLOUR.accent], internal_data: ['Internal data', COLOUR.ink], commercial: ['Commercial', COLOUR.slate], mixed: ['Mixed', COLOUR.grey], product: ['Product', COLOUR.teal] }),
+    testing_framing: field('Testing', { responsibility: ['Owns quality', COLOUR.ink], tool_listed: ['Tool listed', COLOUR.teal], absent: ['Absent', COLOUR.grey] }),
+    loss_aversion_framing: field('Fear framing', { high: ['Compliance / trust fear', COLOUR.accent], moderate: ['Operational fear', COLOUR.teal], none: ['No fear signal', COLOUR.grey] }),
+    geo_macro: field('Region', { europe: ['Europe', COLOUR.ink], nyc_metro: ['NYC metro', COLOUR.teal], apac: ['APAC', COLOUR.violet], other: ['Elsewhere or remote', COLOUR.grey] }),
     dbt_named: field('dbt', { named: ['dbt named', COLOUR.ink], not_named: ['dbt not named', COLOUR.grey] }),
     salary_stated: field('Pay', { stated: ['States the pay', COLOUR.ink], not_stated: ['Not stated', COLOUR.grey] }),
     rt_mentorship: yesNo('Mentoring', 'Lists mentoring'),

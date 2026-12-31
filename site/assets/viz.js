@@ -23,8 +23,8 @@
   };
   const valueOf = (ad, key) => (DERIVED[key] ? DERIVED[key](ad) : ad[key]);
   const DIMENSION = { ...FIELDS,
-    level: field('Level', { junior: ['Junior', COLOUR.green], mid: ['Mid', COLOUR.teal], senior: ['Senior', COLOUR.ink], lead: ['Lead and above', COLOUR.violet] }),
-    stack: field('Stack', { dbt: ['dbt, no Power BI', COLOUR.ink], both: ['dbt and Power BI', COLOUR.teal], pbi: ['Power BI or Fabric, no dbt', COLOUR.amber], neither: ['Neither named', COLOUR.grey] }),
+    level: field('Level', { junior: ['Junior', COLOUR.accent], mid: ['Mid', COLOUR.teal], senior: ['Senior', COLOUR.ink], lead: ['Lead and above', COLOUR.slate] }),
+    stack: field('Stack', { dbt: ['dbt, no Power BI', COLOUR.ink], both: ['dbt and Power BI', COLOUR.teal], pbi: ['Power BI or Fabric, no dbt', COLOUR.violet], neither: ['Neither named', COLOUR.grey] }),
     semantic: field('Semantic layer', { yes: ['Names a semantic layer', COLOUR.accent], no: ['Does not', COLOUR.grey] }),
   };
   const THEMES = [
@@ -362,7 +362,7 @@
           const first = rows.filter(ad => hasDuties(ad) && isFirst(ad)), second = rows.filter(ad => hasDuties(ad) && isSecond(ad));
           const items = THEMES.map(([theme, label]) => ({ label, first: [first.filter(ad => listsTheme(ad, theme)).length, first.length], second: [second.filter(ad => listsTheme(ad, theme)).length, second.length], active: theme === picked, action: ['theme', theme] }))
             .sort((a, b) => (shareOf(b.first) - shareOf(b.second)) - (shareOf(a.first) - shareOf(a.second)));
-          chart = dumbbell(items, { name: `${firstName} (${first.length})`, colour: COLOUR.accent }, { name: `${secondName} (${second.length})`, colour: COLOUR.amber });
+          chart = dumbbell(items, { name: `${firstName} (${first.length})`, colour: COLOUR.accent }, { name: `${secondName} (${second.length})`, colour: COLOUR.ink });
           const most = items[0], least = items[items.length - 1];
           stat = `${firstName} ads list ${lower(most.label)} more often than ${secondName} ads: ${shareOf(most.first)}% against ${shareOf(most.second)}%. The gap runs the other way for ${lower(least.label)}: ${shareOf(least.first)}% against ${shareOf(least.second)}%.`;
           test = tallyLine(chart.held, THEMES.length, `kinds of duty differ beyond chance between the two groups (two-proportion tests, Holm-corrected, n=${first.length + second.length})`);
@@ -521,7 +521,7 @@
       build(rows) {
         const months = monthGroups(rows, 30);
         const series = [{ name: 'Any AI ask', colour: COLOUR.accent, points: months.map(month => [month.items.filter(asksForAi).length, month.items.length]) },
-          { name: 'Builds for AI', colour: COLOUR.violet, points: months.map(month => [month.items.filter(ad => ad.ai_role === 'ai_enabler').length, month.items.length]) }];
+          { name: 'Builds for AI', colour: COLOUR.ink, points: months.map(month => [month.items.filter(ad => ad.ai_role === 'ai_enabler').length, month.items.length]) }];
         const test = chiSquare(months.map(month => [month.items.filter(asksForAi).length, month.items.filter(ad => !asksForAi(ad)).length]));
         const first = series[0].points[0], last = series[0].points[series[0].points.length - 1];
         return {
@@ -661,7 +661,7 @@
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
       build(rows, settings, story) {
         const levels = DIMENSION.level.order.map(level => ({ label: DIMENSION.level.name[level], items: rows.filter(ad => DERIVED.level(ad) === level) }));
-        const palette = story ? [COLOUR.accent, '#5b8def', COLOUR.ink] : [COLOUR.accent, COLOUR.amber, COLOUR.green, COLOUR.violet];   // on the story page the two climbing asks are blue and the flat one is the dark comparison
+        const palette = story ? [COLOUR.accent, '#5b8def', COLOUR.ink] : [COLOUR.accent, COLOUR.ink, COLOUR.teal, COLOUR.slate];   // on the story page the two climbing asks are blue and the flat one is the dark comparison
         const picked = settings.pick.map(key => METRIC_BY_KEY[key]).filter(metric => metric && (!metric.theme || view.themeSets));
         const series = picked.map((metric, i) => ({ name: metric.label, colour: palette[i], points: levels.map(level => measure(level.items, metric)) }));
         const verdicts = series.map(line => {
@@ -746,7 +746,7 @@
         const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior'), mids = rows.filter(ad => DERIVED.level(ad) === 'mid');
         const items = METRICS.filter(metric => !metric.theme || view.themeSets).map(metric => ({ label: metric.label, first: measure(juniors, metric), second: measure(mids, metric) }))
           .sort((a, b) => (shareOf(b.first) - shareOf(b.second)) - (shareOf(a.first) - shareOf(a.second)));
-        const chart = dumbbell(items, { name: `Junior (${juniors.length})`, colour: COLOUR.green }, { name: `Mid (${mids.length})`, colour: COLOUR.teal });
+        const chart = dumbbell(items, { name: `Junior (${juniors.length})`, colour: COLOUR.accent }, { name: `Mid (${mids.length})`, colour: COLOUR.teal });
         const most = items[0], least = items[items.length - 1];
         return {
           stat: `${juniors.length} junior ads against ${formatCount(mids.length)} mid-level ads. Junior ads ask for ${lower(most.label)} more often (${shareOf(most.first)}% against ${shareOf(most.second)}%), and for ${lower(least.label)} less often (${shareOf(least.first)}% against ${shareOf(least.second)}%).`,
