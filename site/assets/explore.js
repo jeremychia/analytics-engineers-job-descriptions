@@ -537,7 +537,7 @@ const shownStep = {};   // tab id → index of the chart it shows
 const unitsOf = panel => [...panel.querySelectorAll(UNIT)];
 const unitTitle = unit => { const heading = unit.querySelector('.rel-question, h3, .card-title'); return heading ? heading.textContent.trim() : 'Chart'; };
 
-function showStep(panel, index, { moved = false } = {}) {
+function showStep(panel, index, { moved = false, scroll = false } = {}) {
   const units = unitsOf(panel);
   if (!units.length) return;
   const at = Math.max(0, Math.min(units.length - 1, index));
@@ -554,14 +554,14 @@ function showStep(panel, index, { moved = false } = {}) {
     if (matchMedia('(max-width: 760px)').matches) nav.open = false;
     units[at].tabIndex = -1;
     units[at].focus({ preventScroll: true });
-    if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: 'start' });
+    if (scroll || nav.getBoundingClientRect().top < 0) nav.scrollIntoView({ block: 'start', behavior: scroll ? Site.scrollBehaviour() : 'auto' });
   }
 }
 function buildSteps() {   // runs after every render, since a filter change rebuilds some charts
   document.querySelectorAll('.theme-panel').forEach(panel => {
     if (!panel.querySelector('.step-nav')) {
       const nav = Object.assign(document.createElement('details'), { className: 'step-nav', open: !matchMedia('(max-width: 760px)').matches });
-      nav.innerHTML = '<summary></summary><ol></ol>';
+      nav.innerHTML = '<summary></summary><ol></ol><p class="key-hint">Press → for the next chart and ← for the one before. At the end of a chart, keep scrolling to move on.</p>';
       panel.querySelector('.theme-intro').after(nav);
       const pager = Object.assign(document.createElement('nav'), { className: 'step-pager' });
       pager.setAttribute('aria-label', 'Next and previous chart');
@@ -571,6 +571,23 @@ function buildSteps() {   // runs after every render, since a filter change rebu
     showStep(panel, shownStep[panel.id] || 0);
   });
 }
+function turnChart(by) {   // the next or previous chart, running on into the next or previous tab
+  const panel = document.querySelector('.theme-panel:not([hidden])');
+  if (!panel) return false;
+  const at = (shownStep[panel.id] || 0) + by, count = unitsOf(panel).length;
+  if (at >= 0 && at < count) { showStep(panel, at, { moved: true, scroll: true }); return true; }
+  const theme = THEMES[THEMES.indexOf(panel.id.replace(/^theme-/, '')) + by];
+  if (!theme) return false;
+  showTheme(theme);
+  const opened = document.getElementById(`theme-${theme}`);
+  showStep(opened, by > 0 ? 0 : unitsOf(opened).length - 1, { moved: true, scroll: true });
+  return true;
+}
+function atChartStart() {   // the list of the tab's charts is in view, so the reader is at the top of this chart
+  const nav = document.querySelector('.theme-panel:not([hidden]) .step-nav');
+  return Boolean(nav) && nav.getBoundingClientRect().top >= 0;
+}
+
 function showStepOf(target) {   // a link to something inside a tab opens the chart that holds it
   const panel = target.closest('.theme-panel');
   if (!panel) return;
@@ -626,6 +643,7 @@ function bindTabs() {
 
 // ── Load: the ads and their duties first, then the quoted lines and evidence, which only some charts show ──
 bindTabs();
+Site.pageTurns({ next: () => turnChart(1), previous: () => turnChart(-1), atStart: atChartStart });
 document.getElementById('filterToggle').addEventListener('click', event => {   // on a phone the filters fold behind this button
   const open = event.currentTarget.getAttribute('aria-expanded') !== 'true';
   event.currentTarget.setAttribute('aria-expanded', String(open));

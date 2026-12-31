@@ -211,11 +211,44 @@ window.Site = (function () {
   document.addEventListener('scroll', hideTip, { passive: true });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') hideTip(); });
 
+  /* ── page turns: Left and Right turn anywhere; Down, Page Down, Space and the wheel turn only once the reader is at the end ── */
+  const OWN_KEYS = 'input, select, textarea, [contenteditable], [role="tablist"], .sv-heatwrap, .company-list';   // places whose arrow keys already do something
+  const reachedEnd = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const scrollBehaviour = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  function pageTurns({ next, previous, atEnd = reachedEnd, atStart }) {
+    let restUntil = 0, lastWheel = 0, armed = false, push = 0;
+    const turn = step => {
+      if (Date.now() < restUntil || !step()) return false;
+      restUntil = Date.now() + 700;
+      return true;
+    };
+    document.addEventListener('keydown', event => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest(OWN_KEYS)) return;
+      const onControl = event.target.closest('button, a, summary');   // Space on a control presses it
+      const down = event.key === 'ArrowDown' || event.key === 'PageDown' || (event.key === ' ' && !event.shiftKey && !onControl);
+      const up = event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey && !onControl);
+      const moved = event.key === 'ArrowRight' ? turn(next) : event.key === 'ArrowLeft' ? turn(previous)
+        : down && atEnd() ? turn(next) : up && atStart() ? turn(previous) : false;
+      if (moved) event.preventDefault();
+    });
+    window.addEventListener('wheel', event => {   // a fresh push past the end turns, but the glide of a scroll that reaches the end does not
+      if (event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      const now = Date.now(), fresh = now - lastWheel > 250, down = event.deltaY > 0;
+      lastWheel = now;
+      if (!(down ? atEnd() : atStart())) { armed = false; push = 0; return; }
+      if (fresh) { armed = true; push = 0; }
+      if (!armed) return;
+      push += Math.abs(event.deltaY);
+      if (push > 240 && turn(down ? next : previous)) { armed = false; push = 0; }
+    }, { passive: true });
+  }
+
   return {
     COLOUR, EUROPE_REGIONS, REGION_NAME, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
     escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, moreLink, tipsHtml, load, loadFailed,
+    pageTurns, scrollBehaviour,
     showTip: (html, x, y) => { fromAttribute = false; showTip(html, x, y); }, hideTip,
   };
 })();
