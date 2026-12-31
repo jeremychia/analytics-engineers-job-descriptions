@@ -40,6 +40,8 @@ window.Panels = (function () {
       const group = Site.regionGroup(d);
       d.geo_macro = group === 'other' ? undefined : group;   // global-remote and unclear ads stay out of the region panels
       d.salary_stated = (d.salary_min && d.salary_max) ? 'stated' : 'not_stated';
+      d.interview_stated = d.interview_stages != null ? 'stated' : 'not_stated';
+      d.ad_language = d.jd_language ? (d.jd_language === 'en' ? 'english' : 'other') : undefined;
       const themes = themeSets && themeSets[d.jd_id];
       if (themes === undefined) return;
       Object.entries(RT_THEME_FIELDS).forEach(([themeName, name]) => { d[name] = themes.includes(themeName) ? 'yes' : 'no'; });
@@ -474,6 +476,42 @@ window.Panels = (function () {
           manager: `${noAiShare}% of ads still ask for no AI at all, while ${dbtSurvey} says 72% of its respondents use AI for coding every day. If AI fluency matters for your role, naming it still stands out. Just don't expect a particular team audience to be what sets the role apart.`,
         },
       },
+      {
+        id: 'null-urgency-pay', expect: 'Expected: an employer in a hurry should state the pay, to fill the role faster',
+        title: 'Urgent ads state the pay more often',
+        takeaway: 'They don\'t. Ads that say the hire is urgent state the pay about as often as the rest.',
+        resultFn: () => `<strong>${grpPct(data,'urgency','urgent','salary_stated','stated')}%</strong> of the ${cnt('urgency','urgent')} ads that say the hire is urgent state a salary range, against <strong>${grpPct(data,'urgency','standard','salary_stated','stated')}%</strong> of the other ads.`,
+        testFn: () => chiBadge(data, 'urgency', 'salary_stated'),
+        apply: {
+          seeker: 'Don\'t read "urgent" as a sign the pay will be stated or open to talks. Ask for the range on the first call, as you would with any ad.',
+          manager: 'Most urgent ads leave the pay out too. If you need to hire fast, stating the range sets your ad apart from the others in a hurry.',
+        },
+      },
+      {
+        id: 'null-authorship-interview', expect: 'Expected: the person who runs the interview should describe it',
+        title: 'Hiring managers describe the interview',
+        takeaway: 'Only a little more often, and few ads do it either way. The gap passes the chance test but stays below this site\'s bar for the strength of a finding.',
+        resultFn: () => `<strong>${grpPct(data,'jd_authorship','hiring_manager','interview_stated','stated')}% / ${grpPct(data,'jd_authorship','mixed','interview_stated','stated')}% / ${grpPct(data,'jd_authorship','recruiter','interview_stated','stated')}%</strong> of ads describe the interview stages when written by the hiring manager / by both / by a recruiter. With this many ads the test can pass p&lt;0.05 while the strength of the link stays small.`,
+        testFn: () => chiBadge(data, 'jd_authorship', 'interview_stated'),
+        apply: {
+          seeker: 'Expect to ask how the interview runs, whoever wrote the ad. Few ads say.',
+          manager: 'Even ads written by hiring managers rarely describe the stages. One line on the process, such as the number of stages and how long they take, sets your ad apart.',
+        },
+      },
+      {
+        id: 'null-language-pay', expect: 'Looked real at first: an example of why every pattern here is checked within groups',
+        title: 'Ads in other languages state the pay less often',
+        takeaway: 'Only because most of them are European, where few ads state the pay. Within Europe, ads in English and ads in other languages state the pay about equally.',
+        resultFn: () => {
+          const europe = data.filter(d => d.geo_macro === 'europe');
+          return `Across all ads, <strong>${grpPct(data,'ad_language','english','salary_stated','stated')}%</strong> of ads in English state a salary range, against <strong>${grpPct(data,'ad_language','other','salary_stated','stated')}%</strong> of ads in other languages. Within Europe it is <strong>${grpPct(europe,'ad_language','english','salary_stated','stated')}%</strong> against <strong>${grpPct(europe,'ad_language','other','salary_stated','stated')}%</strong>. The test below compares European ads only.`;
+        },
+        testFn: () => chiBadge(data.filter(d => d.geo_macro === 'europe'), 'ad_language', 'salary_stated'),
+        apply: {
+          seeker: 'The language of the ad tells you nothing about whether it states the pay. Where you would work does.',
+          manager: 'Writing the ad in the local language doesn\'t make leaving out the pay more normal. Candidates judge it against the other ads in the region.',
+        },
+      },
     ];
     return cards.map(card => Object.assign(card, THEME_OF[card.id]));
   }
@@ -503,6 +541,9 @@ window.Panels = (function () {
     'null-authorship-rigour': { theme: 'signals' },
     'null-maturity-partners': { theme: 'signals' },
     'null-ai-platform': { theme: 'ai' },
+    'null-urgency-pay': { theme: 'unsaid' },
+    'null-authorship-interview': { theme: 'unsaid' },
+    'null-language-pay': { theme: 'unsaid' },
   };
 
   /* ── drawing ── */
