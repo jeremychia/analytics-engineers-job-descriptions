@@ -28,13 +28,6 @@
 .sample-seg { display: flex; align-items: center; padding: 0 0.4rem; font-size: var(--t-xs); font-weight: 600; white-space: nowrap; overflow: hidden; }
 .sample-small { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: var(--t-xs); color: var(--muted); }
 .sample-small i { display: inline-block; width: 10px; height: 10px; margin-right: 0.3rem; border-radius: 2px; vertical-align: -1px; }
-.key-findings-box { margin: 3.5rem 0 0.5rem; }
-.key-findings-box:empty { display: none; }
-.key-findings-head { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
-.key-findings { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.75rem; font-family: var(--font-ui); font-size: var(--t-sm); line-height: 1.45; }
-.key-findings li::marker { color: var(--muted); font-weight: 700; }
-.key-findings a { color: var(--text); text-decoration: underline; text-decoration-color: var(--control-border); text-underline-offset: 3px; }
-.key-findings a:hover { text-decoration-color: var(--accent); }
 .story-figures { max-width: var(--fig); margin: 3rem auto 0; padding: 0 1.5rem; }
 .figures { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1.5rem; border-top: 3px solid var(--text); }
 .figures a { display: flex; flex-direction: column; padding: 1.5rem 0.25rem 1.5rem; color: var(--text); text-decoration: none; height: 100%; }
