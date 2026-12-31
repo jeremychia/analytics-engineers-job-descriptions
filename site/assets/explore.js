@@ -115,38 +115,32 @@ function buildScatter(data) {
 }
 
 // ── Orientation (compact single-dim reference) ──
-function buildOrientation() {
+function buildOrientation() {   // one reading as ranked bars; each bar is a button that lists the ads behind it
   const dataKey = document.getElementById('orientationDim').value;
-  const data = activeData;
-  const { name: labMap, colour: colMap, order } = Site.FIELDS[dataKey];
+  const { name: labMap, order } = Site.FIELDS[dataKey];
   const counts = {};
-  data.forEach(d => { const k = d[dataKey]; if (k) counts[k] = (counts[k]||0)+1; });
-  const keys = order.filter(k => counts[k]);
-  const n = keys.reduce((a,k)=>a+counts[k],0);
-
-  destroyChart('orientation');
-  charts.orientation = new Chart(document.getElementById('orientationChart').getContext('2d'), {
-    type: 'doughnut',
-    data: { labels: keys.map(k=>labMap[k]||k), datasets: [{ data: keys.map(k=>counts[k]), backgroundColor: keys.map(k=>(colMap[k]||'#ccc')+'cc'), borderColor: keys.map(k=>colMap[k]||'#ccc'), borderWidth: 2 }] },
-    options: {
-      responsive: true, maintainAspectRatio: false, cutout: '58%', animation: CHART_ANIM,
-      plugins: { legend: { position:'bottom', labels:{font:{size:10},boxWidth:10,padding:8} }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.raw/n*100)}%)` } } },
-      onClick: (evt, els) => { if (!els.length) return; selectOrientation(dataKey, keys[els[0].index]); },
-    },
-  });
+  activeData.forEach(ad => { const value = ad[dataKey]; if (value) counts[value] = (counts[value] || 0) + 1; });
+  const keys = order.filter(value => counts[value]).sort((a, b) => counts[b] - counts[a]);
+  const n = keys.reduce((sum, value) => sum + counts[value], 0);
+  const top = keys.length ? counts[keys[0]] : 1;
 
   const [low, high] = keys.length ? Site.wilsonRange(counts[keys[0]], n) : [0, 0], moe = Math.round((high - low) / 2);
-  document.getElementById('orientationHeadline').textContent =
-    `${Site.formatCount(n)} ads. The most common answer is ${labMap[keys[0]]||keys[0]}, at ${Math.round(counts[keys[0]]/n*100)}% (give or take ${moe} points, 95% confidence). Click a wedge or a tab to see the ads.`;
-
-  document.getElementById('orientationTabs').innerHTML = keys.map(k => `
-    <button class="drill-toggle" style="text-decoration:none;background:${colMap[k]||'#888'}22;color:var(--text);border:1px solid ${colMap[k]||'#888'};padding:0.3rem 0.7rem;border-radius:var(--r-pill);font-weight:600" data-key="${k}" onclick="selectOrientation('${dataKey}','${k}')">${labMap[k]||k} (${counts[k]})</button>
-  `).join('');
+  document.getElementById('orientationHeadline').textContent = keys.length
+    ? `${Site.formatCount(n)} ads. The most common answer is ${labMap[keys[0]] || keys[0]}, at ${Math.round(counts[keys[0]] / n * 100)}% (give or take ${moe} points, 95% confidence). Pick a bar to see the ads.`
+    : 'No ads under these filters give this reading.';
+  document.getElementById('orientationTabs').innerHTML = keys.map(value => `
+    <button type="button" class="orient-bar" data-key="${value}" aria-pressed="false">
+      <span class="orient-label">${Site.escapeHtml(labMap[value] || value)}</span>
+      <span class="orient-track"><span class="orient-fill" style="width:${(100 * counts[value] / top).toFixed(1)}%"></span></span>
+      <span class="orient-n">${Math.round(100 * counts[value] / n)}%<small>${Site.formatCount(counts[value])} ads</small></span>
+    </button>`).join('');
+  document.querySelectorAll('#orientationTabs .orient-bar').forEach(bar => bar.addEventListener('click', () => selectOrientation(dataKey, bar.dataset.key)));
   if (keys.length) selectOrientation(dataKey, keys[0]);
+  else document.getElementById('orientationList').innerHTML = '';
 }
 
 function selectOrientation(dataKey, key) {
-  document.querySelectorAll('#orientationTabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
+  document.querySelectorAll('#orientationTabs button').forEach(bar => bar.setAttribute('aria-pressed', String(bar.dataset.key === key)));
   const data = activeData.filter(d => d[dataKey] === key);
   const container = document.getElementById('orientationList');
   if (!data.length) { container.innerHTML = '<div class="empty-state">No roles in this segment.</div>'; return; }
