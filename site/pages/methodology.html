@@ -20,7 +20,7 @@
 
 <section class="chapter chapter-wide" id="at-a-glance">
   <h2>At a glance</h2>
-  <div class="funnel" aria-hidden="true">
+  <div class="funnel">
     <div class="funnel-row"><span class="funnel-label">Collected</span><span class="funnel-bar"><span class="funnel-kept" style="width: 100%"></span></span><span class="funnel-n">{% fact n_collected %}</span></div>
     <div class="funnel-row"><span class="funnel-label">Analysed</span><span class="funnel-bar"><span class="funnel-kept" style="width: {% fact width_analysed %}%"></span><span class="funnel-cut" style="width: {% fact width_set_aside %}%"></span></span><span class="funnel-n">{% fact n_ads %}<small>{% fact n_set_aside %} set aside, at most {% fact employer_cap %} per employer</small></span></div>
     <div class="funnel-row funnel-last"><span class="funnel-label">Duties read</span><span class="funnel-bar"><span class="funnel-kept" style="width: {% fact width_with_duties %}%"></span><span class="funnel-cut" style="width: {% fact width_without_duties %}%"></span></span><span class="funnel-n">{% fact n_with_duties %}<small>{% fact n_without_duties %} had no list of duties</small></span></div>
@@ -28,12 +28,8 @@
   <p class="funnel-note">Few ads drop out on the way. Charts about duties count the {% fact n_with_duties %} ads whose duties were read. The rest count all {% fact n_ads %}.</p>
   <table class="facts">
     <tbody>
-      <tr><th scope="row">Ads collected</th><td>{% fact n_collected %}</td></tr>
-      <tr><th scope="row">Ads analysed</th><td>{% fact n_ads %}</td></tr>
-      <tr><th scope="row">Set aside</th><td>{% fact n_set_aside %}, to keep at most {% fact employer_cap %} ads per employer</td></tr>
       <tr><th scope="row">Employers</th><td>{% fact n_employers %}</td></tr>
       <tr><th scope="row">Saved</th><td>{% fact first_saved %} to {% fact last_saved %}</td></tr>
-      <tr><th scope="row">Ads with a list of duties read</th><td>{% fact n_with_duties %}</td></tr>
       <tr><th scope="row">Duty lines read</th><td>{% fact n_bullets %}</td></tr>
     </tbody>
   </table>
