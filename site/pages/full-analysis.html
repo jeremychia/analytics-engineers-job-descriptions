@@ -26,7 +26,8 @@
       <button type="button" class="theme-tab" role="tab" data-theme="explore" id="tab-explore" aria-controls="theme-explore" aria-selected="false" tabindex="-1">Dig in</button>
     </div>
     <div class="filters">
-      <label>Roles
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterRole filterPlace">Filters<span id="filterOn"></span></button>
+      <label id="filterRole">Roles
         <select id="filterRoleType">
           <option value="all">All roles</option>
           <option value="analytics_engineering_bi">AE / BI only</option>
@@ -34,7 +35,7 @@
           <option value="team_lead">Team lead</option>
         </select>
       </label>
-      <label>Region <select id="filterRegion"><option value="all">All regions</option></select></label>
+      <label id="filterPlace">Region <select id="filterRegion"><option value="all">All regions</option></select></label>
       <span class="count-pill" id="countBadge" aria-live="polite" aria-atomic="true"></span>
     </div>
   </div>

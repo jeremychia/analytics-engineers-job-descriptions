@@ -531,6 +531,8 @@ function render() {
   const role = document.getElementById('filterRoleType').value, region = document.getElementById('filterRegion').value;
   activeData = ALL_DATA.filter(d => (role === 'all' || d.role_type === role) && inRegion(d, region));
   document.getElementById('countBadge').innerHTML = `<strong>${Site.formatCount(activeData.length)}</strong> of ${Site.formatCount(ALL_DATA.length)} ads`;
+  const on = (role !== 'all') + (region !== 'all');
+  document.getElementById('filterOn').textContent = on ? ` · ${on} on` : '';   // the folded filters on a phone still say when they narrow the ads
   document.getElementById('smallFilter').hidden = activeData.length >= 30;
   buildStats(activeData);
   buildPanels(activeData);
@@ -590,6 +592,11 @@ function bindTabs() {
 
 // ── Load: the ads and their duties first, then the quoted lines and evidence, which only some charts show ──
 bindTabs();
+document.getElementById('filterToggle').addEventListener('click', event => {   // on a phone the filters fold behind this button
+  const open = event.currentTarget.getAttribute('aria-expanded') !== 'true';
+  event.currentTarget.setAttribute('aria-expanded', String(open));
+  document.querySelector('.toolbar').classList.toggle('filters-open', open);
+});
 Site.load(['ads', 'themes']).then(([ads, themes]) => {
   ALL_DATA = Panels.prepare(ads, themes);
   buildRegionOptions();
