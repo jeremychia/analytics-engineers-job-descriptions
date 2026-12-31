@@ -343,6 +343,25 @@ function applyRegionFilter() {
   buildManagerHygiene();
 }
 
+// ── one audience at a time: the switch shows the job seekers' half or the hiring managers' half, and the address remembers which ──
+(function audienceSwitch() {
+  const sections = ['check', 'write'].map(id => document.getElementById(id));
+  const links = [...document.querySelectorAll('.audience-switch a')];
+  const show = () => {
+    const hash = location.hash.slice(1), target = hash && document.getElementById(hash);
+    const shown = sections.find(section => target && section.contains(target)) || sections[0];
+    sections.forEach(section => { section.hidden = section !== shown; });
+    links.forEach(link => { if (link.hash === `#${shown.id}`) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); });
+  };
+  links.forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    history.replaceState(null, '', link.hash);
+    show();
+  }));
+  window.addEventListener('hashchange', show);
+  show();
+})();
+
 Site.load(['ads']).then(([ads]) => {
   ALL_DATA = ads;
   DATA = ads;

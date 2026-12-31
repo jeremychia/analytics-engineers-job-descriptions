@@ -56,3 +56,9 @@
 .assess-result b { color: var(--text); }
 .assess-result .find { display: block; font-size: var(--t-xs); color: var(--muted); margin-top: 0.6rem; }
 .assess-result .find a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+
+/* the switch between the two halves of the page */
+.audience-switch { display: inline-flex; gap: 0; margin-top: 0.5rem; border: 1px solid var(--control-border); border-radius: var(--r-pill); padding: 3px; }
+.audience-switch a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 1.1rem; border-radius: var(--r-pill); color: var(--text); font-weight: 600; text-decoration: none; }
+.audience-switch a:hover { background: var(--surface); }
+.audience-switch a[aria-current="true"] { background: var(--accent); color: #fff; }
