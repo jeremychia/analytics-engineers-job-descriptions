@@ -849,13 +849,18 @@
       table: { head: ['', 'Share', 'Count'], rows: parts.map(part => [part.label, `${percent(part.count, total)}%`, `${part.count} of ${total}`]) },
     };
   }
-  function numbersTable(table) {
+  function csvLink(table, name) {   // the same rows as the table, as a file a reader can open in a spreadsheet
+    const cell = value => `"${String(value).replace(/"/g, '""')}"`;
+    const csv = [table.head, ...table.rows].map(row => row.map(cell).join(',')).join('\r\n');
+    return `<a class="sv-csv" download="${name}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(csv)}">Download these numbers (CSV)</a>`;
+  }
+  function numbersTable(table, name) {
     if (!table) return '';
     const head = table.head.map(cell => (cell ? `<th scope="col">${escapeHtml(cell)}</th>` : '<td></td>')).join('');
     const body = table.rows.map(row => `<tr>${row.map((cell, i) => (i ? `<td>${escapeHtml(cell)}</td>` : `<th scope="row">${escapeHtml(cell)}</th>`)).join('')}</tr>`).join('');
-    return `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Table of the numbers, scrolls sideways"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    return `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Table of the numbers, scrolls sideways"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` + (name ? csvLink(table, name) : '');
   }
-  const numbersHtml = table => (table ? `<details class="rel-details" data-keep="numbers"><summary>Show the numbers</summary><div class="rel-details-body">${numbersTable(table)}</div></details>` : '');
+  const numbersHtml = (table, name) => (table ? `<details class="rel-details" data-keep="numbers"><summary>Show the numbers</summary><div class="rel-details-body">${numbersTable(table, name)}</div></details>` : '');
   const settingsFor = card => view.settings[card.id]
     || (view.settings[card.id] = Object.fromEntries((card.controls || []).map(control => [control.key, Array.isArray(control.initial) ? control.initial.slice() : control.initial])));
   function renderCard(step, card, story) {
@@ -865,12 +870,12 @@
     const rows = view.rows(), out = card.build(rows, settings, story);
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
+      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id),
         source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
       panel.innerHTML = panelContent({ tag: escapeHtml(card.tag), question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
-        tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || '') + numbersHtml(out.chart.table) });
+        tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || '') + numbersHtml(out.chart.table, card.id) });
     }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });
     if (focused && focused.control) {

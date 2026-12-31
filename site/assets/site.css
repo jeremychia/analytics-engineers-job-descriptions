@@ -117,6 +117,7 @@ details.rel-details[open] summary::before { transform: rotate(90deg); }
 details.rel-details summary:hover { color: var(--text); }
 .rel-details-body { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
 .rel-read .rel-details-body > p + p { margin-top: 0.9rem; }
+.sv-csv { display: inline-block; margin-top: 0.75rem; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600; color: var(--accent); }
 .rel-read a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 
 /* a 100% bar per group, split by one field's values (Site.stackedBars) */
