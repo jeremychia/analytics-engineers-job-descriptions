@@ -3,7 +3,6 @@
 <head>
 {% include head %}
 <link rel="stylesheet" href="{% asset assets/explore.css %}">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body class="page-data">
 {% include masthead %}
@@ -163,7 +162,7 @@
     <h3>Build your own cross-tab</h3>
     <div class="card">
       <div class="card-title" id="scatterTitle">Partner teams named, against domain risk</div>
-      <p class="card-sub">One dot per ad. Top right means many partner teams and high stakes. Hover a dot for the words that placed it.</p>
+      <p class="card-sub">One square per ad, stacked by column. The top right holds many partner teams and high stakes. Hover a square for the words that placed it.</p>
       <div class="scatter-controls">
         <div class="ctrl-group">
           <label for="xAxis">Across</label>
@@ -189,7 +188,7 @@
           </select>
         </div>
       </div>
-      <div class="scatter-wrap"><canvas id="scatterChart" role="img" aria-label="Scatter chart: one dot per ad, domain risk against the chosen axis." aria-describedby="scatterSummary"></canvas>
+      <div class="scatter-wrap"><div class="unit-grid" id="scatterChart" role="img" aria-label="One square per ad, by domain risk and the chosen measure." aria-describedby="scatterSummary"></div>
         <p class="sr-only" id="scatterSummary"></p></div>
       <div id="scatterLegend"></div>
     </div>

@@ -1,14 +1,7 @@
 /* The data page: every chart and test, one theme per tab, under a role and a region filter.
    Cards come from viz.js and panels from panels.js; this file draws the tool, salary, duty-pair, explorer and lookup charts, and runs the tabs. */
-if (window.Chart) {
-  Chart.defaults.font.family = getComputedStyle(document.documentElement).getPropertyValue('--font-ui');
-  Chart.defaults.color = '#586070';
-  Chart.defaults.borderColor = '#e5e5e1';
-}
-const CHART_ANIM = matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 250 };
 let ALL_DATA = [], activeData = [];
-let charts = {}, sortedTools = [];
-function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+let sortedTools = [];
 
 const KEYWORDS = {
   velocity_vs_rigour: { rigour: ['TDD','CI/CD','production-grade','mocking','performance profiling','compliance','audit','meticulous','controlled','test coverage','regression','quality gate'], velocity: ['move fast','bias for action','agile','iterate','pragmatic','ship','fast-paced','rapid'] },
@@ -26,10 +19,6 @@ function highlightKeywords(text, dataKey, segmentKey) {
   const regex = new RegExp(`(${sorted.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
   return text.replace(regex, '<mark class="kw-highlight">$1</mark>');
 }
-
-Chart.defaults.color = '#586070';
-Chart.defaults.borderColor = '#e5e5e1';
-function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
 
 // ── Stats strip ──
 function buildStats(data) {
@@ -52,66 +41,69 @@ function buildStats(data) {
   ].map(s => `<div class="stat-cell"><div class="stat-num">${s.num}</div><div class="stat-label">${s.label}</div></div>`).join('');
 }
 
-// ── Scatter (explorer) ──
+// ── Explorer: one square per ad in a grid of domain risk against the chosen measure ──
+const RISK_TIERS = [['high', 'High risk'], ['moderate', 'Moderate'], ['low', 'Low risk']];
+let explorerAds = [];
+
+function explorerColumn(ad, xKey) {   // the column an ad falls in, or null when it has no value
+  if (xKey === 'salary_mid') {
+    if (!(ad.salary_min && ad.salary_max && ad.salary_currency === 'EUR' && ad.salary_period === 'annual')) return null;
+    const midpoint = (parseFloat(ad.salary_min) + parseFloat(ad.salary_max)) / 2;
+    return Math.min(Math.max(Math.floor(midpoint / 20000), 2), 7);   // steps of €20k, from under €60k to €140k and over
+  }
+  const width = parseFloat(ad.collaboration_width);
+  return Number.isFinite(width) ? Math.min(width, 8) : null;   // 8 means eight or more
+}
+
+function explorerColumnName(column, xKey) {
+  if (xKey === 'salary_mid') return column === 2 ? 'under €60k' : column === 7 ? '€140k+' : `€${column * 20}k`;
+  return column === 8 ? '8+' : String(column);
+}
+
 function buildScatter(data) {
-  const xKey   = document.getElementById('xAxis').value;
+  const xKey = document.getElementById('xAxis').value;
   const colKey = document.getElementById('colourBy').value;
-  const { colour: colMap, name: labMap } = Site.FIELDS[colKey];
-  const riskY  = { high: 3, moderate: 2, low: 1 };
-  const groups = {};
-  data.forEach(d => {
-    const xVal = xKey === 'salary_mid'
-      ? (d.salary_min && d.salary_max && d.salary_currency === 'EUR' && d.salary_period === 'annual' ? (parseFloat(d.salary_min)+parseFloat(d.salary_max))/2 : null)
-      : parseFloat(d.collaboration_width) || null;
-    if (xVal === null || !riskY[d.domain_risk]) return;
-    const cat = d[colKey] || 'unknown';
-    if (!groups[cat]) groups[cat] = [];
-    groups[cat].push({ x: xVal, y: riskY[d.domain_risk]+(Math.random()-0.5)*0.16, record: d });
-  });
-  const datasets = Object.entries(groups).map(([cat, pts]) => ({
-    label: labMap[cat]||cat, data: pts,
-    backgroundColor: (colMap[cat]||'#aaa')+'bb',
-    borderColor: colMap[cat]||'#888',
-    borderWidth: 1.5, pointRadius: 8, pointHoverRadius: 11,
-  }));
-  const tierName = { 3: 'high risk', 2: 'moderate risk', 1: 'low risk' };
-  const tierCounts = {};
-  Object.entries(groups).forEach(([cat, pts]) => pts.forEach(pt => {
-    const tier = Math.round(pt.y);
-    tierCounts[tier] = tierCounts[tier] || {};
-    tierCounts[tier][labMap[cat] || cat] = (tierCounts[tier][labMap[cat] || cat] || 0) + 1;
-  }));
-  document.getElementById('scatterSummary').textContent = `${Object.values(groups).reduce((a, b) => a + b.length, 0)} roles plotted. ` +
-    [3, 2, 1].filter(t => tierCounts[t]).map(t => `${tierName[t]}: ${Object.entries(tierCounts[t]).map(([k, v]) => `${v} ${k}`).join(', ')}`).join('. ') + '.';
-  destroyChart('scatter');
-  charts.scatter = new Chart(document.getElementById('scatterChart').getContext('2d'), {
-    type: 'scatter', data: { datasets },
-    options: {
-      responsive: true, maintainAspectRatio: false, animation: CHART_ANIM,
-      plugins: { legend: { display: false }, tooltip: { enabled: false } },
-      scales: {
-        x: { title: { display: true, text: xKey==='salary_mid' ? 'Salary midpoint (EUR, annual only)' : 'Partner teams named', font:{size:11} }, grid:{color:'#f0f0ed'}, ticks:{font:{size:10}} },
-        y: { min:0.5, max:3.5, ticks:{stepSize:1, callback:v=>({1:'Low risk',2:'Moderate',3:'High risk'}[v]||''), font:{size:10}}, grid:{color:'#f0f0ed'} },
-      },
-      onHover: (e,els) => { e.native.target.style.cursor = els.length?'pointer':'default'; },
-    },
-  });
-  const canvas = document.getElementById('scatterChart');
-  canvas.onmousemove = e => {
-    const pts = charts.scatter.getElementsAtEventForMode(e,'nearest',{intersect:true},false);
-    if (!pts.length) { Site.hideTip(); return; }
-    const rec = charts.scatter.data.datasets[pts[0].datasetIndex].data[pts[0].index].record;
-    const ev  = rec.evidence || {};
-    Site.showTip(`
-      <div class="tt-company">${Site.escapeHtml(rec.company)}</div>
-      <div class="tt-role">${Site.escapeHtml(rec.role)}</div>
-      <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.FIELDS.seniority.name[rec.seniority]||rec.seniority||'—'}</div></div>
-      <div class="tt-field"><div class="tt-label">Autonomy</div><div class="tt-quote">${Site.FIELDS.autonomy_level.name[rec.autonomy_level]||rec.autonomy_level||'—'}</div></div>
-      <div class="tt-field"><div class="tt-label">Domain risk</div><div class="tt-quote">${Site.escapeHtml(ev.domain_risk||'—')}</div></div>
-      <div class="tt-field"><div class="tt-label">Rigour signal</div><div class="tt-quote">${Site.escapeHtml(ev.velocity_vs_rigour||'—')}</div></div>`, e.clientX, e.clientY);
+  const { colour: colMap, name: labMap, order } = Site.FIELDS[colKey];
+  const rank = value => { const position = order.indexOf(value); return position < 0 ? order.length : position; };
+  const placed = data
+    .map(ad => ({ ad, column: explorerColumn(ad, xKey) }))
+    .filter(entry => entry.column !== null && RISK_TIERS.some(([tier]) => tier === entry.ad.domain_risk));
+  const columns = xKey === 'salary_mid' ? [2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  explorerAds = [];
+  const cell = (tier, column) => {
+    const ads = placed.filter(entry => entry.ad.domain_risk === tier && entry.column === column).map(entry => entry.ad)
+      .sort((a, b) => rank(a[colKey]) - rank(b[colKey]));
+    const squares = ads.map(ad => { explorerAds.push(ad); return `<i data-ad="${explorerAds.length - 1}" style="background:${colMap[ad[colKey]] || Site.COLOUR.light}"></i>`; }).join('');
+    return `<div class="unit-cell"><span class="unit-n">${ads.length || ''}</span><div class="unit-squares">${squares}</div></div>`;
   };
-  canvas.onmouseleave = Site.hideTip;
-  document.getElementById('scatterLegend').innerHTML = Site.legend(datasets.map(ds => [ds.label, ds.backgroundColor]));
+  document.getElementById('scatterTitle').textContent = `${xKey === 'salary_mid' ? 'Salary midpoint' : 'Partner teams named'}, against domain risk`;
+  const grid = document.getElementById('scatterChart');
+  grid.style.setProperty('--columns', columns.length);
+  grid.innerHTML = RISK_TIERS.map(([tier, label]) => `<div class="unit-row-label">${label}</div>${columns.map(column => cell(tier, column)).join('')}`).join('')
+    + `<div></div>${columns.map(column => `<div class="unit-x">${explorerColumnName(column, xKey)}</div>`).join('')}`
+    + `<div></div><div class="unit-axis-title" style="grid-column: span ${columns.length}">${xKey === 'salary_mid' ? 'Salary midpoint, euros a year' : 'Partner teams named'}</div>`;
+
+  const tierCounts = RISK_TIERS.map(([tier, label]) => {
+    const inTier = placed.filter(entry => entry.ad.domain_risk === tier);
+    const byValue = order.map(value => [labMap[value] || value, inTier.filter(entry => entry.ad[colKey] === value).length]).filter(([, count]) => count);
+    return inTier.length ? `${label.toLowerCase()}: ${byValue.map(([name, count]) => `${count} ${name}`).join(', ')}` : '';
+  }).filter(Boolean);
+  document.getElementById('scatterSummary').textContent = `${Site.formatCount(placed.length)} ads placed. ${tierCounts.join('. ')}.`;
+  const shown = order.filter(value => placed.some(entry => entry.ad[colKey] === value));
+  document.getElementById('scatterLegend').innerHTML = Site.legend(shown.map(value => [labMap[value] || value, colMap[value] || Site.COLOUR.light]));
+}
+
+function explorerTip(event) {   // the words that placed the ad under the pointer
+  const square = event.target.closest('[data-ad]');
+  if (!square) { Site.hideTip(); return; }
+  const ad = explorerAds[square.dataset.ad], evidence = ad.evidence || {};
+  Site.showTip(`
+    <div class="tt-company">${Site.escapeHtml(ad.company)}</div>
+    <div class="tt-role">${Site.escapeHtml(ad.role)}</div>
+    <div class="tt-field"><div class="tt-label">Seniority</div><div class="tt-quote">${Site.escapeHtml(Site.FIELDS.seniority.name[ad.seniority] || ad.seniority || '—')}</div></div>
+    <div class="tt-field"><div class="tt-label">Autonomy</div><div class="tt-quote">${Site.escapeHtml(Site.FIELDS.autonomy_level.name[ad.autonomy_level] || ad.autonomy_level || '—')}</div></div>
+    <div class="tt-field"><div class="tt-label">Domain risk</div><div class="tt-quote">${Site.escapeHtml(evidence.domain_risk || '—')}</div></div>
+    <div class="tt-field"><div class="tt-label">Rigour signal</div><div class="tt-quote">${Site.escapeHtml(evidence.velocity_vs_rigour || '—')}</div></div>`, event.clientX, event.clientY);
 }
 
 // ── Orientation (compact single-dim reference) ──
@@ -597,6 +589,8 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
   document.getElementById('filterRegion').addEventListener('change', render);
   document.getElementById('xAxis').addEventListener('change', () => buildScatter(activeData));
   document.getElementById('colourBy').addEventListener('change', () => buildScatter(activeData));
+  document.getElementById('scatterChart').addEventListener('mousemove', explorerTip);
+  document.getElementById('scatterChart').addEventListener('mouseleave', Site.hideTip);
   document.getElementById('orientationDim').addEventListener('change', buildOrientation);
   render();
   JDViz.init({ rows: () => activeData, themes });

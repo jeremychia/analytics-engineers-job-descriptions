@@ -50,7 +50,17 @@
 .ctrl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; min-width: 0; max-width: 100%; }
 .ctrl-group label { font-size: var(--t-xs); color: var(--muted); }
 .ctrl-group select { font-size: var(--t-xs); background: var(--surface2); color: var(--text); border: 1px solid var(--control-border); border-radius: var(--r-sm); padding: 0.25rem 0.5rem; max-width: 100%; min-height: 24px; }
-.scatter-wrap { position: relative; height: 380px; }
+.scatter-wrap { position: relative; margin-top: 1.5rem; }
+/* the explorer: one square per ad, so no two ads hide each other */
+.unit-grid { display: grid; grid-template-columns: 5rem repeat(var(--columns), minmax(0, 1fr)); column-gap: 0.4rem; }
+.unit-row-label { align-self: end; padding: 0 0.5rem 0.25rem 0; font-size: var(--t-xs); font-weight: 600; text-align: right; }
+.unit-cell { display: flex; flex-direction: column; justify-content: flex-end; min-height: 3rem; padding: 0.75rem 0 0.25rem; border-bottom: 1px solid var(--border); }
+.unit-squares { display: flex; flex-wrap: wrap-reverse; gap: 1px; }
+.unit-squares i { width: 6px; height: 6px; border-radius: 1px; }
+.unit-n { font-size: 0.7rem; color: var(--muted); line-height: 1.2; margin-bottom: 0.2rem; }
+.unit-x { padding-top: 0.4rem; font-size: var(--t-xs); color: var(--muted); text-align: center; }
+.unit-axis-title { padding-top: 0.25rem; font-size: var(--t-xs); color: var(--muted); text-align: center; }
+@media (max-width: 600px) { .unit-grid { grid-template-columns: 3.75rem repeat(var(--columns), minmax(0, 1fr)); column-gap: 0.2rem; } .unit-squares i { width: 4px; height: 4px; } .unit-x { font-size: 0.7rem; } }
 
 /* company drill panel, shared */
 .company-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; max-height: 340px; overflow-y: auto; padding-right: 0.4rem; }
