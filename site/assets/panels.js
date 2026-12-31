@@ -178,7 +178,6 @@ window.Panels = (function () {
       },
       {
         id: 'rel-domain-stakeholder', rowKey: 'domain_risk', colKey: 'stakeholder_orientation',
-        pair: () => [['High-risk ads', grpPct(data,'domain_risk','high','stakeholder_orientation','finance')], ['Moderate-risk ads', grpPct(data,'domain_risk','moderate','stakeholder_orientation','finance')]],
         headline: () => `${grpPct(data,'domain_risk','high','stakeholder_orientation','finance')}% of high-risk ads serve finance, against ${grpPct(data,'domain_risk','moderate','stakeholder_orientation','finance')}% of moderate-risk ads. In ads, "high stakes" mostly means finance.`,
         tag: 'Domain risk and who the work serves',
         takeaway: `"High stakes" in an ad mostly means finance. ${grpPct(data,'stakeholder_orientation','finance','domain_risk','high')}% of finance-facing ads are high-risk, against ${grpPct(data,'stakeholder_orientation','product','domain_risk','high')}% of product-facing ones.`,
@@ -228,7 +227,6 @@ window.Panels = (function () {
       },
       {
         id: 'rel-authorship-autonomy', rowKey: 'jd_authorship', colKey: 'autonomy_level',
-        pair: () => [['Written by the hiring manager', grpPct(data,'jd_authorship','hiring_manager','autonomy_level','strategic')], ["From a recruiter's template", grpPct(data,'jd_authorship','recruiter','autonomy_level','strategic')]],
         headline: () => `${grpPct(data,'jd_authorship','hiring_manager','autonomy_level','strategic')}% of ads written by the hiring manager ask you to set direction, against ${grpPct(data,'jd_authorship','recruiter','autonomy_level','strategic')}% of ads from a recruiter's template.`,
         tag: 'Who wrote the ad, and who sets direction',
         takeaway: 'An ad from a recruiter\'s template doesn\'t just leave out tools. It also undersells how much say the role has.',

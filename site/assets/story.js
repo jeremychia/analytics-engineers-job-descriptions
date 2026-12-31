@@ -30,11 +30,6 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
   const panels = Object.fromEntries(Panels.relationships(ads).map(panel => [panel.id, panel]));
   const source = `Source: ${Site.formatCount(ads.length)} job ads saved ${JDViz.savedSpan(ads)}.`;
   document.querySelectorAll('[data-panel]').forEach(slot => { slot.innerHTML = Panels.renderStory(panels[slot.dataset.panel], ads, source); });
-  document.querySelectorAll('[data-takeaway]').forEach(link => {
-    const panel = panels[link.dataset.takeaway];
-    link.innerHTML = panel.headline ? panel.headline() : panel.takeaway;
-    if (panel.pair) link.insertAdjacentHTML('afterend', `<div class="also-pair" aria-hidden="true">${panel.pair().map(([label, share], i) => `<div class="also-row${i ? '' : ' also-lead'}"><span>${Site.escapeHtml(label)}</span><i><b style="width:${share}%"></b></i><em>${share}%</em></div>`).join('')}</div>`);   // the sentence above carries both numbers, so the bars are hidden from screen readers
-  });
   const linked = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));   // a link to one chart lands on it once the charts exist
   if (linked) linked.scrollIntoView();
 }).catch(error => Site.loadFailed(document.getElementById('main'), error));
