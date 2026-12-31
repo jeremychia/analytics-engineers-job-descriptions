@@ -46,13 +46,13 @@
 .chapter-intro { padding-top: 3.5rem; }
 .chapter > h2 { font-size: clamp(1.5rem, 3.4vw, 2.05rem); line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
 .chapter > p { font-size: 1.0625rem; line-height: 1.75; margin-bottom: 1.4rem; }
-.ad-quote { margin: 2.5rem 0 2.75rem; padding-left: 1.25rem; border-left: 2px solid var(--text); }
-.ad-quote p { font-family: var(--font-text); font-size: var(--t-lg); line-height: 1.4; color: var(--text); }
+.ad-quote { margin: 2.5rem 0 2.75rem; padding-left: 1.25rem; border-left: 2px solid var(--text); max-width: 34rem; }
+.ad-quote p { font-family: var(--font-text); font-size: var(--t-md); line-height: 1.45; color: var(--text); }
 .ad-quote cite { display: block; margin-top: 0.4rem; font-family: var(--font-ui); font-size: var(--t-xs); font-style: normal; color: var(--muted); }
 .chapter > .ad-quote-label { margin: 2.5rem 0 0.75rem; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; color: var(--muted); }
+.ad-quote-label + .ad-quote { margin-top: 0; }
 .ad-quote-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 0 2.5rem; margin: 0 0 2.75rem; }
-.ad-quote-pair .ad-quote { margin: 0 0 1.5rem; }
-.ad-quote-pair .ad-quote p { font-size: var(--t-md); }
+.ad-quote-pair .ad-quote { margin: 0 0 1.5rem; max-width: none; }
 .chapter-num { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--accent); color: #fff; font-size: var(--t-xs); letter-spacing: 0; }
 .chapter [data-cards], .chapter [data-panel] { margin: 3rem calc((var(--col) - var(--fig)) / 2) 0; }
 .chapter [data-cards] + [data-cards], .chapter [data-cards] + [data-panel], .chapter [data-panel] + [data-cards] { margin-top: 4.5rem; }
