@@ -37,7 +37,7 @@
 /* numeric-by-category bar (e.g. median collaboration width per group) */
 .numbar-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.85rem; }
 .numbar-label { width: 150px; flex-shrink: 0; font-size: var(--t-xs); color: var(--text); font-weight: 600; text-align: right; }
-.numbar-track { flex: 1; background: var(--surface2); border-radius: var(--r-sm); height: 22px; position: relative; }
+.numbar-track { flex: 1; height: 22px; position: relative; }
 .numbar-fill { height: 100%; border-radius: var(--r-sm); background: var(--bar); display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; }
 .numbar-fill-val { font-size: var(--t-xs); font-weight: 700; color: #fff; }
 .numbar-n { width: 52px; flex-shrink: 0; font-size: var(--t-xs); color: var(--muted); }
@@ -67,7 +67,7 @@
 .tool-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; min-height: 24px; cursor: pointer; width: 100%; padding: 0; border: none; background: none; font: inherit; color: inherit; text-align: left; }
 .tool-row-label, .tool-row-track, .tool-row-fill, .tool-row-n { display: block; }
 .tool-row-label { width: 118px; flex-shrink: 0; font-size: var(--t-xs); color: var(--text); text-align: right; }
-.tool-row-track { flex: 1; background: var(--surface2); border-radius: var(--r-sm); height: 20px; }
+.tool-row-track { flex: 1; height: 20px; }
 .tool-row-fill { height: 100%; border-radius: var(--r-sm); min-width: 2px; transition: opacity 0.1s; }
 .tool-row:hover .tool-row-fill { opacity: 0.8; }
 .tool-row-n { width: 34px; flex-shrink: 0; font-size: var(--t-xs); font-weight: 700; color: var(--text); }
