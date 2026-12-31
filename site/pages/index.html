@@ -114,6 +114,11 @@
   </div>
 </section>
 
+<section class="chapter share-section" id="share" aria-labelledby="share-head">
+  <h2 id="share-head">Share a finding</h2>
+  <p class="share-lead">Pick a figure and a size. The picture carries its source and a link back to the chapter behind it.</p>
+  <div data-share data-site-url="{% fact site_url %}"></div>
+</section>
 </main>
 
 {% include footer %}
@@ -121,6 +126,7 @@
 <script src="{% asset assets/site.js %}"></script>
 <script src="{% asset assets/panels.js %}"></script>
 <script src="{% asset assets/viz.js %}"></script>
+<script src="{% asset assets/share.js %}"></script>
 <script src="{% asset assets/story.js %}"></script>
 </body>
 </html>

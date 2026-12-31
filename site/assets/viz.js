@@ -818,11 +818,12 @@
   /* ── the headline figures: one live number per finding the story leads with ── */
   function figures(rows) {
     const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior').length, seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
-    return [
-      { value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words and spellings are tidied', link: '#job' },
-      { value: `${percent(rows.filter(asksForAi).length, rows.length)}%`, label: 'of ads ask for AI in some form', link: '#ai' },
-      { value: `${percent(rows.filter(statesPay).length, rows.length)}%`, label: 'of ads state the pay', link: '#unsaid' },
-      { value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', label: 'senior ads for every junior ad', link: '#door' },
+    const ai = rows.filter(asksForAi).length, pay = rows.filter(statesPay).length;
+    return [   // share and ratio feed the shareable picture: a square per percent, or one square per ad in the ratio
+      { key: 'titles', value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words and spellings are tidied', link: '#job' },
+      { key: 'ai', value: `${percent(ai, rows.length)}%`, share: percent(ai, rows.length), label: 'of ads ask for AI in some form', link: '#ai' },
+      { key: 'pay', value: `${percent(pay, rows.length)}%`, share: percent(pay, rows.length), label: 'of ads state the pay', link: '#unsaid' },
+      { key: 'juniors', value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', ratio: juniors ? Math.round(seniorPlus / juniors) : null, label: 'senior ads for every junior ad', link: '#door' },
     ];
   }
   function savedSpan(rows) {   // "April to November 2026", from the dates the ads were saved
@@ -951,6 +952,7 @@
     },
     setQuotes(quotes) { view.bulletsByTheme = quotes || {}; JDViz.refresh(); },
     savedSpan: rows => savedSpan(rows),
+    figures: () => figures(view.rows()),
     themeName: theme => THEME_NAME[theme] || theme,   // the plain name every chart uses for a duty
     refresh() {
       if (!view.ready) return;
