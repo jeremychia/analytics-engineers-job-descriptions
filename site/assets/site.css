@@ -225,7 +225,7 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-plabel em { display: block; font-style: italic; color: var(--muted); }
 .sv-paxis .sv-ptrack { height: 14px; }
 .sv-paxis span { position: absolute; transform: translateX(-50%); font-family: var(--font-ui); font-size: 11px; color: var(--muted); }
-.sv-paxis span:last-child { transform: translateX(-100%); }
+.sv-paxis .sv-pend { transform: translateX(-100%); }
 .sv-dgap { font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); text-align: right; }
 .sv-dplot .sv-dot { background: var(--control-border); }
 .sv-dplot .sv-dleftover { border-top: 1px solid var(--border); padding-top: 0.4rem; margin-top: 0.3rem; }

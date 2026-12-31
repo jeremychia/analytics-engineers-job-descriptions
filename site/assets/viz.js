@@ -584,14 +584,14 @@
         const few = group => group.items.length < 10;   // a median of a handful of ads moves with one ad, so it is drawn and worded as a hint
         const rising = panels.length === 2 && panels.every(panel => panel.groups.length === LEVELS.length && panel.groups.every((group, i) => !i || group.median > panel.groups[i - 1].median));
         const strips = panel => {
-          const top = Math.max(...panel.ads.map(ad => ad.salary_max)), step = top > 300000 ? 100000 : top > 150000 ? 50000 : 25000, ceiling = Math.ceil(top / step) * step;
+          const top = Math.max(...panel.ads.map(ad => ad.salary_max)), step = top > 300000 ? 100000 : top > 150000 ? 50000 : 25000, ceiling = Math.ceil(top / (step / 2)) * (step / 2);   // the axis ends half a step past the top range, not a whole step
           const at = value => `${(100 * value / ceiling).toFixed(2)}%`;
-          const ticks = Array.from({ length: ceiling / step + 1 }, (_, i) => i * step);
+          const ticks = Array.from({ length: Math.floor(ceiling / step) + 1 }, (_, i) => i * step);
           const groupsHtml = panel.groups.map(group => `<div class="sv-prow${few(group) ? ' sv-pfew' : ''}"><div class="sv-plabel"><b>${escapeHtml(group.label)}</b><span>${plural(group.items.length, 'ad')} · median ${money(panel.symbol, group.median)}${few(group) ? '<em>too few ads to compare</em>' : ''}</span></div>`
             + `<div class="sv-ptrack" style="--rows:${group.items.length}">${ticks.map(tick => `<i class="sv-pgrid" style="left:${at(tick)}"></i>`).join('')}`
             + group.items.map((ad, i) => `<i class="sv-prange" style="left:${at(ad.salary_min)};width:calc(${at(ad.salary_max - ad.salary_min)} + 2px);--row:${i}"></i>`).join('')
             + `<i class="sv-pmedian" style="left:${at(group.median)}"></i></div></div>`).join('');
-          const axis = `<div class="sv-prow sv-paxis"><div></div><div class="sv-ptrack">${ticks.map(tick => `<span style="left:${at(tick)}">${money(panel.symbol, tick)}</span>`).join('')}</div></div>`;
+          const axis = `<div class="sv-prow sv-paxis"><div></div><div class="sv-ptrack">${ticks.map(tick => `<span${tick === ceiling ? ' class="sv-pend"' : ''} style="left:${at(tick)}">${money(panel.symbol, tick)}</span>`).join('')}</div></div>`;
           return `<div class="sv-ppanel">${subheading(`${panel.currency} a year · ${panel.ads.length} ads`)}${groupsHtml}${axis}</div>`;
         };
         const junior = [...yearly('USD'), ...yearly('EUR')].filter(ad => DERIVED.level(ad) === 'junior').length, nyc = yearly('USD').filter(ad => ad.geo_region === 'nyc_metro').length;
