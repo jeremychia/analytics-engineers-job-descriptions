@@ -85,11 +85,6 @@
 .story-fig-source .rel-details-body p + p, .story-fig-source .rel-details-body p + div { margin-top: 0.6rem; }
 .story .sv-evidence { display: none; }
 
-/* two short lines of advice under a figure */
-.advice { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 3rem; margin-top: 2rem; }
-.advice p { font-size: var(--t-sm); line-height: 1.6; color: var(--muted); }
-.advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--text); margin-bottom: 0.3rem; }
-@media (max-width: 640px) { .advice { grid-template-columns: 1fr; } }
 
 /* more findings in one line each */
 .also { margin-top: 3.5rem; }

@@ -331,7 +331,7 @@
         const storyBars = rankedBars([...shownTop.map(([title, count]) => ({ label: title, count, total: rows.length, core: title === 'Analytics Engineer' })),
           { label: `The other ${formatCount(ranked.length - shownTop.length)} titles`, count: rest, total: rows.length, rest: true }], { divider: { after: shownTop.length, text: '' } });
         return {
-          storyChart: storyBars, storyTips: null,   // the duties figure below it carries the chapter's advice
+          storyChart: storyBars,
           title: engineer ? `One title leads, but ${formatCount(ranked.length)} names are in use` : undefined,
           stat: `${formatCount(rows.length)} ads use ${formatCount(rawTitles)} different titles. With level words and team names removed, ${formatCount(ranked.length)} remain, and "Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads.${difference}`,
           test: view.themeSets ? tallyLine(profile.held, THEMES.length, `kinds of duty differ beyond chance between "${escapeHtml(picked)}" ads and all other ads (two-proportion tests, Holm-corrected)`) : countLine('loading the duties…'),
@@ -614,7 +614,6 @@
           takeaway: `Where ads state the pay, the median midpoint is ${panels.map(panel => `${medians(panel)} in ${panel.currency}`).join(', and ')}.`,
           method: 'Each line is one ad, drawn from the lowest to the highest figure it states. The blue line marks the median of the midpoints in each level. Only yearly ranges in USD and EUR are shown; ranges that do not say whether they are yearly or monthly are left out, and no currency is converted. Most USD ads are in NYC metro, where the law requires a range, so they show New York pay.',
           tips: { seeker: 'Use the ranges here as a first marker, not a market rate. Ask for the range early when an ad leaves it out.', manager: 'If you state a range, state the period and the currency too. A range without them is hard to compare.' },
-          storyTips: null,
           chart: { html: `<div class="sv-pay">${panels.map(strips).join('')}</div>` + note('Each grey line is one ad, from its lowest to its highest figure. The blue line is the median midpoint for the level.' + (panels.some(panel => panel.groups.some(few)) ? ' A pale level with a dashed line has fewer than 10 ads, too few to compare.' : '')),
             table: { head: ['Currency', 'Level', 'Ads', 'Median midpoint', 'Lowest figure', 'Highest figure'], rows: panels.flatMap(panel => panel.groups.map(group => [panel.currency, group.label, group.items.length, money(panel.symbol, group.median), money(panel.symbol, Math.min(...group.items.map(ad => ad.salary_min))), money(panel.symbol, Math.max(...group.items.map(ad => ad.salary_max)))])) } },
         };
@@ -874,7 +873,7 @@
     const rows = view.rows(), out = card.build(rows, settings, story);
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, tips: 'storyTips' in out ? out.storyTips : out.tips, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
+      panel.innerHTML = Site.storyFigure({ title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table),
         source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
