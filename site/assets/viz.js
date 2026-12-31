@@ -951,6 +951,7 @@
     },
     setQuotes(quotes) { view.bulletsByTheme = quotes || {}; JDViz.refresh(); },
     savedSpan: rows => savedSpan(rows),
+    themeName: theme => THEME_NAME[theme] || theme,   // the plain name every chart uses for a duty
     refresh() {
       if (!view.ready) return;
       document.querySelectorAll('[data-figures]').forEach(renderFigures);

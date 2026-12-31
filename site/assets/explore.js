@@ -463,7 +463,7 @@ const RT_COOC_MIN_N = 8;
 
 function buildResponsibilityTaxonomy(data) {
   const withTheme = data.filter(d => Panels.RT_THEME_ORDER.some(t => d[Panels.RT_THEME_FIELDS[t]] !== undefined));
-  document.getElementById('rtN').textContent = withTheme.length;
+  document.getElementById('rtN').textContent = Site.formatCount(withTheme.length);
 
   // Co-occurrence: for every theme pair, P(A), P(B), P(A&B), lift.
   const pairs = [];
@@ -493,7 +493,7 @@ function buildResponsibilityTaxonomy(data) {
   const top = pairs.slice(0, 12);
   list.innerHTML = top.map(p => `
     <div class="rt-cooc-row">
-      <div class="rt-cooc-pair">${p.tA}<br><span style="color:var(--muted)">+ ${p.tB}</span></div>
+      <div class="rt-cooc-pair">${JDViz.themeName(p.tA)}<br><span>+ ${JDViz.themeName(p.tB)}</span></div>
       <div class="rt-cooc-stat"><span class="rt-cooc-lift">${p.lift.toFixed(2)}×</span> lift<br>${p.pAB}% together (n=${p.nAB})</div>
     </div>
   `).join('');
