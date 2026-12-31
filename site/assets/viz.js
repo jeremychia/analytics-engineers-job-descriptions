@@ -296,12 +296,11 @@
   }
   const LOADING = { stat: 'Loading the duties read from each ad…', test: countLine('loading…'), takeaway: '', method: '', tips: null, chart: { html: note('Loading the duties read from each ad…'), table: null } };
 
-  /* ── the cards; each slot on a page lists the ones it shows, and each card opens with a bridge from what came before ── */
+  /* ── the cards; each slot on a page lists the ones it shows ── */
   const CARDS = [
     {
       id: 'titles', wide: true,
       question: 'How many job titles are there, and does the same title mean the same work?',
-      bridge: 'The title is the first thing anyone reads, so start there.',
       build(rows, settings) {
         const byTitle = tally(rows, ad => cleanTitle(ad.role)), ranked = largest(byTitle), top = ranked.slice(0, 12);
         const rawTitles = new Set(rows.map(ad => String(ad.role || '').trim().toLowerCase())).size;
@@ -337,7 +336,6 @@
     {
       id: 'duties', wide: true,
       question: 'Which duties do ads list, and where do two kinds of ad part ways?',
-      bridge: 'If the title doesn\'t settle it, the duties should. This is what ads ask people to do, and where different kinds of ad part ways.',
       controls: [{ key: 'compare', label: 'Compare', options: [['none', 'All ads'], ['stack', 'dbt vs Power BI'], ['level', 'Junior vs senior and above'], ['region', 'Europe vs NYC metro'], ['ai', 'AI ask vs none']], initial: 'none' },
         { key: 'shown', hidden: true, initial: 3 }],
       build(rows, settings) {
@@ -391,7 +389,6 @@
     {
       id: 'stack',
       question: 'Does the stack an ad names tell you more about the job than its title?',
-      bridge: 'The edges follow the tools. Hold the level fixed, and the stack an ad names still goes with a different kind of job.',
       controls: [{ key: 'field', label: 'Show', options: [['autonomy_level', 'Who sets direction'], ['greenfield_vs_fix', 'Build or fix'], ['ai_role', 'AI ask'], ['data_team_maturity', 'Team stage']], initial: 'autonomy_level' },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
       build(rows, settings, story) {
@@ -415,7 +412,6 @@
     {
       id: 'tools', wide: true,
       question: 'When an ad names one tool, which others does it name?',
-      bridge: 'Tools rarely come alone. When an ad names one, it tends to name its neighbours.',
       controls: [{ key: 'order', label: 'Order', options: [['prevalence', 'Most named first'], ['family', 'By family']], initial: 'family' }],
       build(rows, settings) {
         const FAMILY_ORDER = ['SQL', 'Python', 'Git', 'CI/CD', 'dbt', 'Snowflake', 'Fivetran', 'Looker', 'BigQuery', 'GCP', 'Airflow', 'Dagster', 'Redshift', 'AWS', 'Tableau', 'Databricks', 'Spark', 'Power BI', 'Fabric / Synapse', 'Azure'];
@@ -447,7 +443,6 @@
     {
       id: 'mix', wide: true,
       question: 'Which ads does your set of tools cover, and which tool would open the most new ones?',
-      bridge: 'Put together, the tools an ad names often make a mix no other ad shares. Here is where your own set lands.',
       controls: [{ key: 'mine', label: 'Your tools', multiple: true, options: TOOLS.map(([tool]) => [tool, tool]), initial: ['SQL', 'Python', 'dbt'] },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['junior', 'Junior'], ['mid', 'Mid'], ['senior', 'Senior'], ['lead', 'Lead and above']], initial: 'all' }],
       build(rows, settings) {
@@ -473,7 +468,6 @@
     {
       id: 'ai',
       question: 'Which ads ask for AI, and do they want you to use it or to build for it?',
-      bridge: 'Start with how often ads ask for AI at all, and what they mean by it.',
       controls: [{ key: 'by', label: 'Split by', options: [['level', 'Level'], ['stack', 'Stack'], ['geo_macro', 'Region'], ['month', 'Month saved']], initial: 'stack' }],
       build(rows, settings) {
         const splitBy = key => (key === 'month' ? monthGroups(rows, 30) : groupBy(rows, key)), roles = DIMENSION.ai_role.order;
@@ -494,7 +488,6 @@
     {
       id: 'semantic',
       question: 'Do ads that ask for AI also ask for a semantic layer?',
-      bridge: 'A vague AI line is easy to write. A semantic layer is one concrete thing behind it: one place that defines each metric, so people and AI agents get the same answer.',
       controls: [{ key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
       build(rows, settings, story) {
         const pool = settings.level === 'all' ? rows : rows.filter(ad => DERIVED.level(ad) === settings.level), groups = groupBy(pool, 'ai_role');
@@ -517,7 +510,6 @@
     {
       id: 'trend',
       question: 'Is the share of ads asking for AI rising month by month?',
-      bridge: 'If ads trail the work, the AI ask should climb as they catch up. Here is how it moves month by month.',
       build(rows) {
         const months = monthGroups(rows, 30);
         const series = [{ name: 'Any AI ask', colour: COLOUR.accent, points: months.map(month => [month.items.filter(asksForAi).length, month.items.length]) },
@@ -537,7 +529,6 @@
     {
       id: 'disclose', wide: true,
       question: 'What does an ad tell you, region by region?',
-      bridge: 'Start with what ads tell a candidate at all, region by region.',
       build(rows) {
         const COLUMNS = [{ label: 'States the pay', plural: 'state the pay', test: statesPay }, { label: 'Says where you work', plural: 'say where you work', test: ad => ad.work_arrangement && ad.work_arrangement !== 'not_stated' },
           { label: 'Describes the interview', plural: 'describe the interview', test: ad => ad.interview_stages != null }, { label: 'Names partner teams', plural: 'name partner teams', test: ad => ad.collaboration_width > 0 },
@@ -568,7 +559,6 @@
     {
       id: 'payranges', wide: true,
       question: 'Where an ad states the pay, what range does it give at each level?',
-      bridge: 'Few ads state the pay. The ones that do show what each level is worth.',
       build(rows) {
         const LEVELS = [['mid', 'Mid'], ['senior', 'Senior'], ['lead', 'Lead and above']];
         const yearly = currency => rows.filter(ad => statesPay(ad) && ad.salary_currency === currency && ad.salary_period === 'annual');
@@ -615,7 +605,6 @@
     {
       id: 'arrangement',
       question: 'Remote, hybrid or office: what do ads say, and who says nothing?',
-      bridge: 'Where you will work is one of the first things a candidate asks. Here is how often ads answer it, and how.',
       controls: [{ key: 'by', label: 'Split by', options: [['geo_macro', 'Region'], ['level', 'Level'], ['data_team_maturity', 'Team stage']], initial: 'geo_macro' }],
       build(rows, settings) {
         const groups = groupBy(rows, settings.by), dimension = DIMENSION.work_arrangement, test = chiSquareAcross(groups, ad => ad.work_arrangement, dimension.order);
@@ -635,7 +624,6 @@
     {
       id: 'language',
       question: 'Which ads require a language other than English, and which languages?',
-      bridge: 'One thing ads do state plainly is a language requirement, because it rules people out.',
       build(rows) {
         const regions = regionGroups(rows, 15), dimension = DIMENSION.language_gate_type;
         const test = chiSquareAcross(regions, ad => ad.language_gate_type || 'none', dimension.order);
@@ -657,7 +645,6 @@
     {
       id: 'ladder', wide: true,
       question: 'What changes from one level to the next, and what stays the same?',
-      bridge: 'Each ad describes one level, never the path between them. Read across the levels, and the path appears.',
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
       build(rows, settings, story) {
         const levels = DIMENSION.level.order.map(level => ({ label: DIMENSION.level.name[level], items: rows.filter(ad => DERIVED.level(ad) === level) }));
@@ -691,7 +678,6 @@
     {
       id: 'levelduties', wide: true,
       question: 'Which kinds of work grow with seniority, and which shrink?',
-      bridge: 'Seen duty by duty, here is what each level adds, and what it lets go.',
       build(rows) {
         if (!view.themeSets) return LOADING;
         const levels = DIMENSION.level.order.map(level => ({ label: DIMENSION.level.name[level], items: rows.filter(ad => DERIVED.level(ad) === level && hasDuties(ad)) }));
@@ -717,7 +703,6 @@
     {
       id: 'levels', wide: true,
       question: 'How many ads are there at each level, and where are the junior ones?',
-      bridge: 'Start with how many doors there are at all.',
       controls: [{ key: 'by', label: 'Split by', options: [['geo_macro', 'Region'], ['stack', 'Stack'], ['data_team_maturity', 'Team stage']], initial: 'geo_macro' }],
       build(rows, settings) {
         const isJunior = ad => DERIVED.level(ad) === 'junior', groups = groupBy(rows, settings.by);
@@ -741,7 +726,6 @@
     {
       id: 'juniorask', wide: true,
       question: 'What do junior ads ask for, compared with mid-level ads?',
-      bridge: 'At the door itself: what junior ads ask for, set against the mid-level ads one step up.',
       build(rows) {
         const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior'), mids = rows.filter(ad => DERIVED.level(ad) === 'mid');
         const items = METRICS.filter(metric => !metric.theme || view.themeSets).map(metric => ({ label: metric.label, first: measure(juniors, metric), second: measure(mids, metric) }))
@@ -761,7 +745,6 @@
     {
       id: 'juniorlist', wide: true,
       question: 'What does each junior ad actually say?',
-      bridge: 'And the doors themselves, one by one.',
       controls: [{ key: 'only', label: 'Show', multiple: true, options: [['english', 'No other language required'], ['ai', 'Asks for AI'], ['remote', 'Remote or hybrid'], ['pay', 'States the pay']], initial: [] },
         { key: 'search', label: 'Search', search: true, initial: '' }, { key: 'shown', hidden: true, initial: 12 }],
       build(rows, settings) {
@@ -913,7 +896,7 @@
       if (!step) {
         step = Object.assign(document.createElement('div'), { className: story ? 'sv-step sv-story' : 'sv-step' });
         step.dataset.step = id;
-        step.innerHTML = `${card.bridge && !story ? `<p class="sv-bridge">${card.bridge}</p>` : ''}<div class="rel-panel" id="${story ? 'story' : 'sv'}-${id}"></div>`;
+        step.innerHTML = `<div class="rel-panel" id="${story ? 'story' : 'sv'}-${id}"></div>`;
         slot.append(step);
         bindCard(step, card, story);
       }

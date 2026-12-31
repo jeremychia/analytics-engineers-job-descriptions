@@ -132,10 +132,10 @@ details.rel-details summary:hover { color: var(--text); }
 .legend-item { display: inline-flex; align-items: center; gap: 0.35rem; }
 .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
-/* ── STORY CARDS (viz.js): a bridge sentence, then a house card with controls above its chart ── */
-.sv-bridge { font-size: var(--t-md); line-height: 1.75; color: var(--text); max-width: var(--measure); margin: 5rem 0 0; }
-.sv-step:first-child .sv-bridge { margin-top: 2.5rem; }
-.sv-step .rel-panel { margin-top: 1.75rem; }
+/* ── STORY CARDS (viz.js): a house card with controls above its chart ── */
+.sv-step:not(.sv-story) { margin-top: 7rem; }
+.sv-step:not(.sv-story):first-child { margin-top: 2.5rem; }
+.sv-story .rel-panel { margin-top: 1.75rem; }
 .sv-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; margin-bottom: 1.25rem; }
 .sv-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
 .sv-ctl-label { font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); margin-right: 0.2rem; }
