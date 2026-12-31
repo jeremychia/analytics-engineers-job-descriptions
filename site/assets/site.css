@@ -150,6 +150,8 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-opt:hover { border-color: var(--accent); }
 .sv-opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sv-more { margin-top: 1rem; }
+/* the folded numbers sit apart from any button above them, so the two never read as one control */
+.rel-viz details[data-keep="numbers"] { margin-top: 2.5rem; }
 .sv-search { font-family: var(--font-ui); font-size: var(--t-xs); padding: 0.35rem 0.7rem; border: 1.5px solid var(--control-border); border-radius: var(--r-pill); min-width: 16rem; }
 .sv-note { font-size: var(--t-xs); color: var(--muted); line-height: 1.6; margin: 0.75rem 0 0; }
 .sv-sub { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600; color: var(--muted); margin: 0 0 0.75rem; }
