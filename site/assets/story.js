@@ -24,6 +24,24 @@ renderHeroQuote(document.getElementById('heroQuote'));
   window.addEventListener('resize', queue);
   update();
 })();
+(function chapterTurns() {   // the keyboard and wheel move chapter by chapter, but only once the reader reaches a chapter's end
+  const head = document.querySelector('.story-head'), figures = document.querySelector('.story-figures');
+  const pages = [head, ...document.querySelectorAll('main > section.chapter')].filter(Boolean);
+  if (pages.length < 2) return;
+  const current = () => Math.max(0, pages.filter(page => page.getBoundingClientRect().top <= window.innerHeight * 0.3).length - 1);
+  const contentEnd = page => (page === head && figures ? figures : page.lastElementChild || page).getBoundingClientRect().bottom;
+  const go = page => { page.scrollIntoView({ block: 'start', behavior: Site.scrollBehaviour() }); return true; };
+  Site.pageTurns({
+    next: () => Boolean(pages[current() + 1]) && go(pages[current() + 1]),
+    previous: () => {
+      const page = pages[current()];
+      if (page.getBoundingClientRect().top < -40) return go(page);   // part-way through a chapter, go back to its start first
+      return Boolean(pages[current() - 1]) && go(pages[current() - 1]);
+    },
+    atEnd: () => Boolean(pages[current() + 1]) && contentEnd(pages[current()]) <= window.innerHeight,
+    atStart: () => current() > 0 && pages[current()].getBoundingClientRect().top >= 0,
+  });
+})();
 Site.load(['ads', 'themes']).then(([ads, themes]) => {
   Panels.prepare(ads, themes);
   JDViz.init({ rows: () => ads, themes });
