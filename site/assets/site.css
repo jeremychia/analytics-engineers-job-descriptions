@@ -83,27 +83,23 @@ main:focus { outline: none; }
 .sig-marginal { background: #fef3c7; color: #92400e; }
 .sig-none { background: #fee2e2; color: #991b1b; }
 .sig-na { background: var(--surface2); color: var(--muted); }
-.rel-body { display: grid; grid-template-columns: 0.9fr 1.1fr; column-gap: 4rem; }
-.rel-read { padding: 2.25rem 0; font-size: var(--t-sm); color: var(--muted); line-height: 1.8; }
+/* the chart first, then a row of folded extras; an opened one takes the full width */
+.rel-body { display: block; }
+.rel-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 2.5rem; padding: 0 0 1rem; font-size: var(--t-sm); color: var(--muted); line-height: 1.8; }
 .rel-read strong { color: var(--text); }
-.rel-viz { padding: 2.25rem 0; min-width: 0; }
-/* a wide card puts the chart under the reading, and the reading in two columns */
-.rel-wide { grid-template-columns: 1fr; }
-.rel-wide .rel-viz { padding-top: 0.5rem; }
-.rel-wide .rel-read .advice { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; margin-top: 0; }
+.rel-viz { padding: 1.75rem 0 2rem; min-width: 0; max-width: 46rem; }
+.rel-read details[open] { flex-basis: 100%; }
+/* a wide card's chart uses the full width */
+.rel-wide .rel-viz { max-width: none; }
 /* the two lines of advice on a card: one for job seekers, one for hiring managers */
-.rel-read .advice { display: grid; gap: 1.25rem; margin: 0 0 1.5rem; }
+.rel-read .advice { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; gap: 1.25rem 2.5rem; max-width: 52rem; }
 .rel-read .advice p { font-size: var(--t-sm); color: var(--muted); line-height: 1.65; }
 .rel-read .advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--text); margin-bottom: 0.35rem; }
 .null-card .advice { display: grid; gap: 0.6rem; margin-top: 0.85rem; }
 .null-card .advice p { padding: 0.6rem 0.8rem; background: #fff; border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-xs); line-height: 1.6; }
 .null-card .advice p + p { border-left-color: var(--amber); }
 .null-card .advice b { display: block; font-family: var(--font-ui); }
-@media (max-width: 600px) { .rel-head { padding: 1.5rem 0 0.25rem; } .rel-read, .rel-viz { padding: 1.75rem 0; } }
-@media (max-width: 900px) {
-  .rel-body { grid-template-columns: 1fr; }
-  .rel-viz { padding-top: 0.5rem; }
-}
+@media (max-width: 600px) { .rel-head { padding: 1.5rem 0 0.25rem; } .rel-viz { padding: 1.5rem 0 1.75rem; } }
 .rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 1rem; max-width: 46em; }
 .rel-takeaway strong { color: var(--text); }
 details.rel-details summary {
@@ -150,8 +146,6 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-opt:hover { border-color: var(--accent); }
 .sv-opt[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .sv-more { margin-top: 1rem; }
-/* the folded numbers sit apart from any button above them, so the two never read as one control */
-.rel-viz details[data-keep="numbers"] { margin-top: 2.5rem; }
 .sv-search { font-family: var(--font-ui); font-size: var(--t-xs); padding: 0.35rem 0.7rem; border: 1.5px solid var(--control-border); border-radius: var(--r-pill); min-width: 16rem; }
 .sv-note { font-size: var(--t-xs); color: var(--muted); line-height: 1.6; margin: 0.75rem 0 0; }
 .sv-sub { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600; color: var(--muted); margin: 0 0 0.75rem; }

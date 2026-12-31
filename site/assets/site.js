@@ -154,13 +154,15 @@ window.Site = (function () {
     return { ...split, colour: Object.fromEntries(split.order.map(value => [value, value === focus ? COLOUR.accent : STORY_GREYS[others.indexOf(value)] || STORY_GREYS[STORY_GREYS.length - 1]])) };
   }
   const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
-  function panelContent(parts) {   // the inside of a .rel-panel: question and claim above; advice and the folded numbers on the left, chart on the right
+  function panelContent(parts) {   // the inside of a .rel-panel: question and claim, then the chart, then the advice and the method folded away
     const detail = [parts.stat && `<p class="rel-stat">${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`].filter(Boolean).join('');
+    const advice = tipsHtml(parts.tips);
     return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}</div>`
-      + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-read">`
-      + tipsHtml(parts.tips)
+      + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-viz">${parts.viz}</div><div class="rel-read">`
+      + (parts.numbers || '')
+      + (advice ? `<details class="rel-details" data-keep="advice"><summary>What it means for you</summary><div class="rel-details-body">${advice}</div></details>` : '')
       + (detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : '')
-      + `</div><div class="rel-viz">${parts.viz}</div></div>`;
+      + '</div></div>';
   }
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
     const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');
