@@ -127,6 +127,8 @@
 /* a table of counts: narrow enough to read across, with the figures right-aligned */
 .data-table-numbers { width: auto; min-width: min(28rem, 100%); }
 .data-table-numbers td, .data-table-numbers thead th:not(:first-child) { text-align: right; padding-left: 2.5rem; padding-right: 0; }
+.region-group th, .region-group td { font-weight: 700; color: var(--text); }
+.data-table .region-member { padding-left: 1.25rem; font-weight: 400; }
 @media (max-width: 600px) { .data-table-numbers td, .data-table-numbers thead th:not(:first-child) { padding-left: 1rem; } }
 .part-head { font-family: var(--font-ui); font-size: var(--t-md); margin: 4rem 0 0.75rem; }
 .region-pick { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-ui); font-size: var(--t-sm); color: var(--muted); margin: 0.75rem 0 2rem; }
