@@ -29,7 +29,7 @@ Site.load(['ads', 'themes']).then(([ads, themes]) => {
   JDViz.init({ rows: () => ads, themes });
   const panels = Object.fromEntries(Panels.relationships(ads).map(panel => [panel.id, panel]));
   const source = `Source: ${Site.formatCount(ads.length)} job ads saved ${JDViz.savedSpan(ads)}.`;
-  document.querySelectorAll('[data-panel]').forEach(slot => { slot.innerHTML = Panels.renderStory(panels[slot.dataset.panel], ads, source); });
+  document.querySelectorAll('[data-panel]').forEach(slot => { slot.innerHTML = Panels.renderStory(panels[slot.dataset.panel], ads, source, Site.moreLink(slot)); });
   renderShare(document.querySelector('[data-share]'), ads);
   const linked = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));   // a link to one chart lands on it once the charts exist
   if (linked) linked.scrollIntoView();
