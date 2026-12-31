@@ -119,10 +119,6 @@
 .funnel-n small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-xs); }
 .funnel-note { font-size: var(--t-sm); color: var(--muted); margin-bottom: 2.5rem; }
 @media (max-width: 600px) { .funnel-row { grid-template-columns: 1fr auto; row-gap: 0.35rem; } .funnel-n { text-align: right; } .funnel-bar { grid-column: 1 / -1; grid-row: 2; } }
-.facts { border-collapse: collapse; font-family: var(--font-ui); font-size: var(--t-sm); width: 100%; max-width: 560px; }
-.facts th, .facts td { text-align: left; padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
-.facts th { color: var(--muted); font-weight: 600; width: 45%; }
-.facts td { font-weight: 600; font-variant-numeric: tabular-nums; }
 .table-wrap { overflow-x: auto; margin: 1.75rem 0 2rem; }
 .data-table { border-collapse: collapse; font-family: var(--font-ui); font-size: var(--t-xs); width: 100%; }
 .data-table th, .data-table td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
