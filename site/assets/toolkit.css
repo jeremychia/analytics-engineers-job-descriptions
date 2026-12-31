@@ -57,6 +57,9 @@
 .badge-do { background: #dbeafe; color: #1e40af; }
 .check-item-text { max-width: var(--measure); font-size: var(--t-sm); color: var(--text); line-height: 1.65; }
 .check-item-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; font-size: var(--t-xs); white-space: nowrap; }
+.check-item-text .evidence-link { font-family: var(--font-ui); color: var(--muted); text-decoration-color: var(--control-border); }
+.check-item-text .evidence-link::after { content: ' →'; }
+.check-item-text .evidence-link:hover { color: var(--accent); }
 
 /* ── MANAGER SELF-ASSESS ── */
 .assess-card { border-top: 1px solid var(--text); margin-bottom: 3.5rem; padding-top: 1.5rem; }
