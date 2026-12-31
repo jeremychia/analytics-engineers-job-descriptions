@@ -72,7 +72,7 @@ main:focus { outline: none; }
 
 /* ── THE HOUSE CARD: question, finding and test on top; the reading on the left, the chart on the right ── */
 .rel-panel { border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: #fff; scroll-margin-top: 4rem; }
-.rel-head { padding: 2.25rem 2.5rem 2rem; border-bottom: 1px solid var(--border); }
+.rel-head { padding: 2.25rem 2.5rem 0.5rem; }
 .rel-tag { font-size: var(--t-xs); color: var(--muted); font-weight: 600; margin-bottom: 0.75rem; }
 .rel-question { font-size: var(--t-md); font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.9rem; line-height: 1.35; }
 .rel-stat { font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
@@ -86,24 +86,23 @@ main:focus { outline: none; }
 .rel-body { display: grid; grid-template-columns: 0.9fr 1.1fr; }
 .rel-read { padding: 2.25rem 2.5rem; font-size: var(--t-sm); color: var(--muted); line-height: 1.8; }
 .rel-read strong { color: var(--text); }
-.rel-viz { padding: 2.25rem 2.5rem; border-left: 1px solid var(--border); min-width: 0; }
+.rel-viz { padding: 2.25rem 2.5rem; min-width: 0; }
 /* a wide card puts the chart under the reading, and the reading in two columns */
 .rel-wide { grid-template-columns: 1fr; }
-.rel-wide .rel-viz { border-left: none; border-top: 1px solid var(--border); }
+.rel-wide .rel-viz { padding-top: 0.5rem; }
 .rel-wide .rel-read .advice { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; margin-top: 0; }
 /* the two lines of advice on a card: one for job seekers, one for hiring managers */
 .rel-read .advice { display: grid; gap: 1.25rem; margin: 0 0 1.5rem; }
-.rel-read .advice p { padding: 1.1rem 1.3rem; background: var(--surface); border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-sm); color: var(--text); line-height: 1.65; }
-.rel-read .advice p + p { border-left-color: var(--amber); }
-.rel-read .advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); margin-bottom: 0.35rem; }
+.rel-read .advice p { font-size: var(--t-sm); color: var(--muted); line-height: 1.65; }
+.rel-read .advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--text); margin-bottom: 0.35rem; }
 .null-card .advice { display: grid; gap: 0.6rem; margin-top: 0.85rem; }
 .null-card .advice p { padding: 0.6rem 0.8rem; background: #fff; border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-xs); line-height: 1.6; }
 .null-card .advice p + p { border-left-color: var(--amber); }
 .null-card .advice b { display: block; font-family: var(--font-ui); }
-@media (max-width: 600px) { .rel-head { padding: 1.75rem 1.25rem 1.5rem; } .rel-read, .rel-viz { padding: 1.75rem 1.25rem; } }
+@media (max-width: 600px) { .rel-head { padding: 1.75rem 1.25rem 0.25rem; } .rel-read, .rel-viz { padding: 1.75rem 1.25rem; } }
 @media (max-width: 900px) {
   .rel-body { grid-template-columns: 1fr; }
-  .rel-viz { border-left: none; border-top: 1px solid var(--border); }
+  .rel-viz { padding-top: 0.5rem; }
 }
 .rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 1rem; max-width: 46em; }
 .rel-takeaway strong { color: var(--text); }
