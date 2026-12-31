@@ -77,8 +77,9 @@
 <section class="chapter chapter-wide" id="reliability">
   <h2>How reliable the reading is</h2>
   <p id="consistencyLead">A small check ran the classifier several times on the same ads and compared the answers.</p>
-  <div class="table-wrap"><table class="data-table data-table-numbers" id="consistencyTable" aria-label="Agreement between classifier runs"></table></div>
-  <p>Treat the readings with low agreement as rough, especially who wrote the ad and who sets direction. The check is small. A larger one, with people reading a sample by hand and a second model, is the next step. <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/consistency_report.md">The full consistency report</a>.</p>
+  <div class="consistency-chart" id="consistencyChart"></div>
+  <details class="rel-details"><summary>The table behind the chart</summary><div class="rel-details-body"><div class="table-wrap"><table class="data-table data-table-numbers" id="consistencyTable" aria-label="Agreement between classifier runs"></table></div></div></details>
+  <p><span id="consistencyRough">Treat the readings with low agreement as rough.</span> The check is small. A larger one, with people reading a sample by hand and a second model, is the next step. <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/consistency_report.md">The full consistency report</a>.</p>
 </section>
 
 <section class="chapter chapter-wide" id="tests">

@@ -127,6 +127,9 @@
 /* a table of counts: narrow enough to read across, with the figures right-aligned */
 .data-table-numbers { width: auto; min-width: min(28rem, 100%); }
 .data-table-numbers td, .data-table-numbers thead th:not(:first-child) { text-align: right; padding-left: 2.5rem; padding-right: 0; }
+.consistency-chart { max-width: 560px; margin: 2rem 0 1rem; }
+.consistency-chart + .rel-details { margin-bottom: 1.5rem; }
+.consistency-chart .sv-bfill { background: #6b7280; }   /* dark enough for the white score inside the bar */
 .region-group th, .region-group td { font-weight: 700; color: var(--text); }
 .data-table .region-member { padding-left: 1.25rem; font-weight: 400; }
 @media (max-width: 600px) { .data-table-numbers td, .data-table-numbers thead th:not(:first-child) { padding-left: 1rem; } }

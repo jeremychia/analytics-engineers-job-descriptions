@@ -19,9 +19,20 @@ function buildCoverage(ads) {
 
 function buildConsistency(check) {
   const rows = check.rows.slice().sort((a, b) => b.mean - a.mean);
+  const rough = rows.filter(row => row.mean < Site.ROUGH_AGREEMENT);
   document.getElementById('consistencyLead').textContent = `A small check ran the classifier ${check.runs} times on each of ${check.ads} ads and compared the answers. A score of 1 means every run gave the same answer.`;
+  const bars = rows.map(row => {
+    const width = 100 * row.mean, inside = width >= 50, isRough = row.mean < Site.ROUGH_AGREEMENT;
+    return `<div class="sv-brow${isRough ? ' sv-share-lead' : ''}"><div class="sv-blabel">${Site.escapeHtml(labelOf(row.field))}</div>`
+      + `<div class="sv-btrack"><div class="sv-bfill" style="width:${width}%"></div><span class="sv-bval${inside ? ' sv-in' : ''}" style="${inside ? `right:calc(${100 - width}% + 8px)` : `left:calc(${width}% + 6px)`}">${row.mean.toFixed(2)}</span></div></div>`;
+  }).join('');
+  document.getElementById('consistencyChart').innerHTML = `<div class="sv-sub">Agreement between runs, from 0 to 1</div><div class="sv-bars sv-share">${bars}</div>`;
   document.getElementById('consistencyTable').innerHTML = `<thead><tr><th scope="col">Reading</th><th scope="col">Agreement between runs</th><th scope="col">Ads where every run agreed</th></tr></thead><tbody>`
     + rows.map(row => `<tr><th scope="row">${Site.escapeHtml(labelOf(row.field))}</th><td>${row.mean.toFixed(2)}</td><td>${row.consistent} of ${row.of}</td></tr>`).join('') + '</tbody>';
+  const names = rough.map(row => labelOf(row.field).toLowerCase());
+  document.getElementById('consistencyRough').textContent = rough.length
+    ? `Treat the readings in blue as rough: ${names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]}. They score below ${Site.ROUGH_AGREEMENT.toFixed(2)}.`
+    : `Every reading scores ${Site.ROUGH_AGREEMENT.toFixed(2)} or more.`;
 }
 
 Site.load(['ads', 'consistency']).then(([ads, consistency]) => {
