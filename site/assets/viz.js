@@ -339,7 +339,7 @@
       question: 'Which duties do ads list, and where do two kinds of ad part ways?',
       bridge: 'If the title doesn\'t settle it, the duties should. This is what ads ask people to do, and where different kinds of ad part ways.',
       controls: [{ key: 'compare', label: 'Compare', options: [['none', 'All ads'], ['stack', 'dbt vs Power BI'], ['level', 'Junior vs senior and above'], ['region', 'Europe vs NYC metro'], ['ai', 'AI ask vs none']], initial: 'none' },
-        { key: 'shown', hidden: true, initial: 6 }],
+        { key: 'shown', hidden: true, initial: 3 }],
       build(rows, settings) {
         if (!view.themeSets) return LOADING;
         const shares = themeShares(rows).sort((a, b) => b.count - a.count), withDuties = rows.filter(hasDuties).length, core = shares.slice(0, 4);
@@ -384,7 +384,7 @@
         };
       },
       act(settings, action, value) {
-        if (action === 'theme') { settings.theme = value; settings.shown = 6; }
+        if (action === 'theme') { settings.theme = value; settings.shown = 3; }
         if (action === 'more') settings.shown += Number(value);
       },
     },
