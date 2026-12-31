@@ -5,9 +5,16 @@ const labelOf = field => READING_LABEL[field] || (Site.FIELDS[field] && Site.FIE
 function buildCoverage(ads) {
   const counts = {};
   ads.forEach(ad => { const region = ad.geo_region || 'other'; counts[region] = (counts[region] || 0) + 1; });
-  const rows = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  document.getElementById('coverageTable').innerHTML = `<thead><tr><th scope="col">Region</th><th scope="col">Ads</th><th scope="col">Share</th></tr></thead><tbody>`
-    + rows.map(([region, count]) => `<tr><th scope="row">${Site.escapeHtml(Site.REGION_NAME[region] || region)}</th><td>${Site.formatCount(count)}</td><td>${Site.percent(count, ads.length)}%</td></tr>`).join('') + '</tbody>';
+  const groups = Site.FIELDS.geo_macro;   // the three groups the region tests use, then everything else
+  const cells = count => `<td>${Site.formatCount(count)}</td><td>${Site.percent(count, ads.length)}%</td>`;
+  const body = groups.order.map(group => {
+    const members = Object.entries(counts).filter(([region]) => Site.regionGroup({ geo_region: region }) === group).sort((a, b) => b[1] - a[1]);
+    const total = members.reduce((sum, [, count]) => sum + count, 0);
+    const head = `<tr class="region-group"><th scope="rowgroup">${Site.escapeHtml(groups.name[group])}</th>${cells(total)}</tr>`;
+    const rows = members.length > 1 ? members.map(([region, count]) => `<tr><th scope="row" class="region-member">${Site.escapeHtml(Site.REGION_NAME[region] || region)}</th>${cells(count)}</tr>`).join('') : '';
+    return `<tbody>${head}${rows}</tbody>`;
+  }).join('');
+  document.getElementById('coverageTable').innerHTML = `<thead><tr><th scope="col">Region</th><th scope="col">Ads</th><th scope="col">Share</th></tr></thead>${body}`;
 }
 
 function buildConsistency(check) {
