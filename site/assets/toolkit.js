@@ -191,11 +191,11 @@ function buildChecklists() {
   document.querySelectorAll('.checklist[data-key]').forEach(slot => {
     const m = MOTIVATORS.find(x => x.key === slot.dataset.key);
     slot.innerHTML = `
-    <div class="check-card">
-      <div class="check-head">
-        <div class="check-title">${m.name}</div>
-        <div class="check-sub">${m.desc}</div>
-      </div>
+    <details class="check-card">
+      <summary class="check-head">
+        <span class="check-title">${m.name}</span>
+        <span class="check-sub">${m.desc}</span>
+      </summary>
       <div class="check-body">
         ${m.items.map(it => `
           <div class="check-item">
@@ -203,7 +203,7 @@ function buildChecklists() {
             <div class="check-item-text">${fill(it.text)}${it.link ? ` <a href="${it.link}" target="_blank" rel="noopener">Read the evidence<span class="sr-only"> for ${m.name} (opens in a new tab)</span></a>` : ''}</div>
           </div>`).join('')}
       </div>
-    </div>`;
+    </details>`;
   });
 }
 
