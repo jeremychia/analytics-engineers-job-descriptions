@@ -104,6 +104,11 @@
 .also-lead b { background: var(--accent); }
 .also-row em { font-style: normal; text-align: right; font-weight: 700; color: var(--text); }
 
+/* the open questions: what this snapshot cannot answer, with room around each */
+.open-questions .open-label { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2.5rem; }
+.open-list { list-style: none; display: grid; gap: 2.75rem; }
+.open-list p { font-family: var(--font-text); font-size: var(--t-lg); line-height: 1.35; color: var(--text); margin-bottom: 0.6rem; }
+.open-list span { display: block; font-family: var(--font-ui); font-size: var(--t-sm); line-height: 1.6; color: var(--muted); max-width: 52ch; }
 /* the close */
 .chapter-close { padding-bottom: 1rem; }
 .close-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2rem 2.5rem; margin-top: 2.5rem; }
