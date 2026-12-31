@@ -119,9 +119,9 @@ function buildManagerHygiene() {
   ];
   document.getElementById('managerHygieneList').innerHTML = `<div class="hygiene-grid">` + items.map(c => `
     <div class="hygiene-card">
-              <div class="hygiene-label">${c.label}</div>
-        <div class="hygiene-note">${c.note}</div>
-        <div class="sample-text"><span class="sample-text-label">Sample text</span>${c.sample}</div>
+      <div class="hygiene-label">${c.label}</div>
+      <div class="sample-text"><span class="sample-text-label">Sample text</span>${c.sample}</div>
+      <details class="why-it-matters"><summary>Why it matters</summary><p class="hygiene-note">${c.note}</p></details>
     </div>`).join('') + `</div>`;
 }
 
