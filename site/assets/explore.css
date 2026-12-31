@@ -148,7 +148,7 @@ white-space: nowrap;
 .theme-panel > h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 1rem; }
 .theme-intro { font-size: var(--t-base); color: var(--muted); max-width: var(--measure); line-height: 1.75; margin-bottom: 1rem; }
 .theme-intro a { color: var(--accent); }
-.theme-sub { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; margin: 5rem 0 1.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.theme-sub { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; margin: 6rem 0 0.75rem; }
 .theme-part { margin-top: 5rem; }
 .theme-part > h3 { font-family: var(--font-ui); font-size: var(--t-md); font-weight: 700; margin-bottom: 0.75rem; }
 .theme-part > p { font-size: var(--t-sm); color: var(--muted); max-width: var(--measure); line-height: 1.7; margin-bottom: 1.75rem; }
