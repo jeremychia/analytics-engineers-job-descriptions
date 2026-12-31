@@ -94,12 +94,13 @@
   }
   const holds = test => Boolean(test) && test.p < 0.05;
   const strengthWord = effect => (effect >= 0.3 ? 'strong' : effect >= 0.15 ? 'moderate' : effect >= 0.08 ? 'weak' : 'negligible');
-  /* the accent laid over white as a solid colour; a fill too dark for ink and too light for white is deepened until white text reads at 4.5:1 */
+  /* a colour (the accent by default) laid over white as a solid colour; a fill too dark for ink and too light for white is deepened until white text reads at 4.5:1 */
   const luminance = channels => channels.map(channel => channel / 255).map(channel => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)).reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
-  function heatFill(alpha) {
+  const HEAT_GREY = [61, 68, 82];   // the ink, for the columns a grid does not point to
+  function heatFill(alpha, base = [29, 78, 216]) {
     let channels;
     for (let depth = alpha; depth <= 1.0001; depth += 0.01) {
-      channels = [29, 78, 216].map(channel => Math.round(255 - (255 - channel) * depth));
+      channels = base.map(channel => Math.round(255 - (255 - channel) * depth));
       const light = luminance(channels);
       if (light >= 0.235 || light <= 0.18) break;   // ink #1a1d24 clears 4.5:1 above 0.229 and white below 0.183; the margin covers rounding
     }
@@ -165,14 +166,15 @@
   }
 
   function heatGrid(rowSpecs, columnSpecs, cellFor, options = {}) {   // shares in a grid, darker = higher
-    const head = `<tr><td></td>${columnSpecs.map(column => `<th scope="col"${options.rotate ? ' class="sv-rot"' : ''}><span>${escapeHtml(column.label)}</span></th>`).join('')}`
+    const head = `<tr><td></td>${columnSpecs.map((column, j) => `<th scope="col"${options.rotate ? ' class="sv-rot"' : ''}${j === options.focus ? ' data-focus' : ''}><span>${escapeHtml(column.label)}</span></th>`).join('')}`
       + `${options.extra ? `<th scope="col">${escapeHtml(options.extra.label)}</th>` : ''}</tr>`;
     const body = rowSpecs.map((row, i) => `<tr><th scope="row">${escapeHtml(row.label)}</th>${columnSpecs.map((column, j) => {
       const cell = cellFor(i, j);
       if (!cell || !cell.total) return '<td class="sv-empty">–</td>';
       const share = 100 * cell.count / cell.total, alpha = Math.min(1, share / 100) * 0.92;
       const tip = cell.tip || `<b>${Math.round(share)}%</b> ${escapeHtml(row.label)} · ${escapeHtml(column.label)}<br><span>${cell.count} of ${cell.total}</span>`;
-      const fill = heatFill(alpha);
+      const muted = options.focus != null && j !== options.focus;   // with a focus column, only that column is blue and the rest stay pale
+      const fill = muted ? heatFill(alpha * 0.45, HEAT_GREY) : heatFill(alpha);
       return `<td style="background:${fill};color:${Site.textColourOn(fill)}"${cell.self ? ' class="sv-self"' : ''}${tipAttribute(tip)}>${Math.round(share)}</td>`;
     }).join('')}${options.extra ? `<td class="sv-extra">${options.extra.value(i)}</td>` : ''}</tr>`).join('');
     return {
@@ -534,7 +536,8 @@
           { label: 'Describes the interview', plural: 'describe the interview', test: ad => ad.interview_stages != null }, { label: 'Names partner teams', plural: 'name partner teams', test: ad => ad.collaboration_width > 0 },
           { label: 'Names a language requirement', plural: 'name a language requirement', test: ad => ad.language_gate_type && ad.language_gate_type !== 'none' }];
         const regions = regionGroups(rows, 10), groups = [{ label: 'All ads', items: rows }, ...regions];
-        const grid = heatGrid(groups.map(group => ({ label: `${group.label} (${group.items.length})` })), COLUMNS, (i, j) => ({ count: groups[i].items.filter(COLUMNS[j].test).length, total: groups[i].items.length }));
+        const grid = heatGrid(groups.map(group => ({ label: `${group.label} (${group.items.length})` })), COLUMNS, (i, j) => ({ count: groups[i].items.filter(COLUMNS[j].test).length, total: groups[i].items.length }),
+          { focus: 0, note: 'Each cell is a share of ads, in percent. Darker means a higher share. The pay column is blue.' });
         const test = chiSquare(regions.map(region => [region.items.filter(statesPay).length, region.items.filter(ad => !statesPay(ad)).length]));
         const told = COLUMNS.map(column => ({ label: column.plural, share: percent(rows.filter(column.test).length, rows.length) })).sort((a, b) => b.share - a.share);
         const payByRegion = regions.filter(region => region.items.length >= 30 && region.key !== 'other').map(region => [region.label, percent(region.items.filter(statesPay).length, region.items.length)]).sort((a, b) => b[1] - a[1]);
