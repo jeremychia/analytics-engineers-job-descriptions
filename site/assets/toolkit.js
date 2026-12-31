@@ -86,8 +86,8 @@ function buildHygiene() {
   ];
   document.getElementById('hygieneGrid').innerHTML = cards.map(c => `
     <div class="hygiene-card">
-      <div class="hygiene-stat">${c.stat}</div>
-      <div class="hygiene-label">${c.label}${c.warn ? ' <span class="hygiene-flag">Check first</span>' : ''}</div>
+      <div class="hygiene-stat">${c.stat}${c.warn ? ' <span class="hygiene-flag">Check first</span>' : ''}</div>
+      <div class="hygiene-label">${c.label}</div>
       <div class="stat-bar-track"><div class="stat-bar-fill${c.warn ? ' warn' : ''}" style="width:${c.bar}%"></div></div>
       <div class="hygiene-note" style="margin-top:0.6rem">${c.note}</div>
     </div>`).join('');
