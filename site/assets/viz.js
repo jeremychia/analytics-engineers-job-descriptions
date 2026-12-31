@@ -874,7 +874,7 @@
     const rows = view.rows(), out = card.build(rows, settings, story);
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id),
+      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id), more: Site.moreLink(step.parentElement),
         source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
