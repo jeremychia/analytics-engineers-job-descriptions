@@ -99,7 +99,7 @@
 
 <section class="chapter chapter-wide" id="salary">
   <h2>How pay is handled</h2>
-  <p>Few ads state the pay, so the pay charts are small. There are two views. The first shows yearly ranges exactly as stated, with nothing converted or guessed. The second puts every stated figure in euros a year. It converts other currencies at fixed rates, not the rate on the day. Where an ad states no pay period, it guesses monthly when the figure is under 12,000 euros. Every guessed figure is marked in that chart.</p>
+  <p>Only {% fact n_pay_stated %} of the {% fact n_ads %} ads ({% fact pay_stated_share %}%) state a pay range, so the pay charts are small. There are two views. The first shows yearly ranges exactly as stated, with nothing converted or guessed. The second puts every stated figure in euros a year. It converts other currencies at fixed rates, not the rate on the day. {% fact n_pay_no_period %} of the {% fact n_pay_stated %} ranges don't say whether they are monthly or yearly. For those, it guesses monthly when the figure is under 12,000 euros, and marks every guessed figure in that chart.</p>
 </section>
 
 <section class="chapter chapter-wide" id="limits">
