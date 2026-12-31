@@ -28,7 +28,7 @@
 .sample-seg { display: flex; align-items: center; padding: 0 0.4rem; font-size: var(--t-xs); font-weight: 600; white-space: nowrap; overflow: hidden; }
 .sample-small { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-size: var(--t-xs); color: var(--muted); }
 .sample-small i { display: inline-block; width: 10px; height: 10px; margin-right: 0.3rem; border-radius: 2px; vertical-align: -1px; }
-.key-findings-box { margin: 3rem 0 0.5rem; padding: 1.75rem 2rem; background: var(--surface); border-radius: var(--r-md); }
+.key-findings-box { margin: 3.5rem 0 0.5rem; }
 .key-findings-box:empty { display: none; }
 .key-findings-head { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
 .key-findings { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.75rem; font-family: var(--font-ui); font-size: var(--t-sm); line-height: 1.45; }
@@ -92,8 +92,7 @@
 @media (max-width: 640px) { .advice { grid-template-columns: 1fr; } }
 
 /* more findings in one line each */
-.also { margin-top: 3rem; padding: 1.75rem 2rem; background: var(--surface); border-radius: var(--r-md); }
-@media (max-width: 600px) { .also { padding: 1.25rem; } }
+.also { margin-top: 3.5rem; }
 .also h3 { font-family: var(--font-ui); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 1rem; }
 .also ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 1.75rem 2.5rem; }
 .also a { color: var(--text); font-size: var(--t-sm); line-height: 1.6; text-decoration: none; }
@@ -109,8 +108,8 @@
 
 /* the close */
 .chapter-close { padding-bottom: 1rem; }
-.close-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
-.close-card { background: var(--surface); border-radius: var(--r-md); padding: 1.5rem 1.6rem; font-size: var(--t-sm); line-height: 1.7; }
+.close-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 2rem 2.5rem; margin-top: 2.5rem; }
+.close-card { font-size: var(--t-sm); line-height: 1.7; }
 .close-card b { display: block; font-family: var(--font-ui); margin-bottom: 0.6rem; }
 .close-card { display: flex; flex-direction: column; }
 .close-card a:first-of-type { margin-top: auto; padding-top: 0.75rem; }
