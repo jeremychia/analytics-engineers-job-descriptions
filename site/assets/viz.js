@@ -864,7 +864,7 @@
     const body = table.rows.map(row => `<tr>${row.map((cell, i) => (i ? `<td>${escapeHtml(cell)}</td>` : `<th scope="row">${escapeHtml(cell)}</th>`)).join('')}</tr>`).join('');
     return `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Table of the numbers, scrolls sideways"><table class="sv-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>` + (name ? csvLink(table, name) : '');
   }
-  const numbersHtml = (table, name) => (table ? `<details class="rel-details" data-keep="numbers"><summary>Show the numbers</summary><div class="rel-details-body">${numbersTable(table, name)}</div></details>` : '');
+  const numbersHtml = (table, name) => (table ? `<details class="rel-details" data-keep="numbers"><summary>The table behind the chart</summary><div class="rel-details-body">${numbersTable(table, name)}</div></details>` : '');
   const settingsFor = card => view.settings[card.id]
     || (view.settings[card.id] = Object.fromEntries((card.controls || []).map(control => [control.key, Array.isArray(control.initial) ? control.initial.slice() : control.initial])));
   function renderCard(step, card, story) {
@@ -879,7 +879,7 @@
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
       panel.innerHTML = panelContent({ question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
-        tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || '') + numbersHtml(out.chart.table, card.id) });
+        tips: out.tips, wide: card.wide, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
     }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });
     if (focused && focused.control) {
