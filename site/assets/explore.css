@@ -199,5 +199,5 @@ white-space: nowrap;
 .orient-note { margin-top: 1.25rem; font-size: var(--t-sm); color: var(--muted); line-height: 1.6; }
 @media (max-width: 760px) { .orientation-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
 /* links into a theme stop below the sticky filter bar */
-.theme-panel, .theme-part, .theme-sub, .page-data .rel-panel, .null-card { scroll-margin-top: 7.5rem; }
-@media (max-width: 760px) { .theme-panel, .theme-part, .theme-sub, .page-data .rel-panel, .null-card { scroll-margin-top: 1rem; } }
+.theme-panel, .theme-part, .theme-sub, .page-data .rel-panel, .null-card, .step-nav { scroll-margin-top: 7.5rem; }
+@media (max-width: 760px) { .theme-panel, .theme-part, .theme-sub, .page-data .rel-panel, .null-card, .step-nav { scroll-margin-top: 1rem; } }

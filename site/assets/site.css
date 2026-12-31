@@ -302,3 +302,7 @@ details.rel-details summary:hover { color: var(--text); }
 .tt-field { margin-bottom: 0.45rem; }
 .tt-label { font-size: var(--t-xs); color: #6b9ef7; margin-bottom: 0.1rem; }
 .tt-quote { font-style: italic; color: #b8c4d8; font-size: var(--t-xs); }
+
+/* the keyboard hint shows only where there is a keyboard and a mouse */
+.key-hint { display: none; margin-top: 0.75rem; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .key-hint { display: block; } }
