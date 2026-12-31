@@ -42,7 +42,8 @@ renderHeroQuote(document.getElementById('heroQuote'));
     atStart: () => current() > 0 && pages[current()].getBoundingClientRect().top >= 0,
   });
 })();
-Site.load(['ads', 'themes']).then(([ads, themes]) => {
+Site.load(['ads', 'themes', 'consistency']).then(([ads, themes, consistency]) => {
+  Site.setConsistency(consistency);
   Panels.prepare(ads, themes);
   JDViz.init({ rows: () => ads, themes });
   const panels = Object.fromEntries(Panels.relationships(ads).map(panel => [panel.id, panel]));
