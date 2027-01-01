@@ -30,4 +30,4 @@ GitHub Pages runs the same build on every push to `main` that touches the site o
 
 ## Data
 
-The build writes the data as scripts under `dist/data/`, so pages also open from disk. `ads.js` and `themes.js` load on every page; `quotes.js` and `evidence.js` load on the data page only, after it first renders. The downloads `data.json`, `responsibility_classification.json` and `data/ads.csv` are copied alongside.
+The build writes the data as scripts under `dist/data/`, so pages also open from disk. `ads.js` and `themes.js` load on every page; `quotes.js` and `evidence.js` load on the data page only, after it first renders. The build also writes `sitemap.xml`, and each page's `<head>` carries a canonical link and schema.org JSON-LD for the page and the dataset, from `structured_data()`. The downloads `data.json`, `responsibility_classification.json` and `data/ads.csv` are copied alongside.
