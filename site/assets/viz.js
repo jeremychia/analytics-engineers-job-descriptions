@@ -300,6 +300,101 @@
   const LOADING = { stat: 'Loading the duties read from each ad…', test: countLine('loading…'), takeaway: '', method: '', chart: { html: note('Loading the duties read from each ad…'), table: null } };
 
   /* ── the cards; each slot on a page lists the ones it shows ── */
+  /* ── the pair scan: every field crossed with every other, one χ² test each, Holm-corrected across all of them ── */
+  const PAIR_KINDS = [['all', 'All kinds'], ['reading×reading', 'Reading × reading'], ['reading×tool', 'Reading × tool'], ['duty×reading', 'Reading × duty'],
+    ['tool×tool', 'Tool × tool'], ['duty×duty', 'Duty × duty'], ['duty×tool', 'Tool × duty']];
+  const PAIR_READINGS = ['data_team_maturity', 'autonomy_level', 'greenfield_vs_fix', 'velocity_vs_rigour', 'domain_risk', 'stakeholder_orientation', 'jd_authorship',
+    'ai_role', 'testing_framing', 'loss_aversion_framing', 'work_arrangement', 'language_gate_type', 'urgency', 'role_type'];
+  const SAME_SIGNAL = new Set(['stack|has_dbt', 'stack|has_power_bi', 'stack|has_fabric_synapse', 'has_dbt|has_dbt_cloud']);
+  const yesNo = (yes, no) => value => (value === 'yes' ? yes : no);
+  function pairVariables(rows) {
+    const named = key => value => (DIMENSION[key] && DIMENSION[key].name[value]) || String(value).replace(/_/g, ' ');
+    const labelOf = key => (DIMENSION[key] ? DIMENSION[key].label : key.charAt(0).toUpperCase() + key.slice(1).replace(/_/g, ' '));
+    const toolName = key => (TOOLS.find(([, field]) => field === key) || [key.slice(4).replace(/_/g, ' ')])[0];
+    const region = ad => { const group = DERIVED.geo_macro(ad); return group === 'other' ? null : group; };   // global-remote and unclear ads stay out, as in the region panels
+    return [
+      ...PAIR_READINGS.map(key => ({ key, kind: 'reading', field: key, code: key, label: labelOf(key), value: ad => ad[key] || null, name: named(key) })),
+      { key: 'level', kind: 'reading', field: 'seniority', code: 'seniority', label: 'Level', value: DERIVED.level, name: named('level') },
+      { key: 'geo_macro', kind: 'reading', field: 'geo_region', code: 'geo_region', label: 'Region', value: region, name: named('geo_macro') },
+      { key: 'stack', kind: 'reading', field: 'has_dbt', code: 'has_dbt+has_power_bi', label: 'Stack', value: DERIVED.stack, name: named('stack') },
+      { key: 'pay', kind: 'reading', field: 'salary_min', code: 'salary_min', label: 'Pay stated', value: ad => (statesPay(ad) ? 'yes' : 'no'), name: yesNo('states the pay', 'no pay stated') },
+      { key: 'interview', kind: 'reading', field: 'interview_stages', code: 'interview_stages', label: 'Interview described', value: ad => (ad.interview_stages != null ? 'yes' : 'no'), name: yesNo('describes the interview', 'no interview described') },
+      { key: 'ad_language', kind: 'reading', field: 'jd_language', code: 'jd_language', label: 'Ad language', value: ad => (ad.jd_language ? (ad.jd_language === 'en' ? 'yes' : 'no') : null), name: yesNo('written in English', 'in another language') },
+      ...Object.keys(rows[0] || {}).filter(key => key.startsWith('has_')).map(key => ({ key, kind: 'tool', field: key, code: key, label: toolName(key),
+        value: ad => (isTrue(ad[key]) ? 'yes' : 'no'), name: yesNo(`names ${toolName(key)}`, `does not name ${toolName(key)}`) })),
+      // a duty theme counts English-language ads only: the phrase lists are in English, so other ads would seem to list less
+      ...THEMES.map(([theme, label]) => ({ key: `duty:${theme}`, theme, kind: 'duty', field: 'duty_themes', code: 'duty_themes', label,
+        value: ad => (hasDuties(ad) && ad.jd_language === 'en' ? (listsTheme(ad, theme) ? 'yes' : 'no') : null), name: yesNo(`lists ${lower(label)}`, `does not list ${lower(label)}`) })),
+    ];
+  }
+  const sameSignal = (a, b) => SAME_SIGNAL.has(`${a.key}|${b.key}`) || SAME_SIGNAL.has(`${b.key}|${a.key}`)
+    || (view.overlaps || []).some(([theme, key]) => (a.theme === theme && b.key === key) || (b.theme === theme && a.key === key));
+  const holdsIn = test => Boolean(test) && test.p < 0.05 && test.effect >= 0.10;
+  const formatV = effect => (Math.abs(effect - 0.10) < 0.005 ? (Math.floor(effect * 1000) / 1000).toFixed(3) : effect.toFixed(2));   // near the 0.10 bar, never round a miss up to a pass
+  function thinShare(table) {   // the share of cells whose expected count is below 5, once empty rows and columns are dropped
+    const grid = table.filter(row => row.some(Boolean)), columns = grid[0].map((_, j) => j).filter(j => grid.some(row => row[j]));
+    const total = grid.flat().reduce((sum, count) => sum + count, 0), rowTotals = grid.map(row => row.reduce((sum, count) => sum + count, 0));
+    const columnTotals = columns.map(j => grid.reduce((sum, row) => sum + row[j], 0));
+    const cells = rowTotals.flatMap(rowTotal => columnTotals.map(columnTotal => rowTotal * columnTotal / total));
+    return cells.filter(expected => expected < 5).length / cells.length;
+  }
+  function biggestGap(result) {   // the group of 30 ads or more whose share differs most from all ads, read both ways round
+    let best = null;
+    const consider = (across, down, grid) => {
+      const total = grid.flat().reduce((sum, count) => sum + count, 0), columnTotals = down.values.map((_, j) => grid.reduce((sum, row) => sum + row[j], 0));
+      grid.forEach((row, i) => {
+        const size = row.reduce((sum, count) => sum + count, 0);
+        if (size < 30) return;
+        row.forEach((count, j) => {
+          if (down.values[j] === 'no' && down.values.includes('yes')) return;   // a yes-or-no field is read on its yes side
+          const gap = Math.abs(count / size - columnTotals[j] / total);
+          if (!best || gap > best.gap) best = { gap, text: `${across.name(across.values[i])} → ${percent(count, size)}% ${down.name(down.values[j])} (${percent(columnTotals[j], total)}% overall)` };
+        });
+      });
+    };
+    consider(result.a, result.b, result.table);
+    consider(result.b, result.a, result.b.values.map((_, j) => result.table.map(row => row[j])));
+    return best ? best.text : '';
+  }
+  const pairCache = new WeakMap();
+  function scanPairs(rows) {   // cached per set of rows, so paging and the kind filter do not rerun two thousand tests
+    if (pairCache.has(rows)) return pairCache.get(rows);
+    const coded = pairVariables(rows).map(variable => {
+      const values = [], codes = rows.map(ad => {
+        const value = variable.value(ad);
+        if (value == null) return -1;
+        if (!values.includes(value)) values.push(value);
+        return values.indexOf(value);
+      });
+      return { ...variable, values, codes };
+    });
+    const europe = rows.map(ad => DERIVED.geo_macro(ad) === 'europe');
+    const count = (a, b, keep) => {
+      const table = a.values.map(() => b.values.map(() => 0));
+      for (let i = 0; i < rows.length; i++) if ((!keep || keep[i]) && a.codes[i] >= 0 && b.codes[i] >= 0) table[a.codes[i]][b.codes[i]]++;
+      return table;
+    };
+    const results = [];
+    let skipped = 0;
+    coded.forEach((a, i) => coded.slice(i + 1).forEach(b => {
+      if (a.values.length < 2 || b.values.length < 2) return;
+      if (sameSignal(a, b)) { skipped++; return; }
+      const table = count(a, b), test = chiSquare(table);
+      if (!test) return;
+      const regional = a.key === 'geo_macro' || b.key === 'geo_macro';
+      results.push({ a, b, table, test, kind: [a.kind, b.kind].sort().join('×'), thin: thinShare(table), inEurope: regional ? null : chiSquare(count(a, b, europe)) || undefined });
+    }));
+    const adjusted = holm(results.map(result => result.test.p));
+    results.forEach((result, index) => {
+      result.holm = adjusted[index];
+      result.verdict = result.holm >= 0.05 ? 'not' : result.test.effect < 0.10 ? 'weak' : result.thin > 0.2 ? 'thin' : 'holds';
+    });
+    results.sort((x, y) => y.test.effect - x.test.effect);
+    const scan = { results, skipped, variables: coded.length };
+    pairCache.set(rows, scan);
+    return scan;
+  }
+
   const CARDS = [
     {
       id: 'titles', wide: true,
@@ -777,6 +872,43 @@
       act(settings, action, value) { if (action === 'more') settings.shown += Number(value); },
     },
     {
+      id: 'pairs', wide: true,
+      question: 'Every pair of fields, tested: which ones go together beyond chance?',
+      controls: [{ key: 'kind', label: 'Pairs of', options: PAIR_KINDS, initial: 'all' },
+        { key: 'verdict', label: 'Show', options: [['holds', 'Hold'], ['weak', 'Significant, weak'], ['thin', 'Significant, thin cells'], ['not', 'Not significant']], initial: 'holds' },
+        { key: 'shown', hidden: true, initial: 25 }],
+      build(rows, settings) {
+        if (!view.themeSets) return LOADING;
+        const scan = scanPairs(rows), results = scan.results, tally = verdict => results.filter(result => result.verdict === verdict).length;
+        const held = results.filter(result => result.verdict === 'holds'), strongest = held[0];
+        const checked = held.filter(result => result.inEurope), inEurope = checked.filter(result => holdsIn(result.inEurope)).length;
+        const listed = results.filter(result => result.verdict === settings.verdict && (settings.kind === 'all' || result.kind === settings.kind));
+        const remaining = listed.length - settings.shown;
+        const code = variable => `<a href="methodology.html#field-${escapeHtml(variable.field)}"><code>${escapeHtml(variable.code)}</code></a>`;
+        const europeCell = result => (result.inEurope === null ? '–' : result.inEurope === undefined ? 'too few' : `${holdsIn(result.inEurope) ? 'holds' : 'does not'} (V=${formatV(result.inEurope.effect)})`);
+        const body = listed.slice(0, settings.shown).map(result => {
+          const gap = biggestGap(result);
+          return `<tr><th scope="row">${code(result.a)} × ${code(result.b)}<span class="sv-pair-label">${escapeHtml(result.a.label)} × ${escapeHtml(result.b.label)}</span></th>`
+            + `<td>${formatCount(result.test.n)}</td><td>${formatV(result.test.effect)}</td><td>${formatP(result.holm)}</td><td class="sv-pair-gap">${gap ? escapeHtml(gap) : '–'}</td><td>${europeCell(result)}</td></tr>`;
+        }).join('');
+        const table = `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Pairs of fields, scrolls sideways"><table class="sv-table sv-pairs"><thead><tr><th scope="col">Pair</th><th scope="col">Ads</th><th scope="col">V</th><th scope="col">Holm p</th><th scope="col">Biggest gap</th><th scope="col">Within Europe</th></tr></thead><tbody>${body}</tbody></table></div>`;
+        const download = { head: ['field_a', 'field_b', 'ads', 'chi_square', 'df', 'p', 'holm_p', 'cramers_v', 'share_of_cells_expected_below_5', 'verdict', 'europe_v', 'europe_p', 'biggest_gap'],
+          rows: results.map(result => [result.a.key, result.b.key, result.test.n, result.test.statistic.toFixed(2), result.test.freedom, result.test.p, result.holm, result.test.effect.toFixed(3), result.thin.toFixed(2), result.verdict,
+            result.inEurope ? result.inEurope.effect.toFixed(3) : '', result.inEurope ? result.inEurope.p : '', biggestGap(result) || '']) };
+        const byKind = PAIR_KINDS.slice(1).map(([kind, label]) => `${lower(label)} ${held.filter(result => result.kind === kind).length}`).join(', ');
+        return {
+          stat: `${formatCount(results.length)} pairs tested from ${scan.variables} fields. ${formatCount(held.length)} hold, ${tally('weak')} are significant but weak, ${tally('thin')} are significant but rest on thin cells, and ${formatCount(tally('not'))} are not significant. ${scan.skipped} more pairs are left out because both sides measure the same signal. The pairs that hold, by kind: ${byKind}.`,
+          test: countLine(`χ² test of independence on every pair, Holm-corrected across all ${formatCount(results.length)} tests; "hold" means Holm p below 0.05, Cramér's V of 0.10 or more, and no more than a fifth of cells expected below 5`),
+          takeaway: strongest ? `${formatCount(held.length)} of ${formatCount(results.length)} pairs hold. The strongest is ${escapeHtml(strongest.a.label.toLowerCase())} × ${escapeHtml(strongest.b.label.toLowerCase())}, V=${formatV(strongest.test.effect)}. ${inEurope} of the ${checked.length} that can be checked still hold within European ads alone.` : 'No pair holds under these filters.',
+          method: `Every field is crossed with every other: the classifier's readings, level, region, stack, whether the ad states the pay or the interview, the ad's language, each tool flag and each kind of duty. A pair is tested only where at least 30 ads have a value on both sides. Duty themes count English-language ads only: their phrase lists are in English, so an ad in another language would seem to list fewer duties. Pairs that would measure one signal twice are left out: a stack and the tools that define it, and each duty theme whose phrases match a classification's own rules. The Holm correction runs across every pair tested, whatever the filter above shows. "Biggest gap" is the group, of 30 ads or more, whose share differs most from all ads. "Within Europe" reruns the test on European ads only, without a further correction, as a check that region is not behind the link. Tools and duties that appear together often share a cause: read those rows as co-occurrence. The readings come from one model reading one text, so two readings can move together partly because of how the model reads, and a pair with the ad's language can reflect how it reads other languages. Readings marked rough on the methodology page are included.`,
+          chart: { html: `<div>${listed.length ? table : note('No pairs of this kind have this verdict under these filters.')}`
+            + (remaining > 0 ? `<button type="button" class="sv-opt sv-more" data-act="more" data-v="25">Show ${Math.min(25, remaining)} more of ${remaining}</button>` : '')
+            + `<p>${csvLink(download, 'every-pair-tested')}</p></div>`, table: null },
+        };
+      },
+      act(settings, action, value) { if (action === 'more') settings.shown += Number(value); },
+    },
+    {
       id: 'record',
       fields: settings => ['jd_id', 'company', 'geo_region', 'jd_language', ...(settings.split === 'level' ? ['level'] : [])],
       question: 'Which ads sit behind these numbers, and when were they saved?',
@@ -937,6 +1069,7 @@
       if (PHONE.addEventListener) PHONE.addEventListener('change', () => JDViz.refresh());   // redraw the line charts when the screen crosses the phone width
       view.rows = options.rows;
       if (options.themes) view.themeSets = options.themes;
+      if (options.overlaps) view.overlaps = options.overlaps;
       view.ready = true;
       JDViz.refresh();
     },

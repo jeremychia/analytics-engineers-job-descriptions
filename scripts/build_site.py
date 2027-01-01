@@ -10,6 +10,7 @@ Reads analysis/data.json and analysis/responsibility_classification.json (made b
 so the GitHub Pages workflow runs it as is.
 """
 import argparse
+import ast
 import csv
 import functools
 import hashlib
@@ -151,6 +152,13 @@ def facts_for(ads, classification):
     }
 
 
+def overlap_pairs():
+    """The duty-theme and classification pairs that would measure one signal twice, as analysis/responsibility_taxonomy.py lists them."""
+    tree = ast.parse((ANALYSIS / "responsibility_taxonomy.py").read_text(encoding="utf-8"))
+    node = next(node for node in tree.body if isinstance(node, ast.Assign) and any(getattr(target, "id", "") == "OVERLAP_PAIRS" for target in node.targets))
+    return sorted(ast.literal_eval(node.value))
+
+
 def write_data(ads, classification):
     """The data files the pages load, plus the full downloads."""
     out = DIST / "data"
@@ -162,6 +170,7 @@ def write_data(ads, classification):
         "quotes": classification.get("bullets_by_theme", {}),
         "evidence": {ad["jd_id"]: ad.get("evidence") or {} for ad in ads},
         "consistency": consistency_rows(),
+        "overlaps": overlap_pairs(),
     }
     for name, value in files.items():
         (out / f"{name}.js").write_text(as_script(name, value), encoding="utf-8")
