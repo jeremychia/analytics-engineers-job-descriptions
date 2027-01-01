@@ -808,11 +808,11 @@
   function figures(rows) {
     const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior').length, seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
     const ai = rows.filter(asksForAi).length, pay = rows.filter(statesPay).length;
-    return [
+    return [   // share and ratio feed the shareable picture: a square per percent, or one square per ad in the ratio
       { key: 'titles', value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words and spellings are tidied', link: '#job' },
-      { key: 'ai', value: `${percent(ai, rows.length)}%`, label: 'of ads ask for AI in some form', link: '#ai' },
-      { key: 'pay', value: `${percent(pay, rows.length)}%`, label: 'of ads state the pay', link: '#unsaid' },
-      { key: 'juniors', value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', label: 'senior ads for every junior ad', link: '#door' },
+      { key: 'ai', value: `${percent(ai, rows.length)}%`, share: percent(ai, rows.length), label: 'of ads ask for AI in some form', link: '#ai' },
+      { key: 'pay', value: `${percent(pay, rows.length)}%`, share: percent(pay, rows.length), label: 'of ads state the pay', link: '#unsaid' },
+      { key: 'juniors', value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', ratio: juniors ? Math.round(seniorPlus / juniors) : null, label: 'senior ads for every junior ad', link: '#door' },
     ];
   }
   function savedSpan(rows) {   // "April to November 2026", from the dates the ads were saved
@@ -926,8 +926,9 @@
   }
   function renderFigures(slot) {
     const chapterOf = link => { const number = document.querySelector(`${link} .chapter-num`); return number ? number.textContent.trim() : ''; };
-    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>`
+    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li data-figure="${item.key}"><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>`
       + `${chapterOf(item.link) ? `<em class="figures-go">Read chapter ${chapterOf(item.link)}<i aria-hidden="true"> →</i></em>` : ''}</a></li>`).join('')}</ol>`;
+    slot.dispatchEvent(new CustomEvent('figures-drawn'));   // lets the share buttons come back after a redraw
   }
 
   /* ── page API ── */
