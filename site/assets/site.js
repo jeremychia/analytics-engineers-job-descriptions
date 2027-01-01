@@ -71,7 +71,7 @@ window.Site = (function () {
     work_arrangement: { reading: 'Where you work', values: 'remote, hybrid, office, not stated', rule: 'The work policy the ad states. A city with no policy counts as not stated.' },
     language_gate_type: { reading: 'Language', values: 'required, a plus, none named', rule: 'Languages other than English only.' },
     language_gate_languages: { rule: 'The languages other than English that the ad names.' },
-    duty_themes: { rule: 'Each duty line, copied word for word from the ad, is matched against fixed phrase lists for each kind of work, not a model. A line can match more than one kind.' },
+    duty_themes: { rule: 'Each duty line, copied word for word from the ad, is matched against fixed phrase lists for each kind of work, not a model. A line can match more than one kind. The lists are in English, so only English-language ads are counted.' },
     geo_region: { rule: 'A region bucket derived from the ad\'s location text by fixed rules. An ad with no clear location counts as other.' },
     salary_min: { rule: 'The lowest pay figure the ad states, in its own currency. Empty when the ad states none. Never inferred.' },
     salary_max: { rule: 'The highest pay figure the ad states, in its own currency. Empty when the ad states none. Never inferred.' },

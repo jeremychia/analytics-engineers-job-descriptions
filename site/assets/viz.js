@@ -322,9 +322,8 @@
       { key: 'ad_language', kind: 'reading', field: 'jd_language', code: 'jd_language', label: 'Ad language', value: ad => (ad.jd_language ? (ad.jd_language === 'en' ? 'yes' : 'no') : null), name: yesNo('written in English', 'in another language') },
       ...Object.keys(rows[0] || {}).filter(key => key.startsWith('has_')).map(key => ({ key, kind: 'tool', field: key, code: key, label: toolName(key),
         value: ad => (isTrue(ad[key]) ? 'yes' : 'no'), name: yesNo(`names ${toolName(key)}`, `does not name ${toolName(key)}`) })),
-      // a duty theme counts English-language ads only: the phrase lists are in English, so other ads would seem to list less
       ...THEMES.map(([theme, label]) => ({ key: `duty:${theme}`, theme, kind: 'duty', field: 'duty_themes', code: 'duty_themes', label,
-        value: ad => (hasDuties(ad) && ad.jd_language === 'en' ? (listsTheme(ad, theme) ? 'yes' : 'no') : null), name: yesNo(`lists ${lower(label)}`, `does not list ${lower(label)}`) })),
+        value: ad => (hasDuties(ad) ? (listsTheme(ad, theme) ? 'yes' : 'no') : null), name: yesNo(`lists ${lower(label)}`, `does not list ${lower(label)}`) })),
     ];
   }
   const sameSignal = (a, b) => SAME_SIGNAL.has(`${a.key}|${b.key}`) || SAME_SIGNAL.has(`${b.key}|${a.key}`)

@@ -23,9 +23,9 @@
   <div class="funnel">
     <div class="funnel-row"><span class="funnel-label">Collected</span><span class="funnel-bar"><span class="funnel-kept" style="width: 100%"></span></span><span class="funnel-n">{% fact n_collected %}</span></div>
     <div class="funnel-row"><span class="funnel-label">Analysed</span><span class="funnel-bar"><span class="funnel-kept" style="width: {% fact width_analysed %}%"></span><span class="funnel-cut" style="width: {% fact width_set_aside %}%"></span></span><span class="funnel-n">{% fact n_ads %}<small>{% fact n_set_aside %} set aside, at most {% fact employer_cap %} per employer</small></span></div>
-    <div class="funnel-row funnel-last"><span class="funnel-label">Duties read</span><span class="funnel-bar"><span class="funnel-kept" style="width: {% fact width_with_duties %}%"></span><span class="funnel-cut" style="width: {% fact width_without_duties %}%"></span></span><span class="funnel-n">{% fact n_with_duties %}<small>{% fact n_without_duties %} had no list of duties</small></span></div>
+    <div class="funnel-row funnel-last"><span class="funnel-label">Duties read</span><span class="funnel-bar"><span class="funnel-kept" style="width: {% fact width_with_duties %}%"></span><span class="funnel-cut" style="width: {% fact width_without_duties %}%"></span></span><span class="funnel-n">{% fact n_with_duties %}<small>{% fact n_no_duty_list %} had no list of duties, {% fact n_duties_other_language %} not in English</small></span></div>
   </div>
-  <p class="funnel-note">The ads were saved from {% fact first_saved %} to {% fact last_saved %}, and few drop out on the way. Charts about duties count the {% fact n_with_duties %} ads whose duties were read, {% fact n_bullets %} duty lines in all. The rest count all {% fact n_ads %}.</p>
+  <p class="funnel-note">The ads were saved from {% fact first_saved %} to {% fact last_saved %}, and few drop out on the way. Charts about duties count the {% fact n_with_duties %} English-language ads whose duties were read, {% fact n_bullets %} duty lines in all. The rest count all {% fact n_ads %}.</p>
 </section>
 
 <section class="chapter chapter-wide" id="collected">
@@ -56,7 +56,7 @@
     <thead><tr><th scope="col">Reading</th><th scope="col">Values</th><th scope="col">What decides it</th></tr></thead>
     <tbody id="readingsTable"></tbody>
   </table></div>
-  <p><b>Duties are read differently.</b> Each ad's list of responsibilities is copied word for word. Each line is then matched against {% fact n_themes %} kinds of work with fixed phrase lists, not a model. A line can match more than one kind. <b>Tools</b> are read by the classifier, except git, CI/CD, the three clouds, semantic layers and Lightdash, which are a keyword match over the full text. Either way, naming a tool is not the same as requiring it.</p>
+  <p><b>Duties are read differently.</b> Each ad's list of responsibilities is copied word for word. Each line is then matched against {% fact n_themes %} kinds of work with fixed phrase lists, not a model. A line can match more than one kind. The phrase lists are in English, so only English-language ads are counted. <b>Tools</b> are read by the classifier, except git, CI/CD, the three clouds, semantic layers and Lightdash, which are a keyword match over the full text. Either way, naming a tool is not the same as requiring it.</p>
 </section>
 
 <section class="chapter chapter-wide" id="reliability">

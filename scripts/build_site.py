@@ -121,13 +121,21 @@ def employer_cap():
     return int(match.group(1))
 
 
+def duty_sets(ads, classification):
+    """Each English-language ad's duty themes: the phrase lists are in English, so an ad in another language would seem to list fewer duties."""
+    sets = classification.get("jd_theme_sets", {})
+    return {ad["jd_id"]: sets[ad["jd_id"]] for ad in ads if ad.get("jd_language") == "en" and ad["jd_id"] in sets}
+
+
 def facts_for(ads, classification):
     """Every figure a page template quotes; pages compute the rest live from the same data files."""
     dates = saved_dates(ads)
     collected = sum(1 for folder in CORPUS.iterdir() if folder.is_dir() and (folder / f"{folder.name}.json").exists())
     first, last = dates[0], dates[-1]
     span = f"{MONTHS[int(first[5:7]) - 1]} to {MONTHS[int(last[5:7]) - 1]} {last[:4]}" if first[:4] == last[:4] else f"{day(first)} to {day(last)}"
-    with_duties = sum(1 for ad in ads if ad["jd_id"] in classification.get("jd_theme_sets", {}))
+    read = duty_sets(ads, classification)
+    with_duties = len(read)
+    other_language = sum(1 for ad in ads if ad.get("jd_language") != "en" and ad["jd_id"] in classification.get("jd_theme_sets", {}))
     pay_stated = [ad for ad in ads if ad.get("salary_min") and ad.get("salary_max")]   # the site's own "states the pay" rule
     return {
         "n_ads": f"{len(ads):,}",
@@ -140,11 +148,13 @@ def facts_for(ads, classification):
         "saved_span": span,
         "n_with_duties": f"{with_duties:,}",
         "n_without_duties": f"{len(ads) - with_duties:,}",
+        "n_no_duty_list": f"{len(ads) - with_duties - other_language:,}",
+        "n_duties_other_language": f"{other_language:,}",
         "width_analysed": f"{100 * len(ads) / collected:.1f}",   # the funnel on the methodology page, as shares of the ads collected
         "width_set_aside": f"{100 * (collected - len(ads)) / collected:.1f}",
         "width_with_duties": f"{100 * with_duties / collected:.1f}",
         "width_without_duties": f"{100 * (len(ads) - with_duties) / collected:.1f}",
-        "n_bullets": f"{classification.get('total_bullets_extracted', 0):,}",
+        "n_bullets": f"{sum(len(ad.get('responsibilities') or []) for ad in ads if ad['jd_id'] in read):,}",
         "n_pay_stated": f"{len(pay_stated):,}",
         "pay_stated_share": f"{round(100 * len(pay_stated) / len(ads))}",
         "n_pay_no_period": f"{sum(1 for ad in pay_stated if ad.get('salary_period') not in ('annual', 'monthly', 'hourly')):,}",
@@ -164,10 +174,11 @@ def write_data(ads, classification):
     out = DIST / "data"
     out.mkdir(parents=True)
     slim = [{key: value for key, value in ad.items() if key not in HEAVY_FIELDS} for ad in ads]
+    read = duty_sets(ads, classification)
     files = {
         "ads": slim,
-        "themes": classification.get("jd_theme_sets", {}),
-        "quotes": classification.get("bullets_by_theme", {}),
+        "themes": read,
+        "quotes": {theme: [quote for quote in quotes if quote["jd_id"] in read] for theme, quotes in classification.get("bullets_by_theme", {}).items()},
         "evidence": {ad["jd_id"]: ad.get("evidence") or {} for ad in ads},
         "consistency": consistency_rows(),
         "overlaps": overlap_pairs(),
