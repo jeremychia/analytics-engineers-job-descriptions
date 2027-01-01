@@ -805,13 +805,14 @@
   const CARD_BY_ID = Object.fromEntries(CARDS.map(card => [card.id, card]));
 
   /* ── the headline figures: one live number per finding the story leads with ── */
+  const rangeText = (count, total) => { const [low, high] = Site.wilsonRange(count, total); return `${Math.round(low)}–${Math.round(high)}%`; };
   function figures(rows) {
     const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior').length, seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
     const ai = rows.filter(asksForAi).length, pay = rows.filter(statesPay).length;
     return [   // share and ratio feed the shareable picture: a square per percent, or one square per ad in the ratio
       { key: 'titles', value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words and spellings are tidied', link: '#job' },
-      { key: 'ai', value: `${percent(ai, rows.length)}%`, share: percent(ai, rows.length), label: 'of ads ask for AI in some form', link: '#ai' },
-      { key: 'pay', value: `${percent(pay, rows.length)}%`, share: percent(pay, rows.length), label: 'of ads state the pay', link: '#unsaid' },
+      { key: 'ai', value: `${percent(ai, rows.length)}%`, share: percent(ai, rows.length), range: rangeText(ai, rows.length), label: 'of ads ask for AI in some form', link: '#ai' },
+      { key: 'pay', value: `${percent(pay, rows.length)}%`, share: percent(pay, rows.length), range: rangeText(pay, rows.length), label: 'of ads state the pay', link: '#unsaid' },
       { key: 'juniors', value: juniors ? `${Math.round(seniorPlus / juniors)} to 1` : '–', ratio: juniors ? Math.round(seniorPlus / juniors) : null, label: 'senior ads for every junior ad', link: '#door' },
     ];
   }
@@ -926,7 +927,7 @@
   }
   function renderFigures(slot) {
     const chapterOf = link => { const number = document.querySelector(`${link} .chapter-num`); return number ? number.textContent.trim() : ''; };
-    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li data-figure="${item.key}"><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>`
+    slot.innerHTML = `<ol class="figures">${figures(view.rows()).map(item => `<li data-figure="${item.key}"><a href="${item.link}"><b>${item.value}</b><span>${escapeHtml(item.label)}</span>${item.range ? `<small class="figures-range">95% range ${item.range}</small>` : ''}`
       + `${chapterOf(item.link) ? `<em class="figures-go">Read chapter ${chapterOf(item.link)}<i aria-hidden="true"> →</i></em>` : ''}</a></li>`).join('')}</ol>`;
     slot.dispatchEvent(new CustomEvent('figures-drawn'));   // lets the share buttons come back after a redraw
   }
@@ -943,6 +944,11 @@
     setQuotes(quotes) { view.bulletsByTheme = quotes || {}; JDViz.refresh(); },
     savedSpan: rows => savedSpan(rows),
     figures: () => figures(view.rows()),
+    shares() {   // the counts the story's lede sentences quote, each with its total, from the same rules as the charts
+      const rows = view.rows(), count = test => ({ count: rows.filter(test).length, total: rows.length });
+      return { pay: count(statesPay), ai: count(asksForAi), interview: count(ad => ad.interview_stages != null), english: count(ad => ad.jd_language === 'en'),
+        europe: count(ad => Site.regionGroup(ad) === 'europe'), junior: count(ad => DERIVED.level(ad) === 'junior'), seniorPlus: count(ad => ['senior', 'lead'].includes(DERIVED.level(ad))) };
+    },
     themeName: theme => THEME_NAME[theme] || theme,   // the plain name every chart uses for a duty
     refresh() {
       if (!view.ready) return;

@@ -46,6 +46,18 @@ Site.load(['ads', 'themes', 'consistency']).then(([ads, themes, consistency]) =>
   Site.setConsistency(consistency);
   Panels.prepare(ads, themes);
   JDViz.init({ rows: () => ads, themes });
+  const shares = JDViz.shares(), counts = Object.fromEntries(JDViz.figures().map(figure => [figure.key, figure.value]));
+  document.querySelectorAll('[data-share]').forEach(slot => {   // a lede's share, with its 95% range
+    const { count, total } = shares[slot.dataset.share], [low, high] = Site.wilsonRange(count, total);
+    slot.textContent = `${Site.percent(count, total)}% (95% range ${Math.round(low)}–${Math.round(high)}%)`;
+  });
+  document.querySelectorAll('[data-count]').forEach(slot => { slot.textContent = counts[slot.dataset.count]; });
+  const read = ads.filter(ad => themes[ad.jd_id]), tally = {};   // how many kinds of duty most ads share, from the ads whose duties were read
+  read.forEach(ad => new Set(themes[ad.jd_id]).forEach(theme => { tally[theme] = (tally[theme] || 0) + 1; }));
+  const ranked = Object.entries(tally).sort((a, b) => b[1] - a[1]), common = ranked.filter(([, count]) => count / read.length > 0.5);
+  document.querySelectorAll('[data-duties]').forEach(slot => {
+    slot.textContent = ranked.length ? `${common.length} of the ${ranked.length} kinds of duty appear in more than half of the ads. The most common, ${JDViz.themeName(ranked[0][0]).toLowerCase()}, appears in ${Site.percent(ranked[0][1], read.length)}% of them.` : '';
+  });
   const panels = Object.fromEntries(Panels.relationships(ads).map(panel => [panel.id, panel]));
   const source = `Source: ${Site.formatCount(ads.length)} job ads saved ${JDViz.savedSpan(ads)}.`;
   document.querySelectorAll('[data-panel]').forEach(slot => { slot.innerHTML = Panels.renderStory(panels[slot.dataset.panel], ads, source, Site.moreLink(slot)); });
