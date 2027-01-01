@@ -149,15 +149,14 @@
 .region-pick select { font-size: var(--t-sm); background: var(--surface2); border: 1px solid var(--control-border); border-radius: var(--r-sm); padding: 0.3rem 0.5rem; color: var(--text); }
 .small-note { font-family: var(--font-ui); font-size: var(--t-sm); color: var(--warn); font-weight: 600; }
 
-/* share a finding: pick a size, see the picture, then download, copy or share it */
-.share-sizes { border: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 0.75rem 2rem; }
-.share-sizes legend { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; color: var(--text); margin-bottom: 0.75rem; }
-.share-pick { display: flex; gap: 0.6rem; align-items: baseline; font-family: var(--font-ui); font-size: var(--t-sm); line-height: 1.45; cursor: pointer; }
-.share-pick input { accent-color: var(--accent); margin: 0; flex-shrink: 0; transform: translateY(2px); }
-.share-pick small { display: block; font-size: var(--t-xs); color: var(--muted); }
-.share-preview { margin-top: 1.75rem; }
-.share-preview canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: 30rem; box-shadow: 0 0 0 1px var(--border); }
-.share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; }
+/* cite or export a finding: its link and snapshot, two citation formats, then the files */
+.cite-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.25rem; font-family: var(--font-ui); font-size: var(--t-xs); line-height: 1.55; margin: 0 0 1.25rem; }
+.cite-facts dt { font-weight: 700; color: var(--text); }
+.cite-facts dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+.cite-facts code, .cite-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.cite-label { font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 700; margin: 1rem 0 0.4rem; }
+.cite-text { font-size: var(--t-xs); line-height: 1.6; background: #f4f4f2; border-left: 2px solid var(--border); padding: 0.75rem 1rem; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 70ch; margin: 0; }
+.share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.25rem; }
 .share-button { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1rem; border-radius: var(--r-pill); border: 1.5px solid var(--control-border); background: none; font-family: var(--font-ui); font-size: var(--t-xs); font-weight: 600; color: var(--text); text-decoration: none; cursor: pointer; }
 .share-button:hover { border-color: var(--accent); }
 .share-button[download] { background: var(--accent); border-color: var(--accent); color: #fff; }

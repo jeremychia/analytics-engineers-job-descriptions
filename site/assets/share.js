@@ -1,9 +1,5 @@
-/* Each headline figure and each story finding can be shared as a picture in the size each place wants, with its source and a link back. */
-const SHARE_SIZES = {
-  square: { width: 1080, height: 1080, name: 'Square', use: 'LinkedIn and Instagram posts' },
-  wide: { width: 1200, height: 630, name: 'Wide', use: 'X, Slack and link previews' },
-  tall: { width: 1080, height: 1920, name: 'Tall', use: 'Instagram and LinkedIn stories' },
-};
+/* Each headline figure and each story finding can be cited, with a stable link, its snapshot and a BibTeX entry, and exported as a PNG, an SVG or the rows behind it. */
+const SHARE_SIZES = { wide: { width: 1200, height: 630 } };   // one picture size; drawCard keeps its layouts for others
 const SHARE_INK = { text: '#1a1d24', muted: '#586070', accent: '#1d4ed8', grey: '#c9ccd2', page: '#ffffff' };
 
 function cssFont(name) {
@@ -80,51 +76,68 @@ function drawCard(canvas, figure, size, context) {   // a headline figure as a b
   drawText(pen, context.url.replace(/^https?:\/\//, ''), pad, footY, { size: footSize, weight: 700, family: ui, colour: SHARE_INK.accent, width: inner, leading: 1.45 });
 }
 
-function shareControls(slot, figure, context) {   // the size choice, the preview and the actions for one finding
-  const choice = { size: 'square' };
-  const name = `size-${figure.key}`;
-  slot.innerHTML = `<fieldset class="share-sizes"><legend>Size</legend>${Object.entries(SHARE_SIZES).map(([key, size]) => `<label class="share-pick"><input type="radio" name="${name}" value="${key}"${key === choice.size ? ' checked' : ''}><span>${size.name}<small>${size.width} × ${size.height}, for ${size.use}</small></span></label>`).join('')}</fieldset>
-    <div class="share-preview"><canvas role="img"></canvas></div>
-    <div class="share-actions"><a class="share-button" download>Download the picture</a><button type="button" class="share-button share-copy">Copy the link</button><button type="button" class="share-button share-native" hidden>Share…</button><span class="share-status" role="status"></span></div>`;
-  const canvas = slot.querySelector('canvas'), download = slot.querySelector('a[download]'), status = slot.querySelector('.share-status');
-  const native = slot.querySelector('.share-native');
-  let picture = null;
-
-  function redraw() {
-    drawCard(canvas, figure, choice.size, context);
-    canvas.setAttribute('aria-label', `Preview: ${figure.title}. ${figure.label || ''} ${context.source}`);
-    canvas.dataset.size = choice.size;
-    status.textContent = '';
-    canvas.toBlob(blob => {
-      if (download.href) URL.revokeObjectURL(download.href);
-      picture = new File([blob], `analytics-engineering-job-ads-${figure.key}-${choice.size}.png`, { type: 'image/png' });
-      download.href = URL.createObjectURL(blob);
-      download.download = picture.name;
-      native.hidden = !(navigator.canShare && navigator.canShare({ files: [picture] }));
-    }, 'image/png');
-  }
-
-  slot.addEventListener('change', event => { if (event.target.name === name) { choice.size = event.target.value; redraw(); } });
-  slot.querySelector('.share-copy').addEventListener('click', () => {
-    if (!navigator.clipboard) { status.textContent = context.url; return; }
-    navigator.clipboard.writeText(context.url).then(() => { status.textContent = 'Link copied.'; }, () => { status.textContent = context.url; });
-  });
-  native.addEventListener('click', () => {
-    navigator.share({ files: [picture], title: 'Analytics engineering job ads', text: `${figure.title}. ${context.url}` }).catch(() => {});
-  });
-  redraw();
+/* the same drawing calls, written out as SVG elements; text is measured on a real canvas so the layout matches the PNG */
+function svgPen(width, height) {
+  const measure = document.createElement('canvas').getContext('2d'), parts = [], escape = Site.escapeHtml;
+  let pending = null;
+  const pen = {
+    fillStyle: '#000', textBaseline: 'top',
+    set font(value) { measure.font = value; this.fontValue = value; }, get font() { return this.fontValue; },
+    measureText: text => measure.measureText(text),
+    fillRect(x, y, w, h) { parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${this.fillStyle}"/>`); },
+    beginPath() { pending = null; },
+    roundRect(x, y, w, h, r) { pending = [x, y, w, h, r]; },
+    fill() { if (pending) { const [x, y, w, h, r] = pending; parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${this.fillStyle}"/>`); } },
+    fillText(text, x, y) {
+      const [, weight, size, family] = this.fontValue.match(/^(\d+) (\d+)px (.*)$/);
+      parts.push(`<text x="${x}" y="${y}" dominant-baseline="text-before-edge" font-family="${escape(family)}" font-size="${size}" font-weight="${weight}" fill="${this.fillStyle}">${escape(text)}</text>`);
+    },
+  };
+  return { canvas: { width, height, getContext: () => pen }, svg: () => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${parts.join('')}</svg>` };
 }
 
-function shareFigures(slot, context) {   // a share button on each headline figure opens one panel under the four tiles
+const csvCell = value => `"${String(value == null ? '' : Array.isArray(value) ? value.join('; ') : value).replace(/"/g, '""')}"`;
+function rowsCsv(ads, names) {   // jd_id and each field the chart reads, one row per ad
+  const columns = ['jd_id', ...names.flatMap(name => (name === 'has_*' ? Object.keys(ads[0] || {}).filter(key => key.startsWith('has_')) : [name])).filter(name => name !== 'jd_id')];
+  return [columns, ...ads.map(ad => columns.map(column => ad[column]))].map(row => row.map(csvCell).join(',')).join('\r\n');
+}
+
+function citeControls(slot, figure, context) {   // the stable link, the snapshot, two citation formats and the exports for one finding
+  const year = context.year, key = `aejobads${year}${figure.key.replace(/[^a-z0-9]/gi, '')}`;
+  const plain = `${context.author} (${year}). "${figure.title}". Analytics-engineering job ads, data build ${context.build}, ${context.snapshot}. ${context.url}`;
+  const bibtex = `@misc{${key},\n  author = {${context.author}},\n  title = {${figure.title.replace(/[{}]/g, '')}},\n  year = {${year}},\n  howpublished = {\\url{${context.url}}},\n  note = {Analytics-engineering job ads, data build ${context.build}, ${context.snapshot}}\n}`;
+  const files = `analytics-engineering-job-ads-${figure.key}`;
+  slot.innerHTML = `<dl class="cite-facts"><dt>Link</dt><dd><code>${Site.escapeHtml(context.url)}</code></dd><dt>Snapshot</dt><dd>${Site.escapeHtml(context.snapshot)}, data build <code>${Site.escapeHtml(context.build)}</code></dd></dl>`
+    + `<p class="cite-label">Citation</p><pre class="cite-text" tabindex="0" aria-label="Citation">${Site.escapeHtml(plain)}</pre>`
+    + `<p class="cite-label">BibTeX</p><pre class="cite-text" tabindex="0" aria-label="BibTeX entry">${Site.escapeHtml(bibtex)}</pre>`
+    + '<div class="share-actions"><button type="button" class="share-button" data-copy="link">Copy the link</button><button type="button" class="share-button" data-copy="plain">Copy the citation</button><button type="button" class="share-button" data-copy="bibtex">Copy the BibTeX</button></div>'
+    + `<div class="share-actions"><a class="share-button" data-export="png" download="${files}.png">PNG</a><a class="share-button" data-export="svg" download="${files}.svg">SVG</a>`
+    + (context.csv ? `<a class="share-button" download="${files}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(context.csv)}">CSV of the ${Site.formatCount(context.rows)} rows behind it</a>` : '')
+    + '<span class="share-status" role="status"></span></div>';
+  const status = slot.querySelector('.share-status'), texts = { link: context.url, plain, bibtex };
+  slot.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => {
+    const text = texts[button.dataset.copy];
+    if (!navigator.clipboard) { status.textContent = 'Select the text above to copy it.'; return; }
+    navigator.clipboard.writeText(text).then(() => { status.textContent = 'Copied.'; }, () => { status.textContent = 'Select the text above to copy it.'; });
+  }));
+  const canvas = document.createElement('canvas');
+  drawCard(canvas, figure, 'wide', context);
+  canvas.toBlob(blob => { slot.querySelector('[data-export="png"]').href = URL.createObjectURL(blob); }, 'image/png');
+  const vector = svgPen(SHARE_SIZES.wide.width, SHARE_SIZES.wide.height);
+  drawCard(vector.canvas, figure, 'wide', context);
+  slot.querySelector('[data-export="svg"]').href = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(vector.svg())}`;
+}
+
+function citeFigures(slot, context) {   // a cite button on each headline figure opens one panel under the four tiles
   if (!slot) return;
   const panel = Object.assign(document.createElement('div'), { id: 'figureShare', className: 'figure-share', hidden: true });
   slot.after(panel);   // outside the slot, so a redraw of the tiles leaves it open
   let openKey = null;
   const addButtons = () => {
-    const shown = new Set(JDViz.figures().filter(figure => figure.value !== '–').map(figure => figure.key));   // a figure with no value has nothing to share
+    const shown = new Set(JDViz.figures().filter(figure => figure.value !== '–').map(figure => figure.key));   // a figure with no value has nothing to cite
     slot.querySelectorAll('li[data-figure]').forEach(item => {
       if (!shown.has(item.dataset.figure)) return;
-      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'figures-share', textContent: 'Share this figure' });
+      const button = Object.assign(document.createElement('button'), { type: 'button', className: 'figures-share', textContent: 'Cite or export' });
       button.setAttribute('aria-expanded', String(item.dataset.figure === openKey)); button.setAttribute('aria-controls', 'figureShare');
       button.dataset.figure = item.dataset.figure;
       item.append(button);
@@ -140,16 +153,18 @@ function shareFigures(slot, context) {   // a share button on each headline figu
     panel.hidden = !openKey;
     if (!openKey) return;
     const figure = JDViz.figures().find(item => item.key === openKey);
-    panel.innerHTML = `<p class="figure-share-head">Share: ${Site.escapeHtml(figure.value)} ${Site.escapeHtml(figure.label)}</p><div></div>`;
-    shareControls(panel.lastElementChild, { ...figure, title: `${figure.value} ${figure.label}` }, { source: context.source, url: `${context.siteUrl}${figure.link}` });
+    panel.innerHTML = `<p class="figure-share-head">Cite or export: ${Site.escapeHtml(figure.value)} ${Site.escapeHtml(figure.label)}</p><div></div>`;
+    citeControls(panel.lastElementChild, { ...figure, title: `${figure.value} ${figure.label}` }, { ...context, url: `${context.siteUrl}${figure.link}` });
   });
 }
 
-function shareFindings(ads) {   // builds a finding's share controls the first time its fold opens
-  const siteUrl = (document.querySelector('[data-site-url]') || {}).dataset;
-  if (!siteUrl || !HTMLCanvasElement.prototype.toBlob) { document.querySelectorAll('.fig-share').forEach(fold => fold.remove()); return; }
-  const source = `Source: ${Site.formatCount(ads.length)} job ads saved ${JDViz.savedSpan(ads)}, from one person's job search.`;
-  shareFigures(document.querySelector('[data-figures]'), { source, siteUrl: siteUrl.siteUrl });
+function citeFindings(ads) {   // builds a finding's citation and exports the first time its fold opens
+  const main = document.querySelector('[data-site-url]');
+  if (!main || !HTMLCanvasElement.prototype.toBlob) { document.querySelectorAll('.fig-share').forEach(fold => fold.remove()); return; }
+  const span = JDViz.savedSpan(ads), build = (document.querySelector('meta[name="build"]') || {}).content || 'unknown';
+  const context = { siteUrl: main.dataset.siteUrl, author: main.dataset.author, build, year: (span.match(/\d{4}(?!.*\d{4})/) || [''])[0],
+    snapshot: `${Site.formatCount(ads.length)} ads saved ${span}`, source: `Source: ${Site.formatCount(ads.length)} job ads saved ${span}, from one person's job search.` };
+  citeFigures(document.querySelector('[data-figures]'), context);
   document.addEventListener('toggle', event => {
     const fold = event.target;
     if (!fold.classList || !fold.classList.contains('fig-share') || !fold.open) return;
@@ -158,7 +173,8 @@ function shareFindings(ads) {   // builds a finding's share controls the first t
     const figure = fold.closest('figure');
     const title = figure.querySelector('.story-fig-title, .story-fig-head'), dek = figure.querySelector('.story-fig-dek'), rough = figure.querySelector('.rough-note');
     const note = rough ? [...rough.childNodes].filter(node => node.nodeName !== 'A').map(node => node.textContent).join('').trim() : '';
-    shareControls(body, { key: figure.id.replace(/^chart-/, ''), title: title.textContent.trim(), label: dek ? dek.textContent.trim() : '', note },
-      { source, url: `${siteUrl.siteUrl}#${figure.id}` });
+    const names = [...figure.querySelectorAll('.fig-fields code')].map(code => code.textContent);
+    citeControls(body, { key: figure.id.replace(/^chart-/, ''), title: title.textContent.trim(), label: dek ? dek.textContent.trim() : '', note },
+      { ...context, url: `${context.siteUrl}#${figure.id}`, csv: names.length ? rowsCsv(ads, names) : '', rows: ads.length });
   }, true);
 }

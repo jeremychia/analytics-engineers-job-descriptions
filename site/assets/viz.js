@@ -825,7 +825,7 @@
   function figures(rows) {
     const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior').length, seniorPlus = rows.filter(ad => ['senior', 'lead'].includes(DERIVED.level(ad))).length;
     const ai = rows.filter(asksForAi).length, pay = rows.filter(statesPay).length;
-    return [   // share and ratio feed the shareable picture: a square per percent, or one square per ad in the ratio
+    return [   // share and ratio feed the exported picture: a square per percent, or one square per ad in the ratio
       { key: 'titles', value: formatCount(Object.keys(tally(rows, ad => cleanTitle(ad.role))).length), label: 'different job titles, once level words and spellings are tidied', link: '#job' },
       { key: 'ai', value: `${percent(ai, rows.length)}%`, share: percent(ai, rows.length), range: rangeText(ai, rows.length), label: 'of ads ask for AI in some form', link: '#ai' },
       { key: 'pay', value: `${percent(pay, rows.length)}%`, share: percent(pay, rows.length), range: rangeText(pay, rows.length), label: 'of ads state the pay', link: '#unsaid' },

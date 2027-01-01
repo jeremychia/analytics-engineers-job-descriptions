@@ -294,7 +294,7 @@ def build():
     for deck in talk.glob("*.html"):
         shutil.copy(deck, DIST / "data_conference_2026" / deck.name)
     data_hash = hashlib.sha256(b"".join(path.read_bytes() for path in sorted((DIST / "data").glob("*.js")))).hexdigest()[:10]
-    facts = facts_for(ads, classification) | provenance() | {"build_id": data_hash, "site_url": SITE_URL}
+    facts = facts_for(ads, classification) | provenance() | {"author_name": AUTHOR["name"], "build_id": data_hash, "site_url": SITE_URL}
     for page, own in PAGES.items():
         url = SITE_URL + ("" if page == "index.html" else page)
         page_facts = {"page_url": url, "structured_data": structured_data(own, url, ads, facts)}
