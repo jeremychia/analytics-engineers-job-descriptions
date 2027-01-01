@@ -35,8 +35,8 @@ SITE_URL = "https://jeremychia.github.io/analytics-engineers-job-descriptions/"
 # one entry per page: the template in site/pages and what the page says about itself
 PAGES = {
     "index.html": {
-        "page_title": "A job ad is a record of what we expect from each other",
-        "page_description": "What analytics-engineering job ads ask for, and what they leave out, read from a snapshot of job ads.",
+        "page_title": "Analytics-engineering job ads, read field by field",
+        "page_description": "A snapshot of analytics-engineering job ads, classified field by field: titles, tools, team stage, AI asks, pay disclosure and level.",
     },
     "full-analysis.html": {
         "page_title": "The data behind the story",

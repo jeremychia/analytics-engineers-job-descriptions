@@ -11,8 +11,8 @@
 <main id="main" tabindex="-1" class="story" data-site-url="{% fact site_url %}">
 <header class="story-head">
   <p class="kicker">Snapshot one · {% fact saved_span %}</p>
-  <h1>A job ad is a record of what we expect from each other</h1>
-  <p class="dek">We read {% fact n_ads %} analytics-engineering job ads from one person's job search, to see what they ask for and what they leave out.</p>
+  <h1>{% fact n_ads %} analytics-engineering job ads, read field by field</h1>
+  <p class="dek">The ads come from one person's job search. A language model classified each one on a fixed set of readings, with the quote behind each answer. Each duty line was then matched against {% fact n_themes %} kinds of work.</p>
   <p class="byline">By <a href="https://github.com/jeremychia">Jeremy Chia</a> · Figures as of {% fact last_saved %} · Updated with each new snapshot</p>
   <p class="key-hint">Press → for the next chapter and ← for the one before. At the end of a chapter, keep scrolling to move on.</p>
   <div id="heroQuote"></div>
@@ -21,14 +21,14 @@
 <div class="story-figures" data-figures aria-label="Headline figures"></div>
 
 <section class="chapter chapter-intro">
-  <p>One study read millions of newspaper job ads from 1940 to 2000. The job titles stayed the same, while the work inside them changed. These ads are a first snapshot of analytics engineering, to compare with later ones.</p>
-  <p>They come from one person's job search. Most are in English, and they lean senior and European. Read every number as this snapshot's habit, not the size of the market. <a href="methodology.html#coverage">Who is in the snapshot</a>.</p>
+  <p>A study of US newspaper job ads from 1940 to 2000 found that job titles stayed the same while the tasks inside them changed. This is the first snapshot of analytics-engineering ads, kept for comparison with later ones.</p>
+  <p>The sample is not random. Most ads are in English, and they lean senior and European. Every share describes this sample, not the market. <a href="methodology.html#coverage">Who is in the snapshot</a>.</p>
 </section>
 
 <section class="chapter" id="job">
-  <p class="kicker"><span class="chapter-num">1</span>What is an analytics engineer?</p>
-  <h2>Same title, different jobs</h2>
-  <p>Ads use hundreds of titles, and one title can cover several jobs. Underneath, most ads ask for the same few duties. The differences sit at the edges.</p>
+  <p class="kicker"><span class="chapter-num">1</span>Titles and duties</p>
+  <h2>Many titles, one shared core of duties</h2>
+  <p>Ads use hundreds of distinct titles, and one title covers several mixes of duties. Most ads share the same few duties. They differ in the rest.</p>
   <div data-cards="titles" data-variant="story" data-more="full-analysis.html#theme-job" data-more-text="The duties most ads share, and the ones that travel together"></div>
   <p class="ad-quote-label">Two ads with the same title</p>
   <div class="ad-quote-pair">
@@ -38,52 +38,52 @@
 </section>
 
 <section class="chapter" id="tools">
-  <p class="kicker"><span class="chapter-num">2</span>What the tools say</p>
-  <h2>The stack tells you more than the title</h2>
-  <p>Hold the level fixed, and the tools an ad names still go with a different kind of job. Ads built on dbt and ads built on Power BI describe different work.</p>
+  <p class="kicker"><span class="chapter-num">2</span>Tools</p>
+  <h2>The named stack goes with the kind of work, at every level</h2>
+  <p>With the level held fixed, the tools an ad names still go with different duties. Ads that name dbt and ads that name Power BI describe different work.</p>
   <div data-cards="stack" data-variant="story" data-more="full-analysis.html#theme-tools" data-more-text="Every tool, the tools that come in families, and where your own set lands"></div>
   <p class="ad-quote-label">In one ad</p>
   <blockquote class="ad-quote"><p>“Own and evolve core business metrics - from definition to tracking and operationalisation”</p><cite>Getsafe · Analytics Engineer</cite></blockquote>
 </section>
 
 <section class="chapter" id="signals">
-  <p class="kicker"><span class="chapter-num">3</span>Reading between the lines</p>
-  <h2>The ad gives away more than it says</h2>
-  <p>Company stage, the risks an ad names and who wrote it all go with the real job. One of the strongest patterns in the data is about stage: building from scratch is an early-stage job.</p>
+  <p class="kicker"><span class="chapter-num">3</span>Team stage, risk and authorship</p>
+  <h2>Team stage goes with build-from-scratch work</h2>
+  <p>Team stage, the risk an ad describes and who wrote it each go with what the job involves. One of the strongest links in the data is between team stage and building from scratch.</p>
   <div data-panel="rel-maturity-mission" data-more="full-analysis.html#theme-signals" data-more-text="Every pattern on scope and stakes, and the ones that did not hold"></div>
   <p class="ad-quote-label">In one ad</p>
   <blockquote class="ad-quote"><p>“you'll design the analytics function from scratch with direct executive sponsorship”</p><cite>Lexroom.ai · Analytics Engineer</cite></blockquote>
 </section>
 
 <section class="chapter" id="ai">
-  <p class="kicker"><span class="chapter-num">4</span>Do ads keep up with the work?</p>
-  <h2>Ads ask for AI, often for older work under a new name</h2>
-  <p>An ad is written from the team that exists today, so new work turns up late. Many ads ask for AI, but vaguely. One concrete thing behind the ask is a semantic layer: one place that defines each metric, so people and AI agents get the same answer.</p>
+  <p class="kicker"><span class="chapter-num">4</span>AI</p>
+  <h2>Ads that build for AI often name a semantic layer</h2>
+  <p>Many ads ask for AI without saying what for. One concrete item that comes with the ask is a semantic layer: one place that defines each metric, so people and AI agents get the same answer.</p>
   <div data-cards="semantic" data-variant="story" data-more="full-analysis.html#theme-ai" data-more-text="Who asks for AI, what they mean, and whether the ask is growing"></div>
   <p class="ad-quote-label">In one ad</p>
   <blockquote class="ad-quote"><p>“Developing our semantic / metrics layer so dashboards, ad-hoc SQL and AI agents all see the same numbers.”</p><cite>Halter · Analytics Engineer</cite></blockquote>
 </section>
 
 <section class="chapter" id="unsaid">
-  <p class="kicker"><span class="chapter-num">5</span>What do ads leave unsaid?</p>
-  <h2>The ad asks a lot and tells little</h2>
-  <p>The employer knows the pay, the team and the interview. The candidate knows what the ad says. Where a law asks for the pay, ads give it.</p>
+  <p class="kicker"><span class="chapter-num">5</span>Disclosure</p>
+  <h2>Most ads leave out the pay and the interview process</h2>
+  <p>Pay and the interview process are each stated in a minority of ads. The exception is pay where a law requires a range.</p>
   <div data-cards="disclose" data-variant="story" data-more="full-analysis.html#theme-unsaid" data-more-text="What each level pays, where you work, and how region changes an ad"></div>
 </section>
 
 <section class="chapter" id="ladder">
-  <p class="kicker"><span class="chapter-num">6</span>How you move up</p>
-  <h2>The path up is unwritten, but the verbs climb</h2>
-  <p>Each ad describes one level, never the path between them. Read across the levels and the path appears. The core skills stay flat, while setting direction and mentoring climb.</p>
+  <p class="kicker"><span class="chapter-num">6</span>Level</p>
+  <h2>Direction-setting and mentoring rise with level, SQL does not</h2>
+  <p>Each ad describes one level. Comparing levels shows which asks change. Core skills stay flat, while setting direction and mentoring rise.</p>
   <div data-cards="ladder" data-variant="story" data-more="full-analysis.html#theme-ladder" data-more-text="What each level adds, and what a senior title promises"></div>
   <p class="ad-quote-label">In one ad</p>
   <blockquote class="ad-quote"><p>“you will define the roadmap, architect robust data models, and build the tools and infrastructure”</p><cite>BeReal · Staff Analytics Engineer</cite></blockquote>
 </section>
 
 <section class="chapter" id="door">
-  <p class="kicker"><span class="chapter-num">7</span>Who will be senior next?</p>
-  <h2>Few ways in today means few seniors tomorrow</h2>
-  <p>The higher the level, the more often an ad asks you to teach. But today's juniors are the seniors teams will need in five years. If few of them get in, who will today's seniors mentor?</p>
+  <p class="kicker"><span class="chapter-num">7</span>Junior roles</p>
+  <h2>Junior ads are the smallest level group</h2>
+  <p>The share of ads that ask for mentoring rises with level, while junior ads are the smallest group in the sample. Part of that gap comes from the search, which leaned senior.</p>
   <div data-cards="levels" data-variant="story" data-more="full-analysis.html#juniors" data-more-text="What junior ads ask for, and every junior ad one by one"></div>
   <p class="ad-quote-label">In one ad</p>
   <blockquote class="ad-quote"><p>“Build and improve dbt models and transformations with senior engineer guidance”</p><cite>Lendable · Graduate Analytics Engineer</cite></blockquote>
@@ -101,12 +101,12 @@
 </section>
 
 <section class="chapter chapter-close" id="close">
-  <h2>No one knows exactly. The job description is still ours to write.</h2>
-  <p>There is no shared template for the job, so each ad is a choice. Write down what you expect, what it pays, what it takes to move up, and who will teach.</p>
+  <h2>Where the detail is</h2>
+  <p>Each chart above has a fuller version on the data page, with filters and its test. The methodology page gives how the ads were read.</p>
   <div class="close-cards">
-    <div class="close-card"><b>If you're hiring</b>Start from the shared core, then name what is yours. State the pay, the interview and who will teach the new hire. <a href="toolkit.html#write">Questions for writing an ad</a></div>
-    <div class="close-card"><b>If you're moving up</b>Practise the next verb on the work you already do, and move closer to the business. If you mentor, say so in your team's junior ad. <a href="full-analysis.html#theme-ladder">What each level adds</a></div>
-    <div class="close-card"><b>If you're starting out</b>The core is the same everywhere, and no two ads are alike. Apply to the doors that exist, and pitch your own mix. <a href="toolkit.html#check">A checklist for reading an ad</a></div>
+    <div class="close-card"><b>The data</b>Every chart and test, by theme, with filters and the numbers behind each one. <a href="full-analysis.html">The data page</a></div>
+    <div class="close-card"><b>The method</b>How the ads were collected, read and tested, with the reliability of each reading. <a href="methodology.html">Methodology</a></div>
+    <div class="close-card"><b>The checklist</b>The findings turned into questions for reading an ad and writing one. <a href="toolkit.html">The toolkit</a></div>
   </div>
 </section>
 
