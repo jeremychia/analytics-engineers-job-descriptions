@@ -131,7 +131,7 @@
     </tbody>
   </table></div>
   <p>To rebuild from a clone of that commit:</p>
-  <pre class="rebuild" tabindex="0" aria-label="Rebuild commands"><code>python3 -m venv .venv &amp;&amp; ./.venv/bin/pip install -r requirements.txt
+  <pre class="rebuild" tabindex="0" role="group" aria-label="Rebuild commands"><code>python3 -m venv .venv &amp;&amp; ./.venv/bin/pip install -r requirements.txt
 python3 scripts/regenerate_report.py
 ./.venv/bin/python analysis/responsibility_taxonomy.py
 python3 scripts/build_site.py --serve 8000</code></pre>

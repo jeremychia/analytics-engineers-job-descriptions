@@ -108,8 +108,8 @@ function citeControls(slot, figure, context) {   // the stable link, the snapsho
   const bibtex = `@misc{${key},\n  author = {${context.author}},\n  title = {${figure.title.replace(/[{}]/g, '')}},\n  year = {${year}},\n  howpublished = {\\url{${context.url}}},\n  note = {Analytics-engineering job ads, data build ${context.build}, ${context.snapshot}}\n}`;
   const files = `analytics-engineering-job-ads-${figure.key}`;
   slot.innerHTML = `<dl class="cite-facts"><dt>Link</dt><dd><code>${Site.escapeHtml(context.url)}</code></dd><dt>Snapshot</dt><dd>${Site.escapeHtml(context.snapshot)}, data build <code>${Site.escapeHtml(context.build)}</code></dd></dl>`
-    + `<p class="cite-label">Citation</p><pre class="cite-text" tabindex="0" aria-label="Citation">${Site.escapeHtml(plain)}</pre>`
-    + `<p class="cite-label">BibTeX</p><pre class="cite-text" tabindex="0" aria-label="BibTeX entry">${Site.escapeHtml(bibtex)}</pre>`
+    + `<p class="cite-label">Citation</p><pre class="cite-text" tabindex="0" role="group" aria-label="Citation">${Site.escapeHtml(plain)}</pre>`
+    + `<p class="cite-label">BibTeX</p><pre class="cite-text" tabindex="0" role="group" aria-label="BibTeX entry">${Site.escapeHtml(bibtex)}</pre>`
     + '<div class="share-actions"><button type="button" class="share-button" data-copy="link">Copy the link</button><button type="button" class="share-button" data-copy="plain">Copy the citation</button><button type="button" class="share-button" data-copy="bibtex">Copy the BibTeX</button></div>'
     + `<div class="share-actions"><a class="share-button" data-export="png" download="${files}.png">PNG</a><a class="share-button" data-export="svg" download="${files}.svg">SVG</a>`
     + (context.csv ? `<a class="share-button" download="${files}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(context.csv)}">CSV of the ${Site.formatCount(context.rows)} rows behind it</a>` : '')
