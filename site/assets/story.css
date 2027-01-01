@@ -39,6 +39,7 @@
 .figures-go i { font-style: normal; }
 .figures b { display: block; font-family: var(--font-ui); font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .figures span { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); line-height: 1.45; margin-top: 0.45rem; }
+.figures .figures-range { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--muted); margin-top: 0.2rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 680px) { .figures { grid-template-columns: 1fr 1fr; } }
 .figures li { display: flex; flex-direction: column; }
 .figures li a { flex: 1; }
