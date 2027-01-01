@@ -16,6 +16,17 @@ window.Site = (function () {
     const parts = rough.map(field => `"${escapeHtml(FIELDS[field] ? FIELDS[field].label.toLowerCase() : field)}" the same way in only ${roughReadings[field].consistent} of ${roughReadings[field].of} test ads`);
     return `<p class="rough-note"><b>Rough reading.</b> Run ${consistencyRuns} times, the classifier read ${parts.join(', and ')}. <a href="methodology.html#reliability">How reliable each reading is</a></p>`;
   }
+  /* the stored columns behind a derived reading, so a chart can name the fields it reads */
+  const SOURCE_FIELDS = { level: ['seniority'], stack: ['has_dbt', 'has_power_bi', 'has_fabric_synapse'], geo_macro: ['geo_region'], month: ['jd_id'], week: ['jd_id'],
+    semantic: ['has_semantic_layer'], dbt_named: ['has_dbt'], salary_stated: ['salary_min', 'salary_max'], interview_stated: ['interview_stages'], ad_language: ['jd_language'] };
+  const sourceFields = key => SOURCE_FIELDS[key] || (/^rt_/.test(key) ? ['duty_themes'] : [key]);
+  function fieldsLine(parts) {   // the stored fields a chart reads, each linked to the data dictionary, and the rows it counts
+    if (!parts || !parts.fields || !parts.fields.length) return '';
+    const names = [...new Set(parts.fields.flatMap(sourceFields))];
+    const link = name => (name === 'has_*' ? `<a href="methodology.html#field-has_sql"><code>has_*</code></a> (${parts.tools} tool fields)` : `<a href="methodology.html#field-${escapeHtml(name)}"><code>${escapeHtml(name)}</code></a>`);
+    const missing = parts.missing ? ` · excluded ${formatCount(parts.missing)}` : '';
+    return `<p class="fig-fields">fields: ${names.map(link).join(', ')} · rows ${formatCount(parts.rows)} of ${formatCount(parts.of)}${missing}</p>`;
+  }
   const regionGroup = ad => (ad.geo_region === 'apac' || ad.geo_region === 'nyc_metro' ? ad.geo_region : EUROPE_REGIONS.has(ad.geo_region) ? 'europe' : 'other');
   /* a field lists its values in display order, each as [name, colour] */
   const field = (label, values) => ({ label, order: Object.keys(values),
@@ -167,7 +178,7 @@ window.Site = (function () {
   function panelContent(parts) {   // the inside of a .rel-panel: question and claim, then the chart, then the advice and the method folded away
     const detail = [parts.stat && `<p class="rel-stat">${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`].filter(Boolean).join('');
     const advice = tipsHtml(parts.tips);
-    return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}${roughNote(parts.rough)}</div>`
+    return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}${fieldsLine(parts.fields)}${roughNote(parts.rough)}</div>`
       + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-viz">${parts.viz}</div><div class="rel-read">`
       + (parts.numbers || '')
       + (advice ? `<details class="rel-details" data-keep="advice"><summary>What it means for you</summary><div class="rel-details-body">${advice}</div></details>` : '')
@@ -178,7 +189,7 @@ window.Site = (function () {
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
     const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');   // the test sits under the headline, not in the fold
     const head = parts.title ? `<h3 class="story-fig-title">${parts.title}</h3><p class="story-fig-dek">${parts.headline}</p>` : `<h3 class="story-fig-head">${parts.headline}</h3>`;
-    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}${parts.test ? `<p class="fig-test">${parts.test}</p>` : ''}${roughNote(parts.rough)}<div class="story-fig-chart">${parts.chart}</div>`
+    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}${parts.test ? `<p class="fig-test">${parts.test}</p>` : ''}${fieldsLine(parts.fields)}${roughNote(parts.rough)}<div class="story-fig-chart">${parts.chart}</div>`
       + `<figcaption class="story-fig-source">${parts.source}${parts.id ? ` <a class="fig-link" href="#${parts.id}"${parts.title ? ` aria-label="Link to this chart: ${escapeHtml(parts.title)}"` : ''}>Link to this chart</a>` : ''}${parts.more ? ` <a class="fig-more" href="${escapeHtml(parts.more.href)}">${escapeHtml(parts.more.text)}</a>` : ''}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}${parts.id && document.querySelector('[data-site-url]') ? '<details class="rel-details fig-share" data-keep="share"><summary>Share this finding</summary><div class="rel-details-body"></div></details>' : ''}</figcaption></figure>`;
   }
 
@@ -254,7 +265,7 @@ window.Site = (function () {
   }
 
   return {
-    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, setConsistency, roughNote, FIELDS, TIP_LABEL, field, regionGroup,
+    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, setConsistency, roughNote, sourceFields, fieldsLine, FIELDS, TIP_LABEL, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
     escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, moreLink, tipsHtml, load, loadFailed,

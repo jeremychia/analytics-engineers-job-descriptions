@@ -106,6 +106,12 @@ main:focus { outline: none; }
 .rough-note b { color: var(--text); }
 .rough-note a { color: var(--accent); }
 .story-fig .rough-note { margin: -1.25rem 0 2rem; }
+.fig-fields { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--t-xs); color: var(--muted); line-height: 1.7; margin: -0.25rem 0 1rem; max-width: 70ch; overflow-wrap: anywhere; }
+.fig-fields a { color: var(--accent); text-underline-offset: 0.3em; }
+.fig-fields code { font: inherit; }
+.story-fig .fig-fields { margin: -1.25rem 0 1.5rem; }
+.story-fig .fig-test + .fig-fields { margin-top: -1.25rem; }
+.story-fig .fig-fields + .rough-note { margin-top: 0; }
 details.rel-details summary {
   cursor: pointer; font-size: var(--t-xs); font-weight: 600; color: var(--accent);
   list-style: none; display: inline-flex; align-items: center; gap: 0.3rem;
