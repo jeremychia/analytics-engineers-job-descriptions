@@ -297,7 +297,7 @@
     const found = text.match(new RegExp(escapeHtml(matched).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\w-]*', 'i'));
     return found ? `${text.slice(0, found.index)}<mark>${found[0]}</mark>${text.slice(found.index + found[0].length)}` : text;
   }
-  const LOADING = { stat: 'Loading the duties read from each ad…', test: countLine('loading…'), takeaway: '', method: '', tips: null, chart: { html: note('Loading the duties read from each ad…'), table: null } };
+  const LOADING = { stat: 'Loading the duties read from each ad…', test: countLine('loading…'), takeaway: '', method: '', chart: { html: note('Loading the duties read from each ad…'), table: null } };
 
   /* ── the cards; each slot on a page lists the ones it shows ── */
   const CARDS = [
@@ -331,7 +331,6 @@
           takeaway: `Titles bunch on a few names: the top three cover ${percent(topThree, rows.length)}% of ads. But one name covers many jobs${view.themeSets ? `: "${escapeHtml(picked)}" ads differ from the rest on ${plural(profile.held, 'kind')} of duty` : ''}. Pick a title on the left to compare it.`,
           headline: engineer ? `"Analytics Engineer" alone covers ${percent(engineer, rows.length)}% of ads. The next five titles cover ${percent(shownTop.slice(1).reduce((sum, [, count]) => sum + count, 0), rows.length)}%, and the other ${formatCount(ranked.length - shownTop.length)} share the remaining ${percent(rest, rows.length)}%.` : `${formatCount(ranked.length)} job titles remain after cleaning, and the top three cover ${percent(topThree, rows.length)}% of ads.`,
           method: `Titles are cleaned before counting: anything after a dash, comma, bracket or bar is dropped (team names, places, "m/f/d"), and level words such as senior, junior, lead, staff and principal are removed. If that leaves nothing, as in "(Senior) Analytics Engineer", the next part is used. One title is then spelled one way: "Business Intelligence" becomes BI, "and" becomes "&", and a level number at the end is dropped. The comparison uses the duties read from each ad's list of responsibilities, sorted into ${THEMES.length} kinds of work; each dot is the share of ads that list at least one duty of that kind. Ads without a list of responsibilities are left out of the comparison.`,
-          tips: { seeker: 'Search by title to find ads, then read the duties to decide. If the duties lean to dashboards, it is a reporting job whatever the title says.', manager: 'Your title will be read as one of a dozen names. The duties tell a candidate which job it is, so put the defining ones first.' },
           chart: { html: `<div class="sv-two"><div>${subheading('Most common titles, after cleaning. Click one to compare.')}${titleBars.html}</div><div>${subheading('Duties in those ads, against all other ads')}${profile.html}</div></div>`, table: profile.table || titleBars.table },
         };
       },
@@ -382,7 +381,6 @@
           headline: settings.compare === 'none' ? `Each appears in ${percent(core[core.length - 1].count, withDuties)}% to ${percent(core[0].count, withDuties)}% of ads: ${core.slice(0, -1).map(share => lower(share.label)).join(', ')}, and ${lower(core[core.length - 1].label)}.` : undefined,   // the comma before "and" keeps labels that contain "and" apart
           stat, test, takeaway, base: { n: withDuties, who: 'those with a list of duties to read' },
           method: `Each ad's list of responsibilities is split into single lines, and each line is matched against ${THEMES.length} kinds of work using fixed phrase lists. A line can match more than one kind. A share is the percentage of ads with at least one matching line. Comparisons use a two-proportion test for each kind of duty, then a Holm correction, because testing ${THEMES.length} kinds at once makes a chance gap more likely somewhere. The quoted lines are spread evenly across the matching lines in the current filter.`,
-          tips: { seeker: 'Read an ad\'s duties against this core. If an ad lists only the core, the role is broad. If it leans hard on one edge, such as pipelines or dashboards, that edge is the job.', manager: 'Start from the shared core, then name the edge that makes your role different. Candidates compare your list against every other ad they read.' },
           chart: { html: chart.html, extra: evidence, table: chart.table },
         };
       },
@@ -409,7 +407,6 @@
           title: settings.field === 'autonomy_level' && holds(test) && shareOf(dbt) > shareOf(powerBi) ? 'dbt ads ask you to set direction more often than Power BI ads' : undefined,
           takeaway: `${dimension.name[lead]} appears in ${shareOf(dbt)}% of dbt ads and ${shareOf(powerBi)}% of Power BI ads${atLevel}. ${holds(test) ? 'The stacks go with different jobs, beyond chance.' : 'Under this filter, the gap could be chance.'} It is a pattern in ads, not proof that a tool causes the work.`,
           method: 'Ads are grouped by the modelling and BI tools they name: dbt without Power BI or Fabric, Power BI or Fabric without dbt, both, or neither. Each bar shows how the chosen reading splits inside a group. The test is a χ² test of independence across all four groups; V (Cramér\'s V) measures how strong the link is, from 0 (none) to 1 (total). Picking a level holds seniority fixed, because Power BI ads include more junior and mid roles.',
-          tips: { seeker: 'Pick the job by what fills the ad. If you want to set direction and build models, look at the dbt ads first. If you like building reports, the Power BI ads are your market.', manager: 'Name the stack. It tells candidates more about the job than the title does, and it is the first thing they check.' },
           chart: stackedBars(groups, settings.field),
           storyChart: story && holds(test) ? Site.shareBars(groups, ad => ad[settings.field] === lead, { lead: 'dbt', base: 'pbi', measure: `Ads where the hire ${lower(dimension.name[lead])}, by stack` }) : undefined,
         };
@@ -442,7 +439,6 @@
           test: countLine('"times as often as chance" compares how often two tools appear together with how often they would if ads picked them independently; only tools named in at least 30 ads are compared'),
           takeaway: strongest.length ? `Tools come in families. The tightest pair is ${escapeHtml(strongest[0].a)} with ${escapeHtml(strongest[0].b)}, named together ${strongest[0].lift.toFixed(1)} times as often as chance. Read which family an ad belongs to, not only the single tools it names.` : '',
           method: 'A cell is a conditional share: among the ads that name the row\'s tool, the percentage that also name the column\'s tool. The grid is not symmetric, because a rare tool can almost always appear with a common one while the common one rarely appears with it. The pairings use lift: how often two tools appear together, divided by how often they would if ads chose them independently. A lift of 2 means twice as often as chance.',
-          tips: { seeker: 'If you know one tool in a family, learn its neighbours next. They are what the same ads will ask for.', manager: 'Candidates read your tool list as a family. Naming tools from two families reads as a migration, or as two jobs in one.' },
           chart: grid,
         };
       },
@@ -467,7 +463,6 @@
           test: countLine('an ad is covered when every one of the 20 tools it names is in your set; ads that name none of them are left out'),
           takeaway: `${percent(unique, pool.length)}% of these ads name a mix of tools no other ad names, so a close match is normal and a perfect one is rare.${opens.length ? ` With your set, the next tool that opens the most ads is ${escapeHtml(opens[0][0])} (+${opens[0][1]}).` : ''}`,
           method: 'Each ad\'s tool set is the subset of 20 common tools it names anywhere in the text. "Covered" means the ad names no tool outside your set. "One tool away" means it names exactly one tool you don\'t have; the bars count those ads by the missing tool, so they show which single tool would open the most new ads. Naming a tool is not the same as requiring it, so read coverage as an upper bound.',
-          tips: { seeker: 'Add the tool at the top of the bars before chasing a rarer one. And pitch your mix: most ads ask for a set nobody else asks for.', manager: 'Most candidates will cover part of your list, not all of it. Say which tools are must-haves and which can be learnt on the job.' },
           chart: { html: kpiRow([[`${percent(covered.length, pool.length)}%`, 'of ads covered'], [formatCount(covered.length), 'ads covered'], [formatCount(oneAway.length), 'ads one tool away'], [formatCount(exact.length), 'ads with exactly your set']])
             + subheading('The next tool to learn: ads it would add to your coverage') + (opens.length ? bars.html : note('No ads are one tool away from this set.')), table: bars.table },
         };
@@ -489,7 +484,6 @@
           test: significanceLine(test),
           takeaway: `AI is common in these ads but uneven. Ads ask you to ${builders >= users ? 'build for AI more often than to use AI tools' : 'use AI tools more often than to build for AI'}, and the ask depends more on the ${lower(DIMENSION[strongest[0]].label)} than on anything else here.`,
           method: 'An ad counts as asking for AI when AI is part of the job, not company marketing or a note about the hiring process. "Uses AI tools" means the ad expects you to work with AI assistants, such as Copilot or Cursor. "Builds for AI" means the ad asks you to prepare data, metrics or pipelines that AI products or agents rely on. Months with fewer than 30 ads are left out of the month split. V compares how strongly each split goes with the AI ask.',
-          tips: { seeker: 'A vague AI line tells you little. Ask which tool the team uses, and whether the job is using AI or building for it.', manager: 'Say which kind of AI ask you mean: using AI tools in the work, or preparing data for AI. Candidates read a vague line as boilerplate.' },
           chart: stackedBars(splitBy(settings.by), 'ai_role'),
         };
       },
@@ -511,7 +505,6 @@
           headline: shareOf(builders) > shareOf(none) && holds(test) ? `${shareOf(builders)}% of ads that ask you to build for AI name a semantic layer, the place that defines each metric. Only ${shareOf(none)}% of ads with no AI ask do.` : undefined,
           takeaway: shareOf(builders) > shareOf(none) && holds(test) ? 'Ads that ask for AI name a semantic layer more often, beyond chance. Some of the AI work is the old metrics work under a new name.' : 'Under this filter, ads that ask for AI do not name a semantic layer more often beyond chance.',
           method: 'A semantic layer is one place that defines each business metric, such as revenue or active users, so every dashboard and tool returns the same number. The match counts phrases such as "semantic layer" and "metrics layer". Power BI\'s "semantic model" is counted too, because ads use it for the same job. Picking a level rules out the idea that senior ads simply mention more of everything.',
-          tips: { seeker: 'If an ad asks for AI, ask how the team defines its metrics. A good answer usually involves a semantic layer, and it is a skill you can show.', manager: 'If your AI plans rely on trusted metrics, say so and name the semantic layer. It is the concrete version of a vague AI line.' },
           chart: stackedBars(groups, 'semantic'),
           storyChart: story && holds(test) ? Site.shareBars(groups, ad => DERIVED.semantic(ad) === 'yes', { lead: 'ai_enabler', base: 'none', measure: 'Ads that name a semantic layer, by AI ask' }) : undefined,
         };
@@ -532,7 +525,6 @@
           test: significanceLine(test, 'months differ'),
           takeaway: `${holds(test) ? 'The months differ beyond chance' : 'The months do not differ beyond chance'}. Ads are longer in some months than others, and longer ads mention more of everything, so read any rise with care.`,
           method: 'Each point is the share of that month\'s ads that ask for AI, with its 95% Wilson range. Months with fewer than 30 ads are left out. The test asks whether the months differ more than chance allows; it does not test a straight-line trend, and it does not hold ad length fixed.',
-          tips: { seeker: 'Do not read a rising month as a rule. Ask each team what AI work it does today.', manager: 'Write the AI line for the work your team does now. Ads that copy the moment\'s wording date fast.' },
           chart: months.length > 1 ? levelLines(months.map(month => ({ label: month.short, total: month.items.length })), series) : { html: note('Too few months to draw.'), table: null },
         };
       },
@@ -564,7 +556,6 @@
           storyChart: { html: payDots.html + note('Regions with fewer than 30 ads are left out. Ads with no clear region sit at the bottom, apart from the ranking.'), table: payDots.table },
           takeaway: `An ad asks a lot and tells little. Ads most often ${told[0].label} and ${told[1].label}; few ${told[told.length - 1].label} or ${told[told.length - 2].label}.${lawLine}`,
           method: 'Each column counts ads that state the item at all, however briefly. Pay counts when the ad gives a figure or a range. Interview counts when the ad lists its stages. Partner teams counts when the ad names at least one team you would work with. Regions with fewer than 10 ads under the current filter are left out of the grid but stay in "All ads". The test asks whether the share stating pay differs between regions more than chance allows.',
-          tips: { seeker: 'Ask early for what the ad leaves out: the pay, the interview steps and who you would report to. Silence is the norm, so asking is normal too.', manager: 'Say what the job is and what it pays. Where few ads do, stating it sets you apart; where the law requires it, leaving it out stands out the other way.' },
           chart: grid,
         };
       },
@@ -610,7 +601,6 @@
           test: countLine('these are the few ads that state pay, so read them as examples, not as the market rate'),
           takeaway: `Where ads state the pay, the median midpoint is ${panels.map(panel => `${medians(panel)} in ${panel.currency}`).join(', and ')}.`,
           method: 'Each line is one ad, drawn from the lowest to the highest figure it states. The blue line marks the median of the midpoints in each level. Only yearly ranges in USD and EUR are shown; ranges that do not say whether they are yearly or monthly are left out, and no currency is converted. Most USD ads are in NYC metro, where the law requires a range, so they show New York pay.',
-          tips: { seeker: 'Use the ranges here as a first marker, not a market rate. Ask for the range early when an ad leaves it out.', manager: 'If you state a range, state the period and the currency too. A range without them is hard to compare.' },
           chart: { html: `<div class="sv-pay">${panels.map(strips).join('')}</div>` + note('Each grey line is one ad, from its lowest to its highest figure. The blue line is the median midpoint for the level.' + (panels.some(panel => panel.groups.some(few)) ? ' A pale level with a dashed line has fewer than 10 ads, too few to compare.' : '')),
             table: { head: ['Currency', 'Level', 'Ads', 'Median midpoint', 'Lowest figure', 'Highest figure'], rows: panels.flatMap(panel => panel.groups.map(group => [panel.currency, group.label, group.items.length, money(panel.symbol, group.median), money(panel.symbol, Math.min(...group.items.map(ad => ad.salary_min))), money(panel.symbol, Math.max(...group.items.map(ad => ad.salary_max)))])) } },
         };
@@ -631,7 +621,6 @@
           test: significanceLine(test),
           takeaway: `The most common answer is ${lower(answersGiven[0][0])} (${answersGiven[0][1]}%), then ${lower(answersGiven[1][0])} (${answersGiven[1][1]}%). Fully remote is ${remote}% of ads.`,
           method: 'The arrangement is read from the ad text. "Not stated" means the ad gives no clue at all; an ad that names an office city but no policy also counts as not stated. The test is a χ² test across all four answers.',
-          tips: { seeker: 'Do not read silence as "office by default". Ask directly, before the first interview.', manager: 'If you offer remote or flexible work, say so plainly with the days. Vague claims get ignored, and silence reads as office-only.' },
           chart: stackedBars(groups, 'work_arrangement'),
         };
       },
@@ -653,7 +642,6 @@
           test: significanceLine(test),
           takeaway: test && mostRequired ? `Language requirements are a ${strengthWord(test.effect)} regional pattern${holds(test) ? '' : ' that could be chance here'}: they are most common in ${escapeHtml(mostRequired[0])}, where ${mostRequired[1]}% of ads require one. It is a yes-or-no dealbreaker, so check it first.` : 'It is a yes-or-no dealbreaker, so check it first.',
           method: '"Required" means the ad asks for fluency in a language other than English as a condition. "A plus" means it names the language as welcome but not required. Regions with fewer than 15 ads under the current filter are left out of the split. The language bars count required languages only.',
-          tips: { seeker: 'Filter on the language before anything else. A required language is the one ask you cannot work around in an interview.', manager: 'If you need a language, say so in the first lines. If it is a plus, say that instead, or you will lose candidates who would have been fine.' },
           chart: { html: split.html + `<div class="sv-sub sv-gap">Languages required, number of ads</div>${bars.html}`, table: split.table },
         };
       },
@@ -687,7 +675,6 @@
               : `${line.name} ${verdicts[i].kind === 'climbs' ? 'climbs' : 'falls'} from ${shares[0]}% of junior ads to ${shares[shares.length - 1]}% of lead ads.`;
           }).join(' ') : '',
           method: 'Each line is the share of ads at each level that ask for the chosen thing, with its 95% range. Duty lines count only ads whose list of responsibilities was read. Each test asks whether the share differs across the four levels more than chance allows. A line counts as climbing or falling when it moves 10 points or more from junior to lead and the test holds. These are ads for outside hires, not a company\'s promotion rules, so read the climb as what employers ask a new person at each level.',
-          tips: { seeker: 'Practise the next level\'s verb on the work you already do: own something, then define something, then lead it. The core skills will not set you apart.', manager: 'If you expect a senior hire to set direction or mentor, write it in the ad. Candidates read the verbs to judge the level, more than the title.' },
           chart: levelLines(levels.map(level => ({ label: level.label, total: level.items.length })), series),
         };
       },
@@ -713,7 +700,6 @@
           test: tallyLine(held, THEMES.length, 'kinds of duty differ across levels beyond chance (χ² per kind, Holm-corrected)'),
           takeaway: `Seniority adds ${joinList(rising.map(theme => lower(theme.label)))}. ${falling.change < 0 ? `It lets go of little: the biggest fall is ${lower(falling.label)}, ${falling.change} points.` : 'Nothing falls from junior to lead.'}`,
           method: `Each kind of duty is tested across the four levels with a χ² test, then the ${THEMES.length} tests are corrected together (Holm). Rows are sorted by the change from junior to lead and above. With ${levels[0].items.length} junior ads and ${levels[3].items.length} lead ads, the end columns carry the widest ranges.`,
-          tips: { seeker: 'The top rows are the work the next level adds. Take some of it on now, and you will have the examples a senior interview asks for.', manager: 'If your senior role keeps the junior work and adds none of the top rows, it may be a mid-level role with a senior title. Candidates will notice.' },
           chart: grid,
         };
       },
@@ -735,7 +721,6 @@
           title: ratio && ratio >= 3 ? 'Few ads open the door to juniors' : undefined,
           takeaway: ratio ? `For every junior ad there are ${ratio} at senior level or above. Today's juniors are the seniors teams will need in five years, and these ads open few doors for them.` : 'No junior ads under this filter.',
           method: 'Level is read from each ad: junior, mid, senior, and lead and above (lead, staff and manager together). The ads come from one person\'s job search, which leans senior, so read the ratio as this snapshot\'s, not the market\'s. The test asks whether the junior share differs between the groups more than chance allows.',
-          tips: { seeker: 'The doors are fewer, not shut. Apply to the junior ads that exist, and to the mid-level ads that ask for little experience.', manager: 'Opening a junior role is the cheapest way to have seniors in five years. If you do, say who will teach the new hire.' },
           chart: stackedBars(withAll, 'level', group => `junior ${percent(group.items.filter(isJunior).length, group.items.length)}%`),
           storyChart: unitChart([{ label: 'Junior', count: juniors, colour: COLOUR.accent }, { label: 'Mid', count: rows.filter(ad => DERIVED.level(ad) === 'mid').length, colour: '#c4c8ce' },
             { label: 'Senior or above', count: seniorPlus, colour: COLOUR.ink }, { label: 'Level not stated', count: rows.filter(ad => !DERIVED.level(ad)).length, colour: '#e5e5e1' }].filter(part => part.count)),
@@ -757,7 +742,6 @@
           test: tallyLine(chart.held, items.length, 'asks differ beyond chance between junior and mid-level ads (two-proportion tests, Holm-corrected)'),
           takeaway: `${chart.held ? `${plural(chart.held, 'ask')} of ${items.length} differ beyond chance; the rest are close.` : 'No ask differs beyond chance.'} The first step asks for much the same as the next one, so a junior title does not mean a lighter ask.`,
           method: `Each row compares the share of junior ads and of mid-level ads that ask for something. Duty rows count only ads whose list of responsibilities was read. With ${juniors.length} junior ads, a gap needs to be large to hold after the Holm correction, so a thin gap here is not evidence of no difference.`,
-          tips: { seeker: 'If you have the core skills, junior and mid ads are closer than their titles suggest. Apply up a level when the asks fit.', manager: 'Check that your junior ad asks for what a junior can bring. If it reads like a mid-level ad, you will get mid-level applicants or none.' },
           chart,
         };
       },
@@ -786,7 +770,6 @@
           test: countLine(`${matching.length} of ${juniors.length} match the filters; showing ${Math.min(matching.length, settings.shown)}, newest first`),
           takeaway: 'Every junior ad in the snapshot, read one by one. Filter to the ones you could apply to today, and open the original to read it in full.',
           method: 'These are the ads read as junior level. The tools are the ones the ad names; the language, work and AI lines are what the ad says, read by a language model. Search matches the employer, title, place and tools.',
-          tips: { seeker: 'Apply to the doors that exist, and lead with a project you built. Ads that state the pay and name no other language are the quickest to judge.', manager: 'Read the junior ads around yours. If they promise more flexibility or the pay, candidates will compare yours with them.' },
           chart: { html: `<div class="sv-jobs">${matching.slice(0, settings.shown).map(card).join('') || note('No junior ads match these filters.')}</div>`
             + (remaining > 0 ? `<button type="button" class="sv-opt sv-more" data-act="more" data-v="12">Show ${Math.min(12, remaining)} more of ${remaining}</button>` : ''), table: null },
         };
@@ -812,7 +795,6 @@
           test: countLine(`no employer has more than ${mostFromOne} ads, so one big hirer cannot tilt a share on its own`),
           takeaway: 'These ads come from one person\'s job search, and most are in English. Read every share as this snapshot\'s habit, not the whole market\'s size.',
           method: 'Each ad was saved from LinkedIn or a company\'s own careers page, then read by a language model against a fixed set of questions: level, team stage, who sets direction, the tools named, the AI ask, what the ad states about pay and work arrangement, and the duties in its list of responsibilities. The search followed one person\'s interests, so senior roles and English-language ads are over-represented, and some regions appear only once a search reached them. Later snapshots can be compared with this one, which is why the dates matter.',
-          tips: { seeker: 'Read a share as "what ads I am likely to meet", not as how many jobs exist. Where a region or level has few ads, one posting can swing its numbers.', manager: 'Use these shares to see what candidates are used to reading in ads like yours. They describe habits in ads, not the size of the market.' },
           chart: { html: kpiRow([[formatCount(rows.length), 'ads'], [formatCount(employers), 'employers'], [regions, 'regions'], [languages, 'ad languages'], [`${percent(english, rows.length)}%`, 'written in English']]) + columns.html, table: columns.table },
         };
       },
@@ -886,7 +868,7 @@
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
       panel.innerHTML = panelContent({ question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
-        tips: out.tips, wide: card.wide, rough, fields, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
+        wide: card.wide, rough, fields, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
     }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });
     if (focused && focused.control) {

@@ -53,7 +53,46 @@ window.Site = (function () {
     rt_mentorship: yesNo('Mentoring', 'Lists mentoring'),
     rt_infra: yesNo('Running the warehouse', 'Lists warehouse work'),
   };
-  const TIP_LABEL = { seeker: "If you're looking", manager: "If you're hiring" };
+  /* what decides each field; the readings marked for the table also fill the methodology page's table of readings */
+  const KEYWORD_TOOLS = new Set(['has_version_control', 'has_ci_cd', 'has_aws', 'has_azure', 'has_gcp', 'has_semantic_layer', 'has_lightdash']);
+  const DEFINITIONS = {
+    seniority: { reading: 'Level', values: 'junior, mid, senior, lead, staff, manager', rule: 'The level the ad names in its title or text.' },
+    data_team_maturity: { reading: 'Team stage', values: 'early, mid, mature', rule: 'Early means the data function is still being set up. Mature means several specialised data teams working at scale.' },
+    autonomy_level: { reading: 'Who sets direction', values: 'sets direction, mixed, carries out plans', rule: 'The verbs. "Define", "own" and "shape" set direction; "support", "assist" and "deliver" carry out plans.' },
+    greenfield_vs_fix: { reading: 'Build or fix', values: 'builds from scratch, mixed, fixes and scales', rule: 'The main verb across the infrastructure work: build and establish, or improve, migrate and maintain.' },
+    velocity_vs_rigour: { reading: 'Rigour or speed', values: 'rigour, mixed, speed', rule: 'Whether the duties stress correctness, testing and governance, or speed and shipping.' },
+    domain_risk: { reading: 'Domain risk', values: 'low, moderate, high', rule: 'High means errors reach financial reporting, regulation or a public product at scale.' },
+    stakeholder_orientation: { reading: 'Who the work serves', values: 'finance, internal data, commercial, product, mixed', rule: 'Where the duties place the main audience.' },
+    jd_authorship: { reading: 'Who wrote the ad', values: 'hiring manager, mixed, recruiter', rule: 'Whether the duties name tools, scale and methods, or read as boilerplate that fits any data role.' },
+    collaboration_width: { reading: 'Partner teams named', values: 'a count', rule: 'Teams named outright, such as Finance or Product. "Stakeholders" and "the business" don\'t count.' },
+    ai_role: { reading: 'AI ask', values: 'none, uses AI tools, builds for AI', rule: 'What the candidate is expected to do with AI. A company that sells AI doesn\'t count on its own.' },
+    testing_framing: { reading: 'Testing', values: 'owns quality, tool listed, absent', rule: 'Whether testing is a duty the candidate owns, a tool in a skills list, or missing.' },
+    loss_aversion_framing: { reading: 'Fear framing', values: 'none, operational, compliance or trust', rule: 'The risk the ad is most worried about, if any.' },
+    work_arrangement: { reading: 'Where you work', values: 'remote, hybrid, office, not stated', rule: 'The work policy the ad states. A city with no policy counts as not stated.' },
+    language_gate_type: { reading: 'Language', values: 'required, a plus, none named', rule: 'Languages other than English only.' },
+    language_gate_languages: { rule: 'The languages other than English that the ad names.' },
+    duty_themes: { rule: 'Each duty line, copied word for word from the ad, is matched against fixed phrase lists for each kind of work, not a model. A line can match more than one kind.' },
+    geo_region: { rule: 'A region bucket derived from the ad\'s location text by fixed rules. An ad with no clear location counts as other.' },
+    salary_min: { rule: 'The lowest pay figure the ad states, in its own currency. Empty when the ad states none. Never inferred.' },
+    salary_max: { rule: 'The highest pay figure the ad states, in its own currency. Empty when the ad states none. Never inferred.' },
+    salary_currency: { rule: 'The currency of the pay the ad states.' },
+    salary_period: { rule: 'Annual, monthly, daily or hourly, from the ad\'s own wording, never from the size of the figure. Empty when the ad doesn\'t say.' },
+    interview_stages: { rule: 'The number of interview steps the ad states. Empty when it states none.' },
+    jd_language: { rule: 'The language the ad is written in, worked out from its script and common words, not by the classifier.' },
+    jd_id: { rule: 'The date the ad was saved, then the employer and the title. Charts by month or week read the date from it.' },
+    company: { rule: 'The employer, as the ad names it.' },
+    role: { rule: 'The job title, as the ad gives it.' },
+    job_location: { rule: 'The location, as the ad gives it.' },
+  };
+  const definitionOf = name => DEFINITIONS[name]
+    || (name === 'has_*' ? { rule: 'True when the ad names the tool. The classifier reads most tools. Git, CI/CD, the three clouds, semantic layers and Lightdash are a keyword match over the full text.' }
+      : /^has_/.test(name) ? { rule: KEYWORD_TOOLS.has(name) ? 'True when a keyword match over the ad\'s full text finds the tool.' : 'True when the classifier finds the tool named in the ad.' } : null);
+  function definitionsHtml(parts) {   // how each field a chart reads is decided, with a link to its row in the data dictionary
+    const names = parts && parts.fields ? [...new Set(parts.fields.flatMap(sourceFields))] : [];
+    const rows = names.map(name => [name, definitionOf(name)]).filter(([, definition]) => definition);
+    if (!rows.length) return '';
+    return `<dl class="field-defs">${rows.map(([name, definition]) => `<dt><a href="methodology.html#field-${escapeHtml(name === 'has_*' ? 'has_sql' : name)}"><code>${escapeHtml(name)}</code></a></dt><dd>${definition.values ? `Values: ${escapeHtml(definition.values)}. ` : ''}${escapeHtml(definition.rule)}</dd>`).join('')}</dl>`;
+  }
 
   /* ── numbers ── */
   const isTrue = value => value === true || String(value).toLowerCase() === 'true';
@@ -174,19 +213,18 @@ window.Site = (function () {
     const others = split.order.filter(value => value !== focus).reverse();
     return { ...split, colour: Object.fromEntries(split.order.map(value => [value, value === focus ? COLOUR.accent : STORY_GREYS[others.indexOf(value)] || STORY_GREYS[STORY_GREYS.length - 1]])) };
   }
-  const tipsHtml = tips => (tips ? `<div class="advice">${['seeker', 'manager'].filter(reader => tips[reader]).map(reader => `<p><b>${TIP_LABEL[reader]}</b>${tips[reader]}</p>`).join('')}</div>` : '');
-  function panelContent(parts) {   // the inside of a .rel-panel: question and claim, then the chart, then the advice and the method folded away
+  function panelContent(parts) {   // the inside of a .rel-panel: question and claim, then the chart, then the field definitions and the method folded away
     const detail = [parts.stat && `<p class="rel-stat">${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`].filter(Boolean).join('');
-    const advice = tipsHtml(parts.tips);
+    const defined = definitionsHtml(parts.fields);
     return `<div class="rel-head"><h3 class="rel-question">${parts.question}</h3>${parts.takeaway ? `<p class="rel-takeaway">${parts.takeaway}</p>` : ''}${fieldsLine(parts.fields)}${roughNote(parts.rough)}</div>`
       + `<div class="rel-body${parts.wide ? ' rel-wide' : ''}"><div class="rel-viz">${parts.viz}</div><div class="rel-read">`
       + (parts.numbers || '')
-      + (advice ? `<details class="rel-details" data-keep="advice"><summary>What it means for you</summary><div class="rel-details-body">${advice}</div></details>` : '')
+      + (defined ? `<details class="rel-details" data-keep="defined"><summary>How these fields are defined</summary><div class="rel-details-body">${defined}</div></details>` : '')
       + (detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : '')
       + '</div></div>';
   }
   const moreLink = slot => (slot && slot.dataset.more ? { href: slot.dataset.more, text: slot.dataset.moreText } : null);   // the chapter's link to the data page, set on the chart's slot
-  function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
+  function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away
     const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');   // the test sits under the headline, not in the fold
     const head = parts.title ? `<h3 class="story-fig-title">${parts.title}</h3><p class="story-fig-dek">${parts.headline}</p>` : `<h3 class="story-fig-head">${parts.headline}</h3>`;
     return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}${parts.test ? `<p class="fig-test">${parts.test}</p>` : ''}${fieldsLine(parts.fields)}${roughNote(parts.rough)}<div class="story-fig-chart">${parts.chart}</div>`
@@ -265,10 +303,10 @@ window.Site = (function () {
   }
 
   return {
-    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, setConsistency, roughNote, sourceFields, fieldsLine, FIELDS, TIP_LABEL, field, regionGroup,
+    COLOUR, EUROPE_REGIONS, REGION_NAME, ROUGH_AGREEMENT, setConsistency, roughNote, sourceFields, fieldsLine, DEFINITIONS, FIELDS, field, regionGroup,
     isTrue, percent, percentWhere, formatCount, median,
     chiSquareTail, chiSquare, wilsonRange, formatP, significanceLine,
-    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, moreLink, tipsHtml, load, loadFailed,
+    escapeHtml, tipAttribute, textColourOn, legend, stackedBars, shareBars, focusSplit, panelContent, storyFigure, moreLink, load, loadFailed,
     pageTurns, scrollBehaviour,
     showTip: (html, x, y) => { fromAttribute = false; showTip(html, x, y); }, hideTip,
   };

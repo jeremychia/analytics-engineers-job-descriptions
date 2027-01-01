@@ -2,6 +2,12 @@
 const READING_LABEL = { collaboration_width: 'Partner teams named' };
 const labelOf = field => READING_LABEL[field] || (Site.FIELDS[field] && Site.FIELDS[field].label) || field;
 
+function buildReadings() {   // the classifier's readings and what decides each, from the same definitions the data page folds show
+  document.getElementById('readingsTable').innerHTML = Object.values(Site.DEFINITIONS).filter(definition => definition.reading)
+    .map(definition => `<tr><th scope="row">${Site.escapeHtml(definition.reading)}</th><td>${Site.escapeHtml(definition.values)}</td><td>${Site.escapeHtml(definition.rule)}</td></tr>`).join('');
+}
+buildReadings();   // needs no data, so the table is there before the ads load
+
 function buildCoverage(ads) {
   const counts = {};
   ads.forEach(ad => { const region = ad.geo_region || 'other'; counts[region] = (counts[region] || 0) + 1; });
