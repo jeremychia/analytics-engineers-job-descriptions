@@ -98,7 +98,7 @@ window.Site = (function () {
     }));
     const freedom = (table.length - 1) * (columns.length - 1), p = chiSquareTail(statistic, freedom);
     const effect = Math.sqrt(statistic / (total * Math.min(table.length - 1, columns.length - 1)));
-    return { n: total, statistic, freedom, p, effect, minExpected, summary: `χ²=${statistic.toFixed(1)}, df=${freedom}, ${formatP(p)}, V=${effect.toFixed(2)}` };
+    return { n: total, statistic, freedom, p, effect, minExpected, summary: `χ²=${statistic.toFixed(1)}, df=${freedom}, ${formatP(p)}, V=${Math.abs(effect - 0.10) < 0.005 ? (Math.floor(effect * 1000) / 1000).toFixed(3) : effect.toFixed(2)}` };   // near the 0.10 bar, three places rounded down, so the figure never crosses the verdict
   }
   function wilsonRange(count, total) {   // 95% range of a share, in percent
     if (!total) return [0, 0];
@@ -108,7 +108,8 @@ window.Site = (function () {
   }
   function significanceLine(test, subject) {   // a pill for the verdict, then the test as reported
     if (!test) return '<span class="sig sig-na">not testable</span> too few ads under this filter for a meaningful test';
-    const [badge, word] = test.p < 0.05 ? [test.p < 0.001 ? 'sig-strong' : 'sig-ok', 'significant'] : test.p < 0.10 ? ['sig-marginal', 'marginal'] : ['sig-none', 'not significant'];
+    const weak = test.p < 0.05 && /V=/.test(test.summary) && test.effect < 0.10;   // passes the chance test but sits under the site's 0.10 bar for a finding
+    const [badge, word] = weak ? ['sig-marginal', 'significant, weak'] : test.p < 0.05 ? [test.p < 0.001 ? 'sig-strong' : 'sig-ok', 'significant'] : test.p < 0.10 ? ['sig-marginal', 'marginal'] : ['sig-none', 'not significant'];
     const sparse = test.minExpected < 5 ? '. Some groups are small, so read the test as a rough guide' : '';
     return `<span class="sig ${badge}">${word}</span> ${subject ? subject + ': ' : ''}${test.summary}, n=${formatCount(test.n)}${sparse}`;
   }
@@ -175,9 +176,9 @@ window.Site = (function () {
   }
   const moreLink = slot => (slot && slot.dataset.more ? { href: slot.dataset.more, text: slot.dataset.moreText } : null);   // the chapter's link to the data page, set on the chart's slot
   function storyFigure(parts) {   // the story page's figure: the finding as a headline, one chart, the source line, the detail folded away; advice stays on the data page
-    const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.test && `<p class="rel-test">${parts.test}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');
+    const detail = [parts.stat && `<p>${parts.stat}</p>`, parts.method && `<p>${parts.method}</p>`, parts.table].filter(Boolean).join('');   // the test sits under the headline, not in the fold
     const head = parts.title ? `<h3 class="story-fig-title">${parts.title}</h3><p class="story-fig-dek">${parts.headline}</p>` : `<h3 class="story-fig-head">${parts.headline}</h3>`;
-    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}${roughNote(parts.rough)}<div class="story-fig-chart">${parts.chart}</div>`
+    return `<figure class="story-fig"${parts.id ? ` id="${parts.id}"` : ''}>${head}${parts.test ? `<p class="fig-test">${parts.test}</p>` : ''}${roughNote(parts.rough)}<div class="story-fig-chart">${parts.chart}</div>`
       + `<figcaption class="story-fig-source">${parts.source}${parts.id ? ` <a class="fig-link" href="#${parts.id}"${parts.title ? ` aria-label="Link to this chart: ${escapeHtml(parts.title)}"` : ''}>Link to this chart</a>` : ''}${parts.more ? ` <a class="fig-more" href="${escapeHtml(parts.more.href)}">${escapeHtml(parts.more.text)}</a>` : ''}${detail ? `<details class="rel-details" data-keep="method"><summary>The numbers and how they were worked out</summary><div class="rel-details-body">${detail}</div></details>` : ''}${parts.id && document.querySelector('[data-site-url]') ? '<details class="rel-details fig-share" data-keep="share"><summary>Share this finding</summary><div class="rel-details-body"></div></details>' : ''}</figcaption></figure>`;
   }
 
