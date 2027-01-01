@@ -153,8 +153,9 @@ function citeFigures(slot, context) {   // a cite button on each headline figure
     panel.hidden = !openKey;
     if (!openKey) return;
     const figure = JDViz.figures().find(item => item.key === openKey);
-    panel.innerHTML = `<p class="figure-share-head">Cite or export: ${Site.escapeHtml(figure.value)} ${Site.escapeHtml(figure.label)}</p><div></div>`;
+    panel.innerHTML = `<p class="figure-share-head" tabindex="-1">Cite or export: ${Site.escapeHtml(figure.value)} ${Site.escapeHtml(figure.label)}</p><div></div>`;
     citeControls(panel.lastElementChild, { ...figure, title: `${figure.value} ${figure.label}` }, { ...context, url: `${context.siteUrl}${figure.link}` });
+    panel.firstElementChild.focus({ preventScroll: true }); panel.firstElementChild.scrollIntoView({ block: 'nearest', behavior: Site.scrollBehaviour() });   // the panel sits below all four figures, so focus moves to it rather than past the other figures
   });
 }
 
