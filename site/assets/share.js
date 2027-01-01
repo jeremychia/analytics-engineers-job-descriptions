@@ -111,8 +111,8 @@ function citeControls(slot, figure, context) {   // the stable link, the snapsho
     + `<p class="cite-label">Citation</p><pre class="cite-text" tabindex="0" role="group" aria-label="Citation">${Site.escapeHtml(plain)}</pre>`
     + `<p class="cite-label">BibTeX</p><pre class="cite-text" tabindex="0" role="group" aria-label="BibTeX entry">${Site.escapeHtml(bibtex)}</pre>`
     + '<div class="share-actions"><button type="button" class="share-button" data-copy="link">Copy the link</button><button type="button" class="share-button" data-copy="plain">Copy the citation</button><button type="button" class="share-button" data-copy="bibtex">Copy the BibTeX</button></div>'
-    + `<div class="share-actions"><a class="share-button" data-export="png" download="${files}.png">PNG</a><a class="share-button" data-export="svg" download="${files}.svg">SVG</a>`
-    + (context.csv ? `<a class="share-button" download="${files}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(context.csv)}">CSV of the ${Site.formatCount(context.rows)} rows behind it</a>` : '')
+    + `<div class="share-actions"><a class="share-button" data-export="png" download="${files}.png">Download PNG</a><a class="share-button" data-export="svg" download="${files}.svg">Download SVG</a>`
+    + (context.csv ? `<a class="share-button" download="${files}.csv" href="data:text/csv;charset=utf-8,${encodeURIComponent(context.csv)}">Download CSV of the ${Site.formatCount(context.rows)} rows behind it</a>` : '')
     + '<span class="share-status" role="status"></span></div>';
   const status = slot.querySelector('.share-status'), texts = { link: context.url, plain, bibtex };
   slot.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', () => {
