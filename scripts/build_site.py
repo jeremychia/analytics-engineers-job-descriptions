@@ -100,6 +100,21 @@ def consistency_rows():
     return {"ads": ads, "runs": runs, "rows": rows}
 
 
+def provenance():
+    """What a reader needs to rebuild this page: the commit, the classifier prompt's hash and the model the consistency check ran."""
+    def git(*args):
+        try:
+            return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            return ""
+    commit = git("rev-parse", "HEAD") or "unknown"
+    changed = bool(git("status", "--porcelain", "--untracked-files=no"))
+    prompt = ROOT / ".claude" / "skills" / "classify-jd" / "SKILL.md"
+    model = re.search(r"\*\*Model:\*\*\s*(\S+)", (ANALYSIS / "consistency_report.md").read_text(encoding="utf-8"))
+    return {"source_commit": commit, "source_commit_short": commit[:7] + (" with local changes" if changed else ""),
+            "prompt_sha": hashlib.sha256(prompt.read_bytes()).hexdigest()[:12], "consistency_model": model.group(1) if model else "not recorded"}
+
+
 def employer_cap():
     match = re.search(r"^MAX_ADS_PER_EMPLOYER\s*=\s*(\d+)", (ROOT / "scripts" / "employer_cap.py").read_text(), re.M)
     return int(match.group(1))
@@ -279,7 +294,7 @@ def build():
     for deck in talk.glob("*.html"):
         shutil.copy(deck, DIST / "data_conference_2026" / deck.name)
     data_hash = hashlib.sha256(b"".join(path.read_bytes() for path in sorted((DIST / "data").glob("*.js")))).hexdigest()[:10]
-    facts = facts_for(ads, classification) | {"build_id": data_hash, "site_url": SITE_URL}
+    facts = facts_for(ads, classification) | provenance() | {"build_id": data_hash, "site_url": SITE_URL}
     for page, own in PAGES.items():
         url = SITE_URL + ("" if page == "index.html" else page)
         page_facts = {"page_url": url, "structured_data": structured_data(own, url, ads, facts)}
