@@ -551,16 +551,20 @@ window.Panels = (function () {
     const rows = panel.excl ? data.filter(d => d[panel.colKey] !== panel.excl) : data;
     return { rows, test: panel.numeric ? kruskalWallis(numberGroups(rows, panel.rowKey, panel.colKey)) : chiSquareFor(rows, panel.rowKey, panel.colKey) };
   }
+  function fieldsFor(panel, data, rows) {   // the two fields a panel crosses, and the ads it counts once an ad missing either, or holding the value the panel sets aside, is excluded
+    const counted = rows.filter(d => d[panel.rowKey] && (panel.numeric ? !isNaN(parseFloat(d[panel.colKey])) : d[panel.colKey])).length;
+    return { fields: [panel.rowKey, panel.colKey], rows: counted, of: data.length, missing: data.length - counted };
+  }
   const chartFor = (panel, rows) => (panel.numeric ? numberBars(rows, panel.rowKey, panel.colKey) : crossBars(rows, panel.rowKey, panel.colKey));
     function renderFull(panel, data) {
     const { rows, test } = testFor(panel, data);
     return `<div class="rel-panel" id="${panel.id}">${Site.panelContent({ question: panel.q, stat: panel.statFn(), test: Site.significanceLine(test),
-      takeaway: panel.takeaway, method: panel.read, tips: panel.tip, viz: chartFor(panel, rows), rough: [panel.rowKey, panel.colKey] })}</div>`;
+      takeaway: panel.takeaway, method: panel.read, tips: panel.tip, viz: chartFor(panel, rows), rough: [panel.rowKey, panel.colKey], fields: fieldsFor(panel, data, rows) })}</div>`;
   }
   function renderStory(panel, data, source, more) {
     const { rows, test } = testFor(panel, data);
     return `<div class="rel-panel" id="story-${panel.id}">${Site.storyFigure({ id: `chart-${panel.id.replace(/^rel-/, '')}`, title: panel.storyTitle && panel.storyTitle(), headline: panel.headline ? panel.headline() : panel.takeaway, chart: panel.share ? shareFor(panel, rows) : panel.focus && !panel.numeric ? crossBars(rows, panel.rowKey, panel.colKey, panel.focus) : chartFor(panel, rows), stat: panel.statFn(),
-      test: Site.significanceLine(test), method: panel.read, source, more, rough: [panel.rowKey, panel.colKey] })}</div>`;
+      test: Site.significanceLine(test), method: panel.read, source, more, rough: [panel.rowKey, panel.colKey], fields: fieldsFor(panel, data, rows) })}</div>`;
   }
   function renderNull(card) {
     return `<div class="null-card" id="${card.id}"><div class="null-expect">${card.expect}</div><div class="null-title">${card.title}</div>

@@ -1,4 +1,4 @@
-/* The methodology page: the record card, the ads by region, and the agreement between classifier runs. */
+/* The methodology page: the record card, the ads by region, the agreement between classifier runs, and the data dictionary. */
 const READING_LABEL = { collaboration_width: 'Partner teams named' };
 const labelOf = field => READING_LABEL[field] || (Site.FIELDS[field] && Site.FIELDS[field].label) || field;
 
@@ -35,8 +35,44 @@ function buildConsistency(check) {
     : `Every reading scores ${Site.ROUGH_AGREEMENT.toFixed(2)} or more.`;
 }
 
-Site.load(['ads', 'consistency']).then(([ads, consistency]) => {
+function describeField(values) {   // a field's type and its values, from what the ads hold
+  const present = values.filter(value => value != null && value !== '');
+  const counted = list => { const tally = new Map(); list.forEach(value => tally.set(value, (tally.get(value) || 0) + 1)); return [...tally].sort((a, b) => b[1] - a[1]); };
+  const shown = (pairs, limit) => pairs.slice(0, limit).map(([value, count]) => `<code>${Site.escapeHtml(value)}</code> ${Site.formatCount(count)}`).join(' · ') + (pairs.length > limit ? ` · ${pairs.length - limit} more` : '');
+  if (present.every(value => typeof value === 'boolean')) return ['true or false', shown(counted(present.map(String)), 2)];
+  if (present.every(value => typeof value === 'number')) {
+    const sorted = present.slice().sort((a, b) => a - b);
+    return ['number', `${Site.formatCount(sorted[0])} to ${Site.formatCount(sorted[sorted.length - 1])}, median ${Site.formatCount(Site.median(sorted))}`];
+  }
+  if (present.every(Array.isArray)) return ['list', shown(counted(present.flat()), 5)];
+  const pairs = counted(present.map(String));
+  return pairs.length <= 20 ? ['category', shown(pairs, 8)] : ['text', `${Site.formatCount(pairs.length)} different values`];
+}
+function buildDictionary(ads, themes, check) {
+  const names = [...new Set(ads.flatMap(Object.keys))];
+  const agreement = Object.fromEntries(check.rows.map(row => [row.field, row.mean]));
+  const columns = names.map(name => [name, ads.map(ad => ad[name])]).concat([['duty_themes', ads.map(ad => themes[ad.jd_id])]]);   // duty themes sit in their own file, keyed by ad
+  const body = columns.map(([name, values]) => {
+    const [type, shown] = describeField(values), missing = values.filter(value => value == null || value === '').length, score = agreement[name];
+    const scored = score == null ? 'not checked' : `${score.toFixed(2)}${score < Site.ROUGH_AGREEMENT ? ' (rough)' : ''}`;
+    return `<tr id="field-${Site.escapeHtml(name)}"><th scope="row"><code>${Site.escapeHtml(name)}</code></th><td>${type}</td><td>${shown}</td><td>${Site.formatCount(missing)}</td><td>${scored}</td></tr>`;
+  }).join('');
+  document.getElementById('fieldsTable').innerHTML = '<thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Values, with the number of ads</th><th scope="col">Ads missing it</th><th scope="col">Agreement between runs</th></tr></thead>'
+    + `<tbody>${body}</tbody>`;
+  document.getElementById('fieldsLead').textContent = `Every field in the ads file, ${columns.length} in all, with its type, its values, how many of the ${Site.formatCount(ads.length)} ads have no value, and its agreement score where the check above measured one. Each chart names the fields it reads and links here.`;
+  const openTarget = () => {   // a link from a chart opens the table at its field
+    const row = location.hash.startsWith('#field-') && document.getElementById(location.hash.slice(1));
+    if (!row) return;
+    document.getElementById('fieldsFold').open = true;
+    row.scrollIntoView({ block: 'center', behavior: Site.scrollBehaviour() });
+  };
+  addEventListener('hashchange', openTarget);
+  openTarget();
+}
+
+Site.load(['ads', 'consistency', 'themes']).then(([ads, consistency, themes]) => {
   JDViz.init({ rows: () => ads });
   buildCoverage(ads);
   buildConsistency(consistency);
+  buildDictionary(ads, themes, consistency);
 }).catch(error => Site.loadFailed(document.getElementById('main'), error));

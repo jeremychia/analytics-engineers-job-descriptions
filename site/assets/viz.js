@@ -45,23 +45,24 @@
   const TOOL_FIELD = Object.fromEntries(TOOLS);
   /* things a card can measure across levels; a duty measure counts only ads whose list of duties was read */
   const METRICS = [
-    { key: 'direction', label: 'Asks you to set direction', field: 'autonomy_level', test: ad => ad.autonomy_level === 'strategic' },
+    { key: 'direction', label: 'Asks you to set direction', fields: ['autonomy_level'], test: ad => ad.autonomy_level === 'strategic' },
     { key: 'mentor', label: 'Mentoring and leading', theme: 'Mentorship & Leadership' },
     { key: 'arch', label: 'Architecture and platform', theme: 'Architecture & Platform Strategy' },
     { key: 'people', label: 'Working with the people who use data', theme: 'Stakeholder Collaboration & Requirements' },
     { key: 'reporting', label: 'Reporting and dashboards', theme: 'BI & Reporting/Dashboards' },
     { key: 'selfserve', label: 'Helping others self-serve', theme: 'Self-Service Enablement & Data Literacy' },
-    { key: 'sql', label: 'SQL', test: ad => isTrue(ad.has_sql) },
-    { key: 'dbt', label: 'dbt', test: ad => isTrue(ad.has_dbt) },
-    { key: 'python', label: 'Python', test: ad => isTrue(ad.has_python) },
-    { key: 'powerbi', label: 'Power BI', test: ad => isTrue(ad.has_power_bi) },
-    { key: 'ai', label: 'Asks for AI', test: asksForAi },
-    { key: 'semantic', label: 'Names a semantic layer', test: ad => isTrue(ad.has_semantic_layer) },
-    { key: 'greenfield', label: 'Builds from scratch', test: ad => ad.greenfield_vs_fix === 'greenfield' },
-    { key: 'language', label: 'Requires another language', test: ad => ad.language_gate_type === 'hard' },
-    { key: 'remote', label: 'Fully remote', test: ad => ad.work_arrangement === 'remote' },
-    { key: 'pay', label: 'States the pay', test: statesPay },
+    { key: 'sql', label: 'SQL', fields: ['has_sql'], test: ad => isTrue(ad.has_sql) },
+    { key: 'dbt', label: 'dbt', fields: ['has_dbt'], test: ad => isTrue(ad.has_dbt) },
+    { key: 'python', label: 'Python', fields: ['has_python'], test: ad => isTrue(ad.has_python) },
+    { key: 'powerbi', label: 'Power BI', fields: ['has_power_bi'], test: ad => isTrue(ad.has_power_bi) },
+    { key: 'ai', label: 'Asks for AI', fields: ['ai_role'], test: asksForAi },
+    { key: 'semantic', label: 'Names a semantic layer', fields: ['has_semantic_layer'], test: ad => isTrue(ad.has_semantic_layer) },
+    { key: 'greenfield', label: 'Builds from scratch', fields: ['greenfield_vs_fix'], test: ad => ad.greenfield_vs_fix === 'greenfield' },
+    { key: 'language', label: 'Requires another language', fields: ['language_gate_type'], test: ad => ad.language_gate_type === 'hard' },
+    { key: 'remote', label: 'Fully remote', fields: ['work_arrangement'], test: ad => ad.work_arrangement === 'remote' },
+    { key: 'pay', label: 'States the pay', fields: ['salary_min', 'salary_max'], test: statesPay },
   ];
+  const metricFields = metric => metric.fields || ['duty_themes'];   // a duty measure reads the duty themes
   const METRIC_BY_KEY = Object.fromEntries(METRICS.map(metric => [metric.key, metric]));
 
   /* ── state ── */
@@ -302,6 +303,7 @@
   const CARDS = [
     {
       id: 'titles', wide: true,
+      fields: () => ['role', 'duty_themes'],
       question: 'How many job titles are there, and does the same title mean the same work?',
       build(rows, settings) {
         const byTitle = tally(rows, ad => cleanTitle(ad.role)), ranked = largest(byTitle), top = ranked.slice(0, 12);
@@ -337,6 +339,7 @@
     },
     {
       id: 'duties', wide: true,
+      fields: settings => ['duty_themes', ...{ none: [], stack: ['stack'], level: ['level'], region: ['geo_macro'], ai: ['ai_role'] }[settings.compare]],
       question: 'Which duties do ads list, and where do two kinds of ad part ways?',
       controls: [{ key: 'compare', label: 'Compare', options: [['none', 'All ads'], ['stack', 'dbt vs Power BI'], ['level', 'Junior vs senior and above'], ['region', 'Europe vs NYC metro'], ['ai', 'AI ask vs none']], initial: 'none' },
         { key: 'shown', hidden: true, initial: 3 }],
@@ -390,7 +393,7 @@
     },
     {
       id: 'stack',
-      readings: settings => [settings.field],   // the classifier readings the chart rests on, for the rough-reading note
+      fields: settings => ['stack', settings.field, ...(settings.level === 'all' ? [] : ['level'])],
       question: 'Does the stack an ad names tell you more about the job than its title?',
       controls: [{ key: 'field', label: 'Show', options: [['autonomy_level', 'Who sets direction'], ['greenfield_vs_fix', 'Build or fix'], ['ai_role', 'AI ask'], ['data_team_maturity', 'Team stage']], initial: 'autonomy_level' },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
@@ -414,6 +417,7 @@
     },
     {
       id: 'tools', wide: true,
+      fields: () => ['has_*'],
       question: 'When an ad names one tool, which others does it name?',
       controls: [{ key: 'order', label: 'Order', options: [['prevalence', 'Most named first'], ['family', 'By family']], initial: 'family' }],
       build(rows, settings) {
@@ -445,6 +449,7 @@
     },
     {
       id: 'mix', wide: true,
+      fields: settings => ['has_*', ...(settings.level === 'all' ? [] : ['level'])],
       question: 'Which ads does your set of tools cover, and which tool would open the most new ones?',
       controls: [{ key: 'mine', label: 'Your tools', multiple: true, options: TOOLS.map(([tool]) => [tool, tool]), initial: ['SQL', 'Python', 'dbt'] },
         { key: 'level', label: 'Level', options: [['all', 'All'], ['junior', 'Junior'], ['mid', 'Mid'], ['senior', 'Senior'], ['lead', 'Lead and above']], initial: 'all' }],
@@ -470,6 +475,7 @@
     },
     {
       id: 'ai',
+      fields: settings => ['ai_role', settings.by],
       question: 'Which ads ask for AI, and do they want you to use it or to build for it?',
       controls: [{ key: 'by', label: 'Split by', options: [['level', 'Level'], ['stack', 'Stack'], ['geo_macro', 'Region'], ['month', 'Month saved']], initial: 'stack' }],
       build(rows, settings) {
@@ -490,6 +496,7 @@
     },
     {
       id: 'semantic',
+      fields: settings => ['ai_role', 'has_semantic_layer', ...(settings.level === 'all' ? [] : ['level'])],
       question: 'Do ads that ask for AI also ask for a semantic layer?',
       controls: [{ key: 'level', label: 'Level', options: [['all', 'All'], ['mid', 'Mid'], ['senior', 'Senior']], initial: 'all' }],
       build(rows, settings, story) {
@@ -512,6 +519,7 @@
     },
     {
       id: 'trend',
+      fields: () => ['ai_role', 'month'],
       question: 'Is the share of ads asking for AI rising month by month?',
       build(rows) {
         const months = monthGroups(rows, 30);
@@ -531,6 +539,7 @@
     },
     {
       id: 'disclose', wide: true,
+      fields: () => ['geo_region', 'salary_min', 'salary_max', 'work_arrangement', 'interview_stages', 'collaboration_width', 'language_gate_type'],
       question: 'What does an ad tell you, region by region?',
       build(rows) {
         const COLUMNS = [{ label: 'States the pay', plural: 'state the pay', test: statesPay }, { label: 'Says where you work', plural: 'say where you work', test: ad => ad.work_arrangement && ad.work_arrangement !== 'not_stated' },
@@ -562,6 +571,7 @@
     },
     {
       id: 'payranges', wide: true,
+      fields: () => ['salary_min', 'salary_max', 'salary_currency', 'salary_period', 'level', 'geo_region'],
       question: 'Where an ad states the pay, what range does it give at each level?',
       build(rows) {
         const LEVELS = [['mid', 'Mid'], ['senior', 'Senior'], ['lead', 'Lead and above']];
@@ -608,6 +618,7 @@
     },
     {
       id: 'arrangement',
+      fields: settings => ['work_arrangement', settings.by],
       question: 'Remote, hybrid or office: what do ads say, and who says nothing?',
       controls: [{ key: 'by', label: 'Split by', options: [['geo_macro', 'Region'], ['level', 'Level'], ['data_team_maturity', 'Team stage']], initial: 'geo_macro' }],
       build(rows, settings) {
@@ -627,6 +638,7 @@
     },
     {
       id: 'language',
+      fields: () => ['language_gate_type', 'language_gate_languages', 'geo_region'],
       question: 'Which ads require a language other than English, and which languages?',
       build(rows) {
         const regions = regionGroups(rows, 15), dimension = DIMENSION.language_gate_type;
@@ -648,7 +660,7 @@
     },
     {
       id: 'ladder', wide: true,
-      readings: settings => settings.pick.map(key => METRIC_BY_KEY[key].field),
+      fields: settings => ['level', ...settings.pick.flatMap(key => metricFields(METRIC_BY_KEY[key]))],
       question: 'What changes from one level to the next, and what stays the same?',
       controls: [{ key: 'pick', label: 'Follow', multiple: true, limit: 4, options: METRICS.map(metric => [metric.key, metric.label]), initial: ['direction', 'mentor', 'sql'] }],
       build(rows, settings, story) {
@@ -682,6 +694,7 @@
     },
     {
       id: 'levelduties', wide: true,
+      fields: () => ['level', 'duty_themes'],
       question: 'Which kinds of work grow with seniority, and which shrink?',
       build(rows) {
         if (!view.themeSets) return LOADING;
@@ -707,6 +720,7 @@
     },
     {
       id: 'levels', wide: true,
+      fields: settings => ['level', settings.by],
       question: 'How many ads are there at each level, and where are the junior ones?',
       controls: [{ key: 'by', label: 'Split by', options: [['geo_macro', 'Region'], ['stack', 'Stack'], ['data_team_maturity', 'Team stage']], initial: 'geo_macro' }],
       build(rows, settings) {
@@ -730,7 +744,7 @@
     },
     {
       id: 'juniorask', wide: true,
-      readings: () => METRICS.map(metric => metric.field),
+      fields: () => ['level', ...METRICS.flatMap(metricFields)],
       question: 'What do junior ads ask for, compared with mid-level ads?',
       build(rows) {
         const juniors = rows.filter(ad => DERIVED.level(ad) === 'junior'), mids = rows.filter(ad => DERIVED.level(ad) === 'mid');
@@ -750,6 +764,7 @@
     },
     {
       id: 'juniorlist', wide: true,
+      fields: () => ['level', 'company', 'role', 'geo_region', 'language_gate_type', 'language_gate_languages', 'work_arrangement', 'ai_role', 'salary_min', 'salary_max', 'salary_currency', 'has_*'],
       question: 'What does each junior ad actually say?',
       controls: [{ key: 'only', label: 'Show', multiple: true, options: [['english', 'No other language required'], ['ai', 'Asks for AI'], ['remote', 'Remote or hybrid'], ['pay', 'States the pay']], initial: [] },
         { key: 'search', label: 'Search', search: true, initial: '' }, { key: 'shown', hidden: true, initial: 12 }],
@@ -780,6 +795,7 @@
     },
     {
       id: 'record',
+      fields: settings => ['jd_id', 'company', 'geo_region', 'jd_language', ...(settings.split === 'level' ? ['level'] : [])],
       question: 'Which ads sit behind these numbers, and when were they saved?',
       controls: [{ key: 'by', label: 'Group', options: [['week', 'By week'], ['month', 'By month']], initial: 'month' }, { key: 'split', label: 'Split', options: [['all', 'All ads'], ['level', 'By level']], initial: 'level' }],
       build(rows, settings) {
@@ -861,15 +877,16 @@
     const panel = step.querySelector('.rel-panel'), settings = settingsFor(card);
     const opened = new Set([...panel.querySelectorAll('details[data-keep]')].filter(details => details.open).map(details => details.dataset.keep));
     const focused = panel.contains(document.activeElement) ? { control: document.activeElement.dataset.ctl, value: document.activeElement.dataset.v, caret: document.activeElement.selectionStart } : null;
-    const rows = view.rows(), out = card.build(rows, settings, story), rough = card.readings ? card.readings(settings) : [];
+    const rows = view.rows(), out = card.build(rows, settings, story), named = card.fields ? card.fields(settings) : [];
+    const rough = named.flatMap(Site.sourceFields), fields = { fields: named, rows: out.base ? out.base.n : rows.length, of: rows.length, tools: TOOLS.length };   // the fields behind the chart, and the ads it counts
     if (story) {
       const chart = out.storyChart || out.chart;
-      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id), more: Site.moreLink(step.parentElement), rough,
+      panel.innerHTML = Site.storyFigure({ id: `chart-${card.id}`, title: out.title, headline: out.headline || out.takeaway, chart: chart.html, stat: out.stat, test: out.test, method: out.method, table: numbersTable(chart.table, card.id), more: Site.moreLink(step.parentElement), rough, fields,
         source: out.base && out.base.n !== rows.length ? `Source: ${formatCount(out.base.n)} of the ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}, ${out.base.who}.` : `Source: ${formatCount(rows.length)} job ads saved ${savedSpan(rows)}.` });   // a chart drawn from fewer ads names its own count
     } else {
       const controls = (card.controls || []).some(control => !control.hidden) ? `<div class="sv-controls">${controlsHtml(card, settings)}</div>` : '';
       panel.innerHTML = panelContent({ question: escapeHtml(card.question), stat: out.stat, test: out.test, takeaway: out.takeaway, method: out.method,
-        tips: out.tips, wide: card.wide, rough, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
+        tips: out.tips, wide: card.wide, rough, fields, viz: controls + out.chart.html + (out.chart.extra || ''), numbers: numbersHtml(out.chart.table, card.id) });
     }
     panel.querySelectorAll('details[data-keep]').forEach(details => { if (opened.has(details.dataset.keep)) details.open = true; });
     if (focused && focused.control) {
