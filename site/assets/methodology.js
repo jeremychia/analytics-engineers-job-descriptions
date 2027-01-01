@@ -69,6 +69,8 @@ function buildDictionary(ads, themes, check) {
   const openTarget = () => {   // a link from a chart opens the table at its field
     const row = location.hash.startsWith('#field-') && document.getElementById(location.hash.slice(1));
     if (!row) return;
+    document.querySelectorAll('#fieldsTable .is-linked').forEach(other => other.classList.remove('is-linked'));
+    row.classList.add('is-linked');   // :target misses rows built after the page loads
     document.getElementById('fieldsFold').open = true;
     row.scrollIntoView({ block: 'center', behavior: Site.scrollBehaviour() });
   };
