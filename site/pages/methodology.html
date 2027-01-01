@@ -129,6 +129,28 @@
     <li><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions">The source on GitHub</a>: one folder per ad with its archived text, the scripts, and the written <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/report.md">report</a> and <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/main/analysis/paper.md">paper</a>.</li>
   </ul>
 </section>
+
+<section class="chapter chapter-wide" id="reproduce">
+  <h2>Rebuild this page</h2>
+  <p>This page was built from the files below. Rebuilt from the same commit with the commands under the table, it should show the same data build.</p>
+  <div class="table-wrap"><table class="data-table provenance" aria-label="What this build was made from">
+    <tbody>
+      <tr><th scope="row">Data build</th><td><code>{% fact build_id %}</code>, a hash of the data files the pages load</td></tr>
+      <tr><th scope="row">Source commit</th><td><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/commit/{% fact source_commit %}"><code>{% fact source_commit_short %}</code></a></td></tr>
+      <tr><th scope="row">Snapshot</th><td>{% fact n_ads %} ads, saved {% fact first_saved %} to {% fact last_saved %}</td></tr>
+      <tr><th scope="row">Classifier prompt</th><td><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/{% fact source_commit %}/.claude/skills/classify-jd/SKILL.md"><code>.claude/skills/classify-jd/SKILL.md</code></a>, sha256 <code>{% fact prompt_sha %}</code>. Ads read before the prompt's last change were read with an earlier version.</td></tr>
+      <tr><th scope="row">Classifier model</th><td>Not stored with each ad. The consistency check ran <code>{% fact consistency_model %}</code>.</td></tr>
+      <tr><th scope="row">Duty themes</th><td><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/{% fact source_commit %}/analysis/responsibility_taxonomy.py"><code>analysis/responsibility_taxonomy.py</code></a>, fixed phrase lists</td></tr>
+      <tr><th scope="row">Tool keywords</th><td><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/{% fact source_commit %}/scripts/tool_mentions.py"><code>scripts/tool_mentions.py</code></a></td></tr>
+      <tr><th scope="row">Site build</th><td><a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/{% fact source_commit %}/scripts/build_site.py"><code>scripts/build_site.py</code></a>, with the tests in <a href="https://github.com/jeremychia/analytics-engineers-job-descriptions/blob/{% fact source_commit %}/site/assets/site.js"><code>site/assets/site.js</code></a></td></tr>
+    </tbody>
+  </table></div>
+  <p>To rebuild from a clone of that commit:</p>
+  <pre class="rebuild" tabindex="0" aria-label="Rebuild commands"><code>python3 -m venv .venv &amp;&amp; ./.venv/bin/pip install -r requirements.txt
+python3 scripts/regenerate_report.py
+./.venv/bin/python analysis/responsibility_taxonomy.py
+python3 scripts/build_site.py --serve 8000</code></pre>
+</section>
 </main>
 
 {% include footer %}
