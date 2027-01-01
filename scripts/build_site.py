@@ -31,6 +31,7 @@ CORPUS = ROOT / "data"
 
 # the published address, for the link-preview tags, which need absolute links
 SITE_URL = "https://jeremychia.github.io/analytics-engineers-job-descriptions/"
+AUTHOR = {"@type": "Person", "name": "jeremychia", "url": "https://github.com/jeremychia"}   # as named in LICENSE
 
 # one entry per page: the template in site/pages and what the page says about itself
 PAGES = {
@@ -106,7 +107,7 @@ def employer_cap():
 
 def facts_for(ads, classification):
     """Every figure a page template quotes; pages compute the rest live from the same data files."""
-    dates = sorted(ad["jd_id"][:10] for ad in ads if re.match(r"\d{4}-\d{2}-\d{2}", str(ad.get("jd_id"))))
+    dates = saved_dates(ads)
     collected = sum(1 for folder in CORPUS.iterdir() if folder.is_dir() and (folder / f"{folder.name}.json").exists())
     first, last = dates[0], dates[-1]
     span = f"{MONTHS[int(first[5:7]) - 1]} to {MONTHS[int(last[5:7]) - 1]} {last[:4]}" if first[:4] == last[:4] else f"{day(first)} to {day(last)}"
@@ -159,6 +160,48 @@ def write_data(ads, classification):
     # the full compiled files stay at their old addresses for anyone who already links to them
     shutil.copy(ANALYSIS / "data.json", DIST / "data.json")
     shutil.copy(ANALYSIS / "responsibility_classification.json", DIST / "responsibility_classification.json")
+
+
+def saved_dates(ads):
+    return sorted(ad["jd_id"][:10] for ad in ads if re.match(r"\d{4}-\d{2}-\d{2}", str(ad.get("jd_id"))))
+
+
+def structured_data(own, page_url, ads, facts):
+    """The page and the dataset as schema.org JSON-LD, so search and AI answer engines can name and cite them."""
+    first, last = saved_dates(ads)[0], saved_dates(ads)[-1]
+    dataset = {
+        "@type": "Dataset",
+        "@id": SITE_URL + "#dataset",
+        "name": "Analytics engineering job ads snapshot",
+        "description": f"{facts['n_ads']} analytics-engineering job ads from {facts['n_employers']} employers, coded for pay, seniority, tools, AI and wording. {facts['n_with_duties']} of them are also coded for their listed duties. One snapshot from one job search, not a sample of the market.",
+        "url": SITE_URL + "methodology.html#get-the-data",
+        "creator": AUTHOR,
+        "license": "https://opensource.org/licenses/MIT",
+        "temporalCoverage": f"{first}/{last}",
+        "isAccessibleForFree": True,
+        "distribution": [
+            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE_URL + "data.json"},
+            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE_URL + "data/ads.csv"},
+        ],
+    }
+    article = {
+        "@type": "Article",
+        "headline": own["page_title"],
+        "description": own["page_description"],
+        "url": page_url,
+        "author": AUTHOR,
+        "dateModified": last,
+        "image": SITE_URL + "assets/share.png",
+        "about": {"@id": SITE_URL + "#dataset"},
+    }
+    graph = json.dumps({"@context": "https://schema.org", "@graph": [article, dataset]}, ensure_ascii=False, indent=1)
+    return graph.replace("</", "<\\/")   # a quote holding </script> would end the tag early
+
+
+def sitemap(ads):
+    last = saved_dates(ads)[-1]
+    urls = "".join(f"  <url><loc>{SITE_URL}{'' if page == 'index.html' else page}</loc><lastmod>{last}</lastmod></url>\n" for page in PAGES)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
 
 def fingerprint(path):
@@ -238,10 +281,12 @@ def build():
     data_hash = hashlib.sha256(b"".join(path.read_bytes() for path in sorted((DIST / "data").glob("*.js")))).hexdigest()[:10]
     facts = facts_for(ads, classification) | {"build_id": data_hash, "site_url": SITE_URL}
     for page, own in PAGES.items():
-        page_url = {"page_url": SITE_URL + ("" if page == "index.html" else page)}
-        html = render((SITE / "pages" / page).read_text(encoding="utf-8"), page, facts | own | page_url)
+        url = SITE_URL + ("" if page == "index.html" else page)
+        page_facts = {"page_url": url, "structured_data": structured_data(own, url, ads, facts)}
+        html = render((SITE / "pages" / page).read_text(encoding="utf-8"), page, facts | own | page_facts)
         (DIST / page).write_text(html, encoding="utf-8")
         say(page)
+    (DIST / "sitemap.xml").write_text(sitemap(ads), encoding="utf-8")
     check(data_hash)
 
 
