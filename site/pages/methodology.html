@@ -52,24 +52,9 @@
 <section class="chapter chapter-wide" id="reading">
   <h2>How each ad was read</h2>
   <p>A language model read each ad against a fixed set of questions. Every answer is stored with the quote from the ad that decided it, and each quote is checked against the archived text before the record is saved. The readings and what decides each one:</p>
-  <div class="table-wrap"><table class="data-table">
+  <div class="table-wrap"><table class="data-table" aria-label="The readings and what decides each one">
     <thead><tr><th scope="col">Reading</th><th scope="col">Values</th><th scope="col">What decides it</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Level</th><td>junior, mid, senior, lead, staff, manager</td><td>The level the ad names in its title or text.</td></tr>
-      <tr><th scope="row">Team stage</th><td>early, mid, mature</td><td>Early means the data function is still being set up. Mature means several specialised data teams working at scale.</td></tr>
-      <tr><th scope="row">Who sets direction</th><td>sets direction, mixed, carries out plans</td><td>The verbs. "Define", "own" and "shape" set direction; "support", "assist" and "deliver" carry out plans.</td></tr>
-      <tr><th scope="row">Build or fix</th><td>builds from scratch, mixed, fixes and scales</td><td>The main verb across the infrastructure work: build and establish, or improve, migrate and maintain.</td></tr>
-      <tr><th scope="row">Rigour or speed</th><td>rigour, mixed, speed</td><td>Whether the duties stress correctness, testing and governance, or speed and shipping.</td></tr>
-      <tr><th scope="row">Domain risk</th><td>low, moderate, high</td><td>High means errors reach financial reporting, regulation or a public product at scale.</td></tr>
-      <tr><th scope="row">Who the work serves</th><td>finance, internal data, commercial, product, mixed</td><td>Where the duties place the main audience.</td></tr>
-      <tr><th scope="row">Who wrote the ad</th><td>hiring manager, mixed, recruiter</td><td>Whether the duties name tools, scale and methods, or read as boilerplate that fits any data role.</td></tr>
-      <tr><th scope="row">Partner teams named</th><td>a count</td><td>Teams named outright, such as Finance or Product. "Stakeholders" and "the business" don't count.</td></tr>
-      <tr><th scope="row">AI ask</th><td>none, uses AI tools, builds for AI</td><td>What the candidate is expected to do with AI. A company that sells AI doesn't count on its own.</td></tr>
-      <tr><th scope="row">Testing</th><td>owns quality, tool listed, absent</td><td>Whether testing is a duty the candidate owns, a tool in a skills list, or missing.</td></tr>
-      <tr><th scope="row">Fear framing</th><td>none, operational, compliance or trust</td><td>The risk the ad is most worried about, if any.</td></tr>
-      <tr><th scope="row">Where you work</th><td>remote, hybrid, office, not stated</td><td>The work policy the ad states. A city with no policy counts as not stated.</td></tr>
-      <tr><th scope="row">Language</th><td>required, a plus, none named</td><td>Languages other than English only.</td></tr>
-    </tbody>
+    <tbody id="readingsTable"></tbody>
   </table></div>
   <p><b>Duties are read differently.</b> Each ad's list of responsibilities is copied word for word. Each line is then matched against {% fact n_themes %} kinds of work with fixed phrase lists, not a model. A line can match more than one kind. <b>Tools</b> are read by the classifier, except git, CI/CD, the three clouds, semantic layers and Lightdash, which are a keyword match over the full text. Either way, naming a tool is not the same as requiring it.</p>
 </section>

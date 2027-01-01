@@ -91,14 +91,6 @@ main:focus { outline: none; }
 .rel-read details[open] { flex-basis: 100%; }
 /* a wide card's chart uses the full width */
 .rel-wide .rel-viz { max-width: none; }
-/* the two lines of advice on a card: one for job seekers, one for hiring managers */
-.rel-read .advice { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; gap: 1.25rem 2.5rem; max-width: 52rem; }
-.rel-read .advice p { font-size: var(--t-sm); color: var(--muted); line-height: 1.65; }
-.rel-read .advice b { display: block; font-family: var(--font-ui); font-size: var(--t-xs); color: var(--text); margin-bottom: 0.35rem; }
-.null-card .advice { display: grid; gap: 0.6rem; margin-top: 0.85rem; }
-.null-card .advice p { padding: 0.6rem 0.8rem; background: #fff; border-radius: var(--r-md); border-left: 3px solid var(--accent); font-size: var(--t-xs); line-height: 1.6; }
-.null-card .advice p + p { border-left-color: var(--amber); }
-.null-card .advice b { display: block; font-family: var(--font-ui); }
 @media (max-width: 600px) { .rel-head { padding: 1.5rem 0 0.25rem; } .rel-viz { padding: 1.5rem 0 1.75rem; } }
 .rel-takeaway { font-size: var(--t-base); color: var(--text); font-weight: 600; line-height: 1.55; margin-bottom: 1rem; max-width: 46em; }
 .rel-takeaway strong { color: var(--text); }
@@ -106,6 +98,11 @@ main:focus { outline: none; }
 .rough-note b { color: var(--text); }
 .rough-note a { color: var(--accent); }
 .story-fig .rough-note { margin: -1.25rem 0 2rem; }
+.field-defs { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; font-size: var(--t-sm); line-height: 1.6; margin: 0; }
+.field-defs dt code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--t-xs); }
+.field-defs dt a { color: var(--accent); text-underline-offset: 0.3em; }
+.field-defs dd { margin: 0; color: var(--muted); }
+@media (max-width: 600px) { .field-defs { grid-template-columns: 1fr; gap: 0.15rem; } .field-defs dd { margin-bottom: 0.5rem; } }
 .fig-fields { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--t-xs); color: var(--muted); line-height: 1.7; margin: -0.25rem 0 1rem; max-width: 70ch; overflow-wrap: anywhere; }
 .fig-fields a { color: var(--accent); text-underline-offset: 0.3em; }
 .fig-fields code { font: inherit; }
