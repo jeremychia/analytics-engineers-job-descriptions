@@ -649,7 +649,7 @@ document.getElementById('filterToggle').addEventListener('click', event => {   /
   event.currentTarget.setAttribute('aria-expanded', String(open));
   document.querySelector('.toolbar').classList.toggle('filters-open', open);
 });
-Site.load(['ads', 'themes', 'consistency']).then(([ads, themes, consistency]) => {
+Site.load(['ads', 'themes', 'consistency', 'overlaps']).then(([ads, themes, consistency, overlaps]) => {
   Site.setConsistency(consistency);
   ALL_DATA = Panels.prepare(ads, themes);
   buildRegionOptions();
@@ -661,7 +661,7 @@ Site.load(['ads', 'themes', 'consistency']).then(([ads, themes, consistency]) =>
   document.getElementById('scatterChart').addEventListener('mouseleave', Site.hideTip);
   document.getElementById('orientationDim').addEventListener('change', buildOrientation);
   render();
-  JDViz.init({ rows: () => activeData, themes });
+  JDViz.init({ rows: () => activeData, themes, overlaps });
   buildSteps();
   followHash();
   return Site.load(['quotes', 'evidence']).then(([quotes, evidence]) => {

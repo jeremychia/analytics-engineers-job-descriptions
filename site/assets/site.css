@@ -289,6 +289,10 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-job dd { margin: 0; color: var(--text); }
 /* the numbers behind a chart */
 .sv-tablewrap { overflow-x: auto; }
+.sv-pairs th[scope="row"] code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.sv-pairs th[scope="row"] a { color: var(--accent); text-underline-offset: 0.3em; }
+.sv-pair-label { display: block; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
+.sv-pairs .sv-pair-gap { white-space: normal; min-width: 18rem; text-align: left; }
 .sv-table { border-collapse: collapse; font-family: var(--font-ui); font-size: var(--t-xs); width: 100%; }
 .sv-table th, .sv-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
 .sv-table th:first-child { text-align: left; }
