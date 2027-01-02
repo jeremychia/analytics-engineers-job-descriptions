@@ -295,6 +295,16 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-pairs .sv-pair-gap { white-space: normal; min-width: 18rem; text-align: left; }
 .sv-pairs tr.sv-pair-main > * { border-bottom: 0; }
 .sv-pairs tr.sv-pair-third td { text-align: left; white-space: normal; color: var(--muted); padding-top: 0; }
+.sv-pairs tr.sv-pair-third:has(+ tr.sv-pair-detail:not([hidden])) td { border-bottom: 0; }
+.sv-pairs tr.sv-pair-detail td { text-align: left; white-space: normal; padding: 0.5rem 0.5rem 1.25rem; }
+.sv-pair-toggle { display: block; margin-top: 0.4rem; }
+.sv-vbar { display: block; height: 4px; margin-top: 0.25rem; background: var(--surface2); border-radius: 2px; min-width: 2.5rem; }
+.sv-vbar > span { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+.sv-pair-multiple-title { font-weight: 600; color: var(--text); margin: 0 0 0.5rem; }
+.sv-pair-detail .sv-pair-held { margin-top: 1rem; }
+.sv-pair-held-lead { color: var(--muted); margin: 0 0 0.6rem; max-width: 70ch; }
+.sv-pair-multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0.5rem 1.5rem; }
+.sv-pair-chart, .sv-pair-held { position: sticky; left: 0.5rem; max-width: calc(100vw - 3.5rem); }   /* the chart stays in view while the table scrolls sideways on a phone */
 .sv-table { border-collapse: collapse; font-family: var(--font-ui); font-size: var(--t-xs); width: 100%; }
 .sv-table th, .sv-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
 .sv-table th:first-child { text-align: left; }
