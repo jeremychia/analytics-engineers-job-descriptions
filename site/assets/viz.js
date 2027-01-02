@@ -478,6 +478,36 @@
     return [...explained, ...moderated].join('; ') + (more > 0 ? `; ${more} more in the CSV` : '');
   };
 
+  const FALLBACK_COLOURS = [COLOUR.ink, COLOUR.teal, COLOUR.violet, COLOUR.slate, COLOUR.grey, COLOUR.light];
+  function pairSplit(variable) {   // a field's values as a stacked bar's split: its own names and colours where the field has them, the accent for yes
+    const dimension = DIMENSION[variable.key];
+    if (dimension && variable.values.every(value => dimension.name[value])) return { ...dimension, order: dimension.order.filter(value => variable.values.includes(value)) };
+    if (variable.values.includes('yes')) return { label: variable.label, order: ['yes', 'no'], name: { yes: variable.name('yes'), no: variable.name('no') }, colour: { yes: COLOUR.accent, no: COLOUR.light } };
+    return { label: variable.label, order: variable.values.slice(), name: Object.fromEntries(variable.values.map(value => [value, variable.name(value)])),
+      colour: Object.fromEntries(variable.values.map((value, i) => [value, FALLBACK_COLOURS[Math.min(i, FALLBACK_COLOURS.length - 1)]])) };
+  }
+  function pairBars(scan, result, keep) {   // the pair as 100% bars: one bar per value of one field, split by the other; a yes-or-no field is the split when only one side is
+    const yesNo = variable => variable.values.includes('yes');
+    const [across, down] = yesNo(result.a) && !yesNo(result.b) ? [result.b, result.a] : [result.a, result.b];
+    const split = pairSplit(down), order = pairSplit(across).order, rows = scan.rows;
+    const groups = order.map(value => {
+      const index = across.values.indexOf(value);
+      return { label: across.name(value), items: rows.filter((ad, i) => across.codes[i] === index && down.codes[i] >= 0 && (!keep || keep(i))) };
+    });
+    return Site.stackedBars(groups, split, ad => down.value(ad)).html;
+  }
+  function pairDetail(scan, result) {   // the chart under a pair's row: all ads, then the same bars within the groups of the field that explains or moderates it
+    const found = thirdFields(scan, result), explained = found.explained[0], moderated = found.moderated[0];
+    const within = (test, strata, lead) => `<div class="sv-pair-held"><p class="sv-pair-held-lead">${lead}</p><div class="sv-pair-multiples">${strata.map(stratum => {
+      const index = test.c.values.indexOf(stratum.value);
+      return `<div><p class="sv-pair-multiple-title">${escapeHtml(inProse(test.c.name(stratum.value)))} · V=${formatV(stratum.test.effect)}</p>${pairBars(scan, result, i => test.c.codes[i] === index)}</div>`;
+    }).join('')}</div></div>`;
+    const biggest = test => test.strata.slice().sort((x, y) => y.test.n - x.test.n).slice(0, 4);
+    return `<div class="sv-pair-chart"><p class="sv-pair-multiple-title">All ads · V=${formatV(result.test.effect)}</p>${pairBars(scan, result)}</div>`
+      + (explained ? within(explained, biggest(explained), `Held fixed, ${escapeHtml(fieldInProse(explained.c))} explains most of the link: within each of its groups the bars sit closer together (V=${formatV(explained.held.effect)} overall).`) : '')
+      + (moderated ? within(moderated, [moderated.strongest, moderated.weakest], `The link depends on ${escapeHtml(fieldInProse(moderated.c))}: it is strongest and weakest in these two groups${moderated.reverses ? ', and runs the other way in one of them' : ''}.`) : '');
+  }
+
   const CARDS = [
     {
       id: 'titles', wide: true,
@@ -959,7 +989,7 @@
       question: 'Every pair of fields, tested: which ones go together beyond chance?',
       controls: [{ key: 'kind', label: 'Pairs of', options: PAIR_KINDS, initial: 'all' },
         { key: 'verdict', label: 'Show', options: [['holds', 'Hold'], ['weak', 'Significant, weak'], ['thin', 'Significant, thin cells'], ['not', 'Not significant']], initial: 'holds' },
-        { key: 'shown', hidden: true, initial: 25 }],
+        { key: 'shown', hidden: true, initial: 25 }, { key: 'open', hidden: true, initial: '' }],
       build(rows, settings) {
         if (!view.themeSets) return LOADING;
         const scan = scanPairs(rows), results = scan.results, tally = verdict => results.filter(result => result.verdict === verdict).length;
@@ -970,10 +1000,14 @@
         const remaining = listed.length - settings.shown;
         const code = variable => `<a href="methodology.html#field-${escapeHtml(variable.field)}"><code>${escapeHtml(variable.code)}</code></a>`;
         const europeCell = result => (result.inEurope === null ? '–' : result.inEurope === undefined ? 'too few' : `${holdsIn(result.inEurope) ? 'holds' : 'does not'} (V=${formatV(result.inEurope.effect)})`);
-        const body = listed.slice(0, settings.shown).map(result => {
-          const gap = biggestGap(result), third = thirdText(thirdFields(scan, result), 1);
-          return `<tr class="sv-pair-main"><th scope="row">${code(result.a)} × ${code(result.b)}<span class="sv-pair-label">${escapeHtml(result.a.label)} × ${escapeHtml(result.b.label)}</span></th>`
-            + `<td>${formatCount(result.test.n)}</td><td>${formatV(result.test.effect)}</td><td>${formatP(result.holm)}</td><td class="sv-pair-gap">${gap ? escapeHtml(gap) : '–'}</td><td>${europeCell(result)}</td></tr><tr class="sv-pair-third"><td colspan="6">Third fields: ${third ? escapeHtml(third) : 'none found'}</td></tr>`;
+        const pairId = result => `${result.a.key}|${result.b.key}`, onScreen = listed.slice(0, settings.shown).map(pairId);
+        const open = settings.open === 'none' ? '' : onScreen.includes(settings.open) ? settings.open : (onScreen[0] || '');   // the first pair opens until the reader picks another or closes it
+        settings.openNow = open;
+        const body = listed.slice(0, settings.shown).map((result, index) => {
+          const gap = biggestGap(result), third = thirdText(thirdFields(scan, result), 1), id = pairId(result), isOpen = id === open, detail = `sv-pair-detail-${index}`;
+          return `<tr class="sv-pair-main"><th scope="row">${code(result.a)} × ${code(result.b)}<span class="sv-pair-label">${escapeHtml(result.a.label)} × ${escapeHtml(result.b.label)}</span><button type="button" class="sv-opt sv-pair-toggle" data-act="open" data-v="${escapeHtml(id)}" aria-expanded="${isOpen}" aria-controls="${detail}">${isOpen ? 'Hide chart' : 'Show chart'}</button></th>`
+            + `<td>${formatCount(result.test.n)}</td><td>${formatV(result.test.effect)}<span class="sv-vbar" aria-hidden="true"><span style="width:${Math.min(100, 100 * result.test.effect)}%"></span></span></td><td>${formatP(result.holm)}</td><td class="sv-pair-gap">${gap ? escapeHtml(gap) : '–'}</td><td>${europeCell(result)}</td></tr><tr class="sv-pair-third"><td colspan="6"><div class="sv-pair-held">Third fields: ${third ? escapeHtml(third) : 'none found'}</div></td></tr>`
+            + `<tr class="sv-pair-detail" id="${detail}"${isOpen ? '' : ' hidden'}><td colspan="6">${isOpen ? pairDetail(scan, result) : ''}</td></tr>`;
         }).join('');
         const table = `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Pairs of fields, scrolls sideways"><table class="sv-table sv-pairs"><thead><tr><th scope="col">Pair</th><th scope="col">Ads</th><th scope="col">V</th><th scope="col">Holm p</th><th scope="col">Biggest gap</th><th scope="col">Within Europe</th></tr></thead><tbody>${body}</tbody></table></div>`;
         const download = { head: ['field_a', 'field_b', 'ads', 'chi_square', 'df', 'p', 'holm_p', 'cramers_v', 'share_of_cells_expected_below_5', 'verdict', 'europe_v', 'europe_p', 'biggest_gap', 'explained_by', 'moderated_by'],
@@ -994,7 +1028,10 @@
             + `<p>${csvLink(download, 'every-pair-tested')}</p></div>`, table: null },
         };
       },
-      act(settings, action, value) { if (action === 'more') settings.shown += Number(value); },
+      act(settings, action, value) {
+        if (action === 'more') settings.shown += Number(value);
+        if (action === 'open') settings.open = settings.openNow === value ? 'none' : value;
+      },
     },
     {
       id: 'record',
@@ -1098,7 +1135,15 @@
   }
   function bindCard(step, card, story) {
     const panel = step.querySelector('.rel-panel'), redraw = () => renderCard(step, card, story);
-    const act = target => { const element = target.closest('[data-act]'); if (element && card.act) { card.act(settingsFor(card), element.dataset.act, element.dataset.v); redraw(); } };
+    const act = target => {
+      const element = target.closest('[data-act]');
+      if (!element || !card.act) return;
+      const { act: action, v: value } = element.dataset, hadFocus = element === document.activeElement || element.contains(document.activeElement);
+      card.act(settingsFor(card), action, value);
+      redraw();
+      const again = hadFocus && [...panel.querySelectorAll(`[data-act="${action}"]`)].find(candidate => candidate.dataset.v === value);   // the redraw replaced the control, so focus goes back to its copy
+      if (again) again.focus();
+    };
     panel.addEventListener('click', event => {
       const button = event.target.closest('button[data-ctl]');
       if (!button) { act(event.target); return; }
