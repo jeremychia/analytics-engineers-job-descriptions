@@ -79,6 +79,8 @@
   const plural = (count, word) => `${formatCount(count)} ${word}${count === 1 ? '' : 's'}`;
   const signed = number => `${number > 0 ? '+' : ''}${number}`;
   const lower = text => text.charAt(0).toLowerCase() + text.slice(1);
+  const inProse = text => (/^.[A-Z]/.test(text) ? text : lower(text));   // mid-sentence, except a name that starts with an acronym such as AI or NYC
+  const fieldInProse = variable => (variable.kind === 'tool' ? variable.label : inProse(variable.label));   // tool names keep their own casing
   const joinList = items => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
   const chiSquareAcross = (groups, valueFor, order) => chiSquare(groups.map(group => order.map(value => group.items.filter(ad => valueFor(ad) === value).length)));
   function twoShareP([countA, totalA], [countB, totalB]) {
@@ -389,10 +391,92 @@
       result.verdict = result.holm >= 0.05 ? 'not' : result.test.effect < 0.10 ? 'weak' : result.thin > 0.2 ? 'thin' : 'holds';
     });
     results.sort((x, y) => y.test.effect - x.test.effect);
-    const scan = { results, skipped, variables: coded.length };
+    const scan = { results, skipped, variables: coded.length, coded, rows };
     pairCache.set(rows, scan);
     return scan;
   }
+  function interactionTest(cube) {   // G² of the model with every two-way margin but no three-way term: does the a × b link differ between the third field's groups?
+    const I = cube.length, J = cube[0].length, K = cube[0][0].length, at = (i, j, k) => (i * J + j) * K + k;
+    const observed = new Float64Array(I * J * K), fit = new Float64Array(I * J * K).fill(1);
+    for (let i = 0; i < I; i++) for (let j = 0; j < J; j++) for (let k = 0; k < K; k++) observed[at(i, j, k)] = cube[i][j][k];
+    const scale = (outer, inner, index) => {   // match one two-way margin: for each (x, y), sum over the third index
+      let change = 0;
+      for (let x = 0; x < outer[0]; x++) for (let y = 0; y < outer[1]; y++) {
+        let o = 0, e = 0;
+        for (let z = 0; z < inner; z++) { const cell = index(x, y, z); o += observed[cell]; e += fit[cell]; }
+        const factor = e ? o / e : 0;
+        change = Math.max(change, Math.abs(factor - 1));
+        for (let z = 0; z < inner; z++) fit[index(x, y, z)] *= factor;
+      }
+      return change;
+    };
+    for (let step = 0; step < 100; step++) {
+      const change = Math.max(scale([I, J], K, (i, j, k) => at(i, j, k)), scale([I, K], J, (i, k, j) => at(i, j, k)), scale([J, K], I, (j, k, i) => at(i, j, k)));
+      if (change < 1e-7) break;
+    }
+    let statistic = 0;
+    for (let cell = 0; cell < observed.length; cell++) if (observed[cell] > 0) statistic += 2 * observed[cell] * Math.log(observed[cell] / fit[cell]);
+    const freedom = (I - 1) * (J - 1) * (K - 1);
+    return freedom ? { statistic, freedom, p: Site.chiSquareTail(statistic, freedom) } : null;
+  }
+  const yesShareGap = (a, b, table) => {   // for two yes-or-no fields: the share naming b among ads naming a, minus among the rest
+    const ay = a.values.indexOf('yes'), an = a.values.indexOf('no'), by = b.values.indexOf('yes');
+    if (ay < 0 || an < 0 || by < 0 || a.values.length !== 2 || b.values.length !== 2) return null;
+    const size = row => table[row].reduce((sum, count) => sum + count, 0);
+    return size(ay) && size(an) ? table[ay][by] / size(ay) - table[an][by] / size(an) : null;
+  };
+  const thirdCache = new WeakMap();
+  function thirdFields(scan, result) {   // the fields a link runs through (explained by) and the fields it changes strength across (moderated by)
+    if (thirdCache.has(result)) return thirdCache.get(result);
+    const { a, b } = result, rows = scan.rows, tests = [];
+    scan.coded.forEach(c => {
+      if (c.key === a.key || c.key === b.key || c.values.length < 2 || sameSignal(c, a) || sameSignal(c, b)) return;
+      const tables = c.values.map(() => a.values.map(() => b.values.map(() => 0)));
+      for (let i = 0; i < rows.length; i++) if (c.codes[i] >= 0 && a.codes[i] >= 0 && b.codes[i] >= 0) tables[c.codes[i]][a.codes[i]][b.codes[i]]++;
+      const strata = c.values.map((value, s) => ({ value, table: tables[s], test: chiSquare(tables[s]) })).filter(stratum => stratum.test && thinShare(stratum.table) <= 0.2);
+      const used = strata.reduce((sum, stratum) => sum + stratum.test.n, 0);
+      if (strata.length < 2 || used < 0.8 * result.test.n) return;
+      const statistic = strata.reduce((sum, stratum) => sum + stratum.test.statistic, 0), freedom = strata.reduce((sum, stratum) => sum + stratum.test.freedom, 0);
+      const held = { p: Site.chiSquareTail(statistic, freedom), effect: Math.sqrt(statistic / (used * (Math.min(a.values.length, b.values.length) - 1))) };
+      const rowsKept = a.values.map((_, i) => strata.every(stratum => stratum.table[i].some(Boolean))), columnsKept = b.values.map((_, j) => strata.every(stratum => stratum.table.some(row => row[j])));
+      const cube = a.values.map((_, i) => i).filter(i => rowsKept[i]).map(i => b.values.map((_, j) => j).filter(j => columnsKept[j]).map(j => strata.map(stratum => stratum.table[i][j])));
+      const interaction = cube.length >= 2 && cube[0].length >= 2 ? interactionTest(cube) : null;
+      tests.push({ c, strata, held, interaction });
+    });
+    const moderatorsP = holm(tests.map(test => (test.interaction ? test.interaction.p : 1)));
+    const explained = result.verdict === 'holds' ? tests.filter(test => test.held.effect < result.test.effect / 2 && !holdsIn(test.held)).sort((x, y) => x.held.effect - y.held.effect) : [];
+    const overall = yesShareGap(a, b, result.table);
+    const moderated = tests.map((test, index) => ({ ...test, holm: moderatorsP[index] })).filter(test => {
+      const effects = test.strata.map(stratum => stratum.test.effect);
+      return test.holm < 0.05 && Math.max(...effects) >= 0.10 && Math.max(...effects) - Math.min(...effects) >= 0.10;
+    }).map(test => {
+      const ranked = test.strata.slice().sort((x, y) => y.test.effect - x.test.effect), gaps = test.strata.map(stratum => (stratum.test.p < 0.05 ? yesShareGap(a, b, stratum.table) : null)).filter(gap => gap !== null);
+      return { ...test, strongest: ranked[0], weakest: ranked[ranked.length - 1], reverses: gaps.some(gap => gap > 0) && gaps.some(gap => gap < 0) || (overall !== null && gaps.some(gap => Math.sign(gap) !== Math.sign(overall))) };
+    }).sort((x, y) => x.holm - y.holm);
+    const found = { explained, moderated, tried: tests.length };
+    thirdCache.set(result, found);
+    return found;
+  }
+  function thirdFieldsOfHeld(scan) {   // the pairs that hold get their third fields in small batches while the page is idle, then the cards redraw
+    if (scan.thirdDone) return true;
+    if (!scan.thirdQueued) {
+      scan.thirdQueued = true;
+      const queue = scan.results.filter(result => result.verdict === 'holds'), later = window.requestIdleCallback || (work => setTimeout(work, 0));
+      const batch = () => {
+        queue.splice(0, 20).forEach(result => thirdFields(scan, result));
+        if (queue.length) later(batch);
+        else { scan.thirdDone = true; JDViz.refresh(); }
+      };
+      later(batch);
+    }
+    return false;
+  }
+  const thirdText = (found, limit) => {
+    const explained = found.explained.slice(0, limit).map(test => `explained by ${fieldInProse(test.c)} (V=${formatV(test.held.effect)} with it held fixed)`);
+    const moderated = found.moderated.slice(0, limit).map(test => `moderated by ${fieldInProse(test.c)}: V=${formatV(test.strongest.test.effect)} (${inProse(test.c.name(test.strongest.value))}) to ${formatV(test.weakest.test.effect)} (${inProse(test.c.name(test.weakest.value))})${test.reverses ? ', and the link reverses' : ''}`);
+    const more = found.explained.length + found.moderated.length - explained.length - moderated.length;
+    return [...explained, ...moderated].join('; ') + (more > 0 ? `; ${more} more in the CSV` : '');
+  };
 
   const CARDS = [
     {
@@ -880,26 +964,31 @@
         if (!view.themeSets) return LOADING;
         const scan = scanPairs(rows), results = scan.results, tally = verdict => results.filter(result => result.verdict === verdict).length;
         const held = results.filter(result => result.verdict === 'holds'), strongest = held[0];
+        const thirdReady = thirdFieldsOfHeld(scan);
         const checked = held.filter(result => result.inEurope), inEurope = checked.filter(result => holdsIn(result.inEurope)).length;
         const listed = results.filter(result => result.verdict === settings.verdict && (settings.kind === 'all' || result.kind === settings.kind));
         const remaining = listed.length - settings.shown;
         const code = variable => `<a href="methodology.html#field-${escapeHtml(variable.field)}"><code>${escapeHtml(variable.code)}</code></a>`;
         const europeCell = result => (result.inEurope === null ? '–' : result.inEurope === undefined ? 'too few' : `${holdsIn(result.inEurope) ? 'holds' : 'does not'} (V=${formatV(result.inEurope.effect)})`);
         const body = listed.slice(0, settings.shown).map(result => {
-          const gap = biggestGap(result);
-          return `<tr><th scope="row">${code(result.a)} × ${code(result.b)}<span class="sv-pair-label">${escapeHtml(result.a.label)} × ${escapeHtml(result.b.label)}</span></th>`
-            + `<td>${formatCount(result.test.n)}</td><td>${formatV(result.test.effect)}</td><td>${formatP(result.holm)}</td><td class="sv-pair-gap">${gap ? escapeHtml(gap) : '–'}</td><td>${europeCell(result)}</td></tr>`;
+          const gap = biggestGap(result), third = thirdText(thirdFields(scan, result), 1);
+          return `<tr class="sv-pair-main"><th scope="row">${code(result.a)} × ${code(result.b)}<span class="sv-pair-label">${escapeHtml(result.a.label)} × ${escapeHtml(result.b.label)}</span></th>`
+            + `<td>${formatCount(result.test.n)}</td><td>${formatV(result.test.effect)}</td><td>${formatP(result.holm)}</td><td class="sv-pair-gap">${gap ? escapeHtml(gap) : '–'}</td><td>${europeCell(result)}</td></tr><tr class="sv-pair-third"><td colspan="6">Third fields: ${third ? escapeHtml(third) : 'none found'}</td></tr>`;
         }).join('');
         const table = `<div class="sv-tablewrap" tabindex="0" role="group" aria-label="Pairs of fields, scrolls sideways"><table class="sv-table sv-pairs"><thead><tr><th scope="col">Pair</th><th scope="col">Ads</th><th scope="col">V</th><th scope="col">Holm p</th><th scope="col">Biggest gap</th><th scope="col">Within Europe</th></tr></thead><tbody>${body}</tbody></table></div>`;
-        const download = { head: ['field_a', 'field_b', 'ads', 'chi_square', 'df', 'p', 'holm_p', 'cramers_v', 'share_of_cells_expected_below_5', 'verdict', 'europe_v', 'europe_p', 'biggest_gap'],
+        const download = { head: ['field_a', 'field_b', 'ads', 'chi_square', 'df', 'p', 'holm_p', 'cramers_v', 'share_of_cells_expected_below_5', 'verdict', 'europe_v', 'europe_p', 'biggest_gap', 'explained_by', 'moderated_by'],
           rows: results.map(result => [result.a.key, result.b.key, result.test.n, result.test.statistic.toFixed(2), result.test.freedom, result.test.p, result.holm, result.test.effect.toFixed(3), result.thin.toFixed(2), result.verdict,
-            result.inEurope ? result.inEurope.effect.toFixed(3) : '', result.inEurope ? result.inEurope.p : '', biggestGap(result) || '']) };
+            result.inEurope ? result.inEurope.effect.toFixed(3) : '', result.inEurope ? result.inEurope.p : '', biggestGap(result) || '',
+            ...(found => (!found ? ['', ''] : [found.explained.map(test => `${test.c.key} (V=${test.held.effect.toFixed(3)})`).join('; '),
+              found.moderated.map(test => `${test.c.key} (holm_p=${test.holm.toPrecision(2)}, V ${test.strongest.test.effect.toFixed(3)} where ${test.strongest.value}, ${test.weakest.test.effect.toFixed(3)} where ${test.weakest.value}${test.reverses ? ', reverses' : ''})`).join('; ')]))(thirdReady && result.verdict === 'holds' ? thirdFields(scan, result) : null)]) };
+        const thirds = thirdReady ? held.map(result => thirdFields(scan, result)) : [];
+        const thirdLine = thirdReady ? ` Of the ${formatCount(held.length)} that hold, ${thirds.filter(found => found.explained.length).length} are explained by a third field and ${thirds.filter(found => found.moderated.length).length} are moderated by one.` : ' Third fields are still being worked out.';
         const byKind = PAIR_KINDS.slice(1).map(([kind, label]) => `${lower(label)} ${held.filter(result => result.kind === kind).length}`).join(', ');
         return {
-          stat: `${formatCount(results.length)} pairs tested from ${scan.variables} fields. ${formatCount(held.length)} hold, ${tally('weak')} are significant but weak, ${tally('thin')} are significant but rest on thin cells, and ${formatCount(tally('not'))} are not significant. ${scan.skipped} more pairs are left out because both sides measure the same signal. The pairs that hold, by kind: ${byKind}.`,
+          stat: `${formatCount(results.length)} pairs tested from ${scan.variables} fields. ${formatCount(held.length)} hold, ${tally('weak')} are significant but weak, ${tally('thin')} are significant but rest on thin cells, and ${formatCount(tally('not'))} are not significant. ${scan.skipped} more pairs are left out because both sides measure the same signal. The pairs that hold, by kind: ${byKind}.${thirdLine}`,
           test: countLine(`χ² test of independence on every pair, Holm-corrected across all ${formatCount(results.length)} tests; "hold" means Holm p below 0.05, Cramér's V of 0.10 or more, and no more than a fifth of cells expected below 5`),
-          takeaway: strongest ? `${formatCount(held.length)} of ${formatCount(results.length)} pairs hold. The strongest is ${escapeHtml(strongest.a.label.toLowerCase())} × ${escapeHtml(strongest.b.label.toLowerCase())}, V=${formatV(strongest.test.effect)}. ${inEurope} of the ${checked.length} that can be checked still hold within European ads alone.` : 'No pair holds under these filters.',
-          method: `Every field is crossed with every other: the classifier's readings, level, region, stack, whether the ad states the pay or the interview, the ad's language, each tool flag and each kind of duty. A pair is tested only where at least 30 ads have a value on both sides. Duty themes count English-language ads only: their phrase lists are in English, so an ad in another language would seem to list fewer duties. Pairs that would measure one signal twice are left out: a stack and the tools that define it, and each duty theme whose phrases match a classification's own rules. The Holm correction runs across every pair tested, whatever the filter above shows. "Biggest gap" is the group, of 30 ads or more, whose share differs most from all ads. "Within Europe" reruns the test on European ads only, without a further correction, as a check that region is not behind the link. Tools and duties that appear together often share a cause: read those rows as co-occurrence. The readings come from one model reading one text, so two readings can move together partly because of how the model reads, and a pair with the ad's language can reflect how it reads other languages. Readings marked rough on the methodology page are included.`,
+          takeaway: strongest ? `${formatCount(held.length)} of ${formatCount(results.length)} pairs hold. The strongest is ${escapeHtml(fieldInProse(strongest.a))} × ${escapeHtml(fieldInProse(strongest.b))}, V=${formatV(strongest.test.effect)}. ${inEurope} of the ${checked.length} that can be checked still hold within European ads alone.${thirdReady ? thirdLine : ''}` : 'No pair holds under these filters.',
+          method: `Every field is crossed with every other: the classifier's readings, level, region, stack, whether the ad states the pay or the interview, the ad's language, each tool flag and each kind of duty. A pair is tested only where at least 30 ads have a value on both sides. Duty themes count English-language ads only: their phrase lists are in English, so an ad in another language would seem to list fewer duties. Pairs that would measure one signal twice are left out: a stack and the tools that define it, and each duty theme whose phrases match a classification's own rules. The Holm correction runs across every pair tested, whatever the filter above shows. "Biggest gap" is the group, of 30 ads or more, whose share differs most from all ads. "Within Europe" reruns the test on European ads only, without a further correction, as a check that region is not behind the link. Tools and duties that appear together often share a cause: read those rows as co-occurrence. The readings come from one model reading one text, so two readings can move together partly because of how the model reads, and a pair with the ad's language can reflect how it reads other languages. Readings marked rough on the methodology page are included. "Third fields" holds each other field fixed in turn, using only its groups of 30 ads or more with no more than a fifth of cells expected below 5, and only where those groups cover four in five of the pair's ads. A link is "explained by" a field when, with that field held fixed, it loses more than half its strength and no longer holds. That field may sit between the two (a mediator) or drive both (a common cause): ads alone cannot tell which. A link is "moderated by" a field when its strength differs between that field's groups: a three-way interaction test (G² against a model with every two-way link but no three-way term), Holm-corrected across the fields tried for that pair, with the strongest group at V of 0.10 or more and at least 0.10 above the weakest. "Reverses" means the link runs one way in one group and the other way in another. The table shows the strongest of each; the CSV lists them all for the pairs that hold.`,
           chart: { html: `<div>${listed.length ? table : note('No pairs of this kind have this verdict under these filters.')}`
             + (remaining > 0 ? `<button type="button" class="sv-opt sv-more" data-act="more" data-v="25">Show ${Math.min(25, remaining)} more of ${remaining}</button>` : '')
             + `<p>${csvLink(download, 'every-pair-tested')}</p></div>`, table: null },
