@@ -293,6 +293,8 @@ details.rel-details summary:hover { color: var(--text); }
 .sv-pairs th[scope="row"] a { color: var(--accent); text-underline-offset: 0.3em; }
 .sv-pair-label { display: block; color: var(--muted); font-weight: 400; margin-top: 0.15rem; }
 .sv-pairs .sv-pair-gap { white-space: normal; min-width: 18rem; text-align: left; }
+.sv-pairs tr.sv-pair-main > * { border-bottom: 0; }
+.sv-pairs tr.sv-pair-third td { text-align: left; white-space: normal; color: var(--muted); padding-top: 0; }
 .sv-table { border-collapse: collapse; font-family: var(--font-ui); font-size: var(--t-xs); width: 100%; }
 .sv-table th, .sv-table td { padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
 .sv-table th:first-child { text-align: left; }
