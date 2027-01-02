@@ -500,12 +500,14 @@
     const found = thirdFields(scan, result), explained = found.explained[0], moderated = found.moderated[0];
     const within = (test, strata, lead) => `<div class="sv-pair-held"><p class="sv-pair-held-lead">${lead}</p><div class="sv-pair-multiples">${strata.map(stratum => {
       const index = test.c.values.indexOf(stratum.value);
-      return `<div><p class="sv-pair-multiple-title">${escapeHtml(inProse(test.c.name(stratum.value)))} · V=${formatV(stratum.test.effect)}</p>${pairBars(scan, result, i => test.c.codes[i] === index)}</div>`;
+      const group = test.c.values.includes('yes') ? test.c.name(stratum.value) : `${test.c.label}: ${inProse(test.c.name(stratum.value))}`;   // a yes-or-no group names its field already
+      return `<div><p class="sv-pair-multiple-title">${escapeHtml(group)} · V=${formatV(stratum.test.effect)}</p>${pairBars(scan, result, i => test.c.codes[i] === index)}</div>`;
     }).join('')}</div></div>`;
     const biggest = test => test.strata.slice().sort((x, y) => y.test.n - x.test.n).slice(0, 4);
-    return `<div class="sv-pair-chart"><p class="sv-pair-multiple-title">All ads · V=${formatV(result.test.effect)}</p>${pairBars(scan, result)}</div>`
-      + (explained ? within(explained, biggest(explained), `Held fixed, ${escapeHtml(fieldInProse(explained.c))} explains most of the link: within each of its groups the bars sit closer together (V=${formatV(explained.held.effect)} overall).`) : '')
-      + (moderated ? within(moderated, [moderated.strongest, moderated.weakest], `The link depends on ${escapeHtml(fieldInProse(moderated.c))}: it is strongest and weakest in these two groups${moderated.reverses ? ', and runs the other way in one of them' : ''}.`) : '');
+    const verdict = { weak: ', significant but under the 0.10 bar', thin: ', significant but on thin cells', not: `, not significant after correction (Holm ${formatP(result.holm)})` }[result.verdict] || '';
+    return `<div class="sv-pair-chart"><p class="sv-pair-multiple-title">All ads · V=${formatV(result.test.effect)}${verdict}</p>${pairBars(scan, result)}</div>`
+      + (explained ? within(explained, biggest(explained), `Explained by ${escapeHtml(fieldInProse(explained.c))}: held fixed, it takes the link from V=${formatV(result.test.effect)} to ${formatV(explained.held.effect)}. The same bars within its largest groups:`) : '')
+      + (moderated ? within(moderated, [moderated.strongest, moderated.weakest], `Moderated by ${escapeHtml(fieldInProse(moderated.c))}: the link's strength differs between its groups (Holm ${formatP(moderated.holm)})${moderated.reverses ? ', and it runs the other way in one of them' : ''}. Its strongest and weakest groups:`) : '');
   }
 
   const CARDS = [
